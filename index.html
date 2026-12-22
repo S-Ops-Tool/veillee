@@ -91,7 +91,7 @@ $('dlg').onclick=e=>{if(e.target===$('dlg'))close()};
 const LANGS={fr:'Français',en:'English',de:'Deutsch',it:'Italiano',es:'Español',br:'Brezhoneg'};
 let lang='fr';try{lang=LANGS[localStorage.lang]?localStorage.lang:'fr'}catch{}
 const wurl=w=>`https://${LANGS[w.lang]?w.lang:'fr'}.wikipedia.org/wiki/${encodeURIComponent(String(w.title).replace(/ /g,'_'))}`;
-const wimg=w=>typeof w.img==='string'&&w.img.startsWith('https://upload.wikimedia.org/')?w.img:null;
+const wimg=w=>typeof w.img==='string'&&/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(w.img)?w.img:null;
 const SAMPLE=[{lang:'fr',title:'Aurore polaire',text:'Une aurore polaire est un phénomène lumineux du ciel nocturne, visible surtout près des pôles. Elle apparaît quand des particules venues du Soleil rencontrent la haute atmosphère.'},{lang:'fr',title:'Raclette',text:'La raclette est un plat d’origine valaisanne : du fromage fondu, raclé sur des pommes de terre.'},{lang:'fr',title:'Solstice',text:'Un solstice est le moment de l’année où le Soleil atteint sa position la plus haute ou la plus basse dans le ciel, donnant le jour le plus long ou le plus court.'}];
 async function wq(l,p){
   const u=`https://${l}.wikipedia.org/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',redirects:1,prop:'extracts|pageimages',exintro:1,explaintext:1,exlimit:'max',piprop:'thumbnail',pithumbsize:640,pilimit:'max',...p});
