@@ -8,7 +8,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "7"; // même valeur que version.txt
+const APPV = "8"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -210,7 +210,7 @@ function drawMsgs(stick){
       m.forwarded&&el('div',{className:'fw'},'↪ Transféré'),m.quote&&el('button',{className:'q',onclick:e=>{e.stopPropagation();jump(m.room_id,m.quote.id)}},el('b',{},nm(m.quote.sender)),el('span',{},sum(m.quote))),m.file_path&&fileView(m),
       r.is_group&&first&&m.sender!==me&&el('div',{className:'who',style:`color:light-dark(hsl(${hue(nm(m.sender))} 60% 32%),hsl(${hue(nm(m.sender))} 60% 75%))`},nm(m.sender)),
       im,m.wiki&&el('button',{className:'w',onclick:e=>{e.stopPropagation();wikiOpen(m.wiki)}},wimg(m.wiki)&&el('img',{src:wimg(m.wiki),alt:''}),el('div',{},el('b',{},String(m.wiki.title)),el('span',{},String(m.wiki.text||'')),el('i',{},'Wikipédia'))),
-      m.body&&rich(m.body),(end||m.edited_at||m.star)&&el('div',{className:'t'},(m.star?'★ ':'')+(m.edited_at?'modifié · ':'')+hm(m.created_at),m.sender===me&&el('span',{className:'tk'+(seen?' ok':''),role:'img',ariaLabel:seen?'Vu':'Envoyé'},seen?'✓✓':'✓')),
+      m.body&&rich(m.body),m.sender===ai&&!r.is_group&&/\binvit/i.test(m.body||'')&&el('button',{className:'go',style:'width:100%;margin:10px 0 4px',onclick:e=>{e.stopPropagation();invite()}},'Créer le lien d’invitation'),(end||m.edited_at||m.star)&&el('div',{className:'t'},(m.star?'★ ':'')+(m.edited_at?'modifié · ':'')+hm(m.created_at),m.sender===me&&el('span',{className:'tk'+(seen?' ok':''),role:'img',ariaLabel:seen?'Vu':'Envoyé'},seen?'✓✓':'✓')),
       has&&el('span',{className:'rx'},Object.entries(rx).map(([e,n])=>e+(n>1?' '+n:'')).join('  '))));
   }
   shown=Math.max(shown,...msgs.map(m=>m.id));b.replaceChildren(...k);b.scrollTop=low?b.scrollHeight:b.scrollHeight-fromEnd;
