@@ -8,7 +8,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "18"; // même valeur que version.txt
+const APPV = "19"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -235,7 +235,7 @@ function linkCard(l){if(l.k==='map')return el('a',{className:'lk',style:'text-de
   return yt?el('button',{className:'lk',onclick:go},el('div',{className:'th'},im,el('span',{className:'pb'},ico('M9 6l9 6-9 6z',26))),el('div',{},b,sm))
     :el('a',{className:'lk so',href:`https://open.spotify.com/${l.t}/${l.id}`,target:'_blank',rel:'noopener noreferrer',onclick:e=>e.stopPropagation()},el('div',{className:'th'},ico('M9 18V6l10-2v12M9 18a2.500 2.500 0 11-5 0 2.500 2.500 0 015 0M19 16a2.500 2.500 0 11-5 0 2.500 2.500 0 015 0',46),im),el('div',{},b,sm))}
 function shareUI(t){show(el('h2',{},'Envoyer à'),el('p',{className:'rs',style:'color:var(--dim)'},t.slice(0,200)),...rooms.filter(r=>!r.gone).map(r=>el('button',{className:'ln',onclick:async()=>{close();await open(r.id);$('txt').value=t;size();$('txt').focus()}},av(rn(r),r.is_group,!r.is_group&&other(r)),rn(r))))}
-function rich(s){const lk=linkOf(s);if(lk){const rest=s.replace(lk.u,'').trim();return el('div',{},rest?rich(rest):'',linkCard(lk))}const p=el('p',{className:'sx'});let i=0;for(const m of s.matchAll(/https:\/\/[^\s<>"]+/g)){p.append(s.slice(i,m.index),el('a',{href:m[0],target:'_blank',rel:'noopener noreferrer',onclick:e=>e.stopPropagation()},m[0]));i=m.index+m[0].length}p.append(s.slice(i));return p}
+function rich(s){const lk=linkOf(s);if(lk){const rest=s.replace(lk.u,'').trim();return el('div',{},rest?rich(rest):'',linkCard(lk))}const p=el('p',{className:'sx'});let i=0;for(const m of s.matchAll(/https:\/\/[^\s<>"]+/g)){p.append(s.slice(i,m.index),el('a',{href:m[0],target:'_blank',rel:'noopener noreferrer',onclick:e=>e.stopPropagation()},m[0].length>60?m[0].replace(/^https:\/\/(www\.)?/,'').slice(0,42)+'…':m[0]));i=m.index+m[0].length}p.append(s.slice(i));return p}
 // Sondages
 const TICK='M5 12.500l4.500 4.500L19 7.500';
 function pollView(m){const p=m.polls,V=m.poll_votes||[],mine=V.filter(v=>v.user_id===me).map(v=>v.choice),n=new Set(V.map(v=>v.user_id)).size;
@@ -472,7 +472,7 @@ async function adminUI(){let a;try{a=await api.aiStats()}catch(e){return oops(e)
     togg('Claude activé pour tous',a.enabled,save),
     el('div',{className:'flex'},el('label',{},'Questions par jour et personne',d),el('label',{},'Budget mensuel ($)',b)),el('button',{className:'go',onclick:()=>save(a.enabled)},'Enregistrer'),
     el('div',{className:'sec',style:'margin-left:0'},'Par personne, ce mois'),...a.users.map(u=>el('label',{className:'ck'},av(u.name,false,u.id),el('span',{},u.name,el('small',{style:'display:block;color:var(--dim);font-size:14px'},u.n+' questions · '+usd(u.month)+(+u.today?' · '+u.today+' aujourd’hui':''))),el('input',{type:'checkbox',className:'tg',checked:u.enabled,ariaLabel:'Claude activé pour '+u.name,onchange:e=>{const v=e.target.checked;api.aiUser(u.id,v).then(()=>toast('Claude '+(v?'activé':'désactivé')+' pour '+u.name)).catch(x=>{e.target.checked=!v;oops(x)})}}))),
-    el('small',{},'Vous voyez les compteurs, pas les conversations. Coût calculé au tarif public de Claude Haiku 5.5 ; la facture de la Console Claude fait foi.'))}
+    el('small',{},'Vous voyez les compteurs, pas les conversations. Conversation avec Sonnet 5.6 (environ 1 à 5 centimes par question, recherche web comprise), petits outils avec Haiku 5.5. Coût calculé aux tarifs publics ; la facture de la Console Claude fait foi.'))}
 // ---------- Mon compte ----------
 const reMe=async()=>{people=await api.people();$('meb').replaceChildren(av(people[me]||'?',false,me));drawRooms();drawTab()};
 let tab='chat';const TT={chat:'Communication',calls:'Appels',people:'Contacts',me:'Réglages'};
