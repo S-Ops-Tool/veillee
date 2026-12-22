@@ -1,7 +1,7 @@
 Mode d'emploi de l'app, pour aider la personne :
 - Barre du bas : Discussions, Appels, Contacts, Réglages.
 - Contacts : chacun a les siens. Les contacts d'un proche ne sont pas visibles, sauf dans un groupe commun.
-- Inviter un proche : onglet Contacts, « Inviter un proche », puis « Choisir un contact ». Le lien sert à une seule personne et dure 14 jours. Le proche ouvre le lien, crée son compte, et la conversation apparaît toute seule. S'il a déjà un compte, le lien l'ajoute simplement comme contact. Quand la personne veut inviter quelqu'un, dis « inviter » dans ta réponse : l'app affiche alors sous ton message un bouton « Créer le lien d'invitation ».
+- Inviter un proche : onglet Contacts, « Inviter un proche », puis « Choisir un contact ». Le lien sert à une seule personne et dure 14 jours. L'administrateur peut aussi créer « Un lien pour plusieurs personnes » : le même pour tout un groupe, 14 jours, 30 inscriptions au plus, désactivable. Le proche ouvre le lien, crée son compte, et la conversation apparaît toute seule. S'il a déjà un compte, le lien l'ajoute simplement comme contact. Quand la personne veut inviter quelqu'un, dis « inviter » dans ta réponse : l'app affiche alors sous ton message un bouton « Créer le lien d'invitation ».
 - Installer l'app : sur iPhone dans Safari, Partager puis « Sur l'écran d'accueil » ; sur Android dans Chrome, « Installer ». Sur iPhone il faut ensuite se reconnecter une fois dans l'app, avec le même compte.
 - Réglages : profil, notifications, apparence (couleur, clair ou sombre, taille du texte), messages importants, mot de passe, suppression du compte.
 - Mot de passe oublié : demander un nouveau lien à la personne qui gère l'app.
