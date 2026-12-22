@@ -8,7 +8,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "17"; // même valeur que version.txt
+const APPV = "18"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -41,7 +41,8 @@ h1{font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:0;flex:1;font-wei
 #msgs>:first-child{margin-top:auto}
 .day{align-self:center;font-size:13px;color:var(--dim);padding:14px 0 8px}.day::first-letter{text-transform:uppercase}
 .m{position:relative;max-width:min(80%,460px);align-self:flex-start;background:var(--card);border-radius:20px;padding:9px 14px;cursor:default;-webkit-touch-callout:none}
-@media(pointer:coarse){.m{-webkit-user-select:none;user-select:none}}
+@media(pointer:coarse){.m{-webkit-user-select:none;user-select:none}.m .sx{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}}.sx::selection{background:#ffb52e;color:#1b1018}
+#selb{position:fixed;z-index:5;display:flex;border-radius:22px;padding:4px;max-width:calc(100vw - 16px)}#selb button{min-height:42px;padding:0 11px;font-size:15px;font-weight:600;border-radius:18px;white-space:nowrap;color:var(--ink)}#selb button:active{background:light-dark(#0001,#fff2)}
 .m.me{align-self:flex-end;background:var(--mine);color:#fff}.m.end{margin-bottom:8px;border-bottom-left-radius:6px}.m.me.end{border-bottom-left-radius:20px;border-bottom-right-radius:6px}
 .m.pop{animation:pop .22s cubic-bezier(.2,.9,.3,1.2)}@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}}
 .m p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.m.emo{background:none;color:var(--ink);padding:2px 6px}.m.emo p{font-size:46px;line-height:1.15}.m .who{font-size:13px;font-weight:650;margin-bottom:1px}.m .t{font-size:12px;opacity:.72;text-align:right;margin-top:2px}
@@ -76,7 +77,6 @@ dialog{margin-bottom:0;width:100vw;border-radius:28px 28px 0 0;padding-bottom:en
 .au{display:flex;align-items:center;gap:12px;width:210px;max-width:100%;padding:0}.au .pl{width:40px;height:40px;border-radius:50%;background:var(--acc);color:#22121c;display:grid;place-items:center;flex:none}.au .tr{flex:1;height:5px;border-radius:3px;background:light-dark(#0002,#fff3);overflow:hidden}.me .au .tr{background:#fff4}.au .tr i{display:block;height:100%;width:0;background:var(--acc)}.au .pa{display:none}.au.on .pa{display:block}.au.on .pp{display:none}
 .flash{animation:fl 1.6s}@keyframes fl{0%,60%{box-shadow:0 0 0 4px var(--acc)}}
 #ctx{display:flex;align-items:center;gap:8px;padding:8px 8px 0 16px}#ctx>div{flex:1;border-left:4px solid var(--acc);padding-left:10px;font-size:14px;overflow:hidden}#ctx b,#ctx span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pk{max-height:38dvh;overflow:auto;line-height:1.5;font-size:18px;background:var(--bg);border-radius:18px;padding:10px 12px}.pk button{display:inline;padding:5px 3px;font-size:inherit;line-height:1.7;color:inherit;border-radius:4px;overflow-wrap:anywhere;text-align:left;-webkit-box-decoration-break:clone;box-decoration-break:clone}.pk .on{background:var(--mine);color:#fff}.pk .l{border-radius:12px 4px 4px 12px}.pk .r{border-radius:4px 12px 12px 4px}.pk .l.r{border-radius:12px}.pv{margin:0;font-size:15px;color:var(--dim);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#box button:disabled{opacity:.45}
 #dic{display:flex;align-items:center;justify-content:center;gap:3px}#dic i{width:3px;height:10px;border-radius:2px;background:currentColor}#dic i:nth-child(2n){height:18px}#dic i:nth-child(3){height:24px}#dic.on{background:var(--mine);color:#fff;border-radius:50%}#dic.on i{animation:db .7s infinite alternate ease-in-out}#dic.on i:nth-child(2){animation-delay:-.45s}#dic.on i:nth-child(3){animation-delay:-.2s}#dic.on i:nth-child(4){animation-delay:-.6s}#dic.on i:nth-child(5){animation-delay:-.3s}@keyframes db{from{transform:scaleY(.45)}to{transform:scaleY(1.15)}}
 #rec{display:flex;align-items:center;gap:10px;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}#rec span{flex:1;font-size:18px;font-variant-numeric:tabular-nums}#rec span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:#d5264f;margin-right:10px;animation:bl 1s infinite alternate}@keyframes bl{to{opacity:.25}}#recok{background:var(--mine);color:#fff}
 .tip{margin:0 18px 10px;background:var(--soft);border-radius:18px;padding:14px 16px;display:grid;gap:10px}.tip p{margin:0}.sec{font-size:14px;color:var(--dim);margin:14px 10px 4px;font-weight:600}
@@ -153,7 +153,7 @@ dialog{background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-
 <button id="down" class="ic gl" aria-label="Aller au dernier message" hidden><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
 <div id="foot"><div id="typing" class="c" hidden aria-live="polite"></div><div id="ctx" class="gl" hidden></div><div id="rec" class="gl" hidden><button class="ic" id="recno" aria-label="Annuler le vocal"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button><span>0:00</span><button id="rectx" aria-label="Écrire ce que je dis au lieu d’envoyer le vocal"><b>Aa</b> Texte</button><button class="ic" id="recok" aria-label="Envoyer le vocal"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
 <form id="comp" class="c" hidden><button type="button" id="wk" class="ic gl" aria-label="Plus d’options" aria-haspopup="menu"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><div class="pill gl"><textarea id="txt" rows="1" maxlength="4000" placeholder="Message" aria-label="Message"></textarea><button type="button" id="wr" class="ic" aria-label="Aide à l’écriture avec Claude" hidden><svg width="23" height="23" viewBox="0 0 24 24"><path d="M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l.8 2.200 2.200.8-2.200.8L19 21l-.8-2.200L16 18l2.200-.8z"/></svg></button><button type="button" id="dic" class="ic" aria-label="Dicter le message" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button><button type="button" id="ph" hidden class="ic" aria-label="Joindre une photo, une vidéo ou un fichier"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 01-7-7l8.500-8.500a3.300 3.300 0 014.700 4.700L9.700 17.200a1.600 1.600 0 01-2.300-2.300l7.600-7.600"/></svg></button></div><input type="file" id="file" multiple hidden><input type="file" id="fcam" accept="image/*" capture="environment" hidden><input type="file" id="fimg" accept="image/*,video/*" multiple hidden><button type="button" id="mic" class="ic gl" aria-label="Enregistrer un message vocal"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><button id="send" class="ic" aria-label="Envoyer" hidden><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form></div></section></div>
-<div id="cm" hidden role="dialog" aria-modal="true" aria-label="Options du message"></div><div id="sv" class="ov" hidden></div><div id="mv" class="ov" hidden></div><div id="call" class="ov" hidden></div>
+<div id="selb" class="gl" hidden role="toolbar" aria-label="Texte sélectionné"></div><div id="cm" hidden role="dialog" aria-modal="true" aria-label="Options du message"></div><div id="sv" class="ov" hidden></div><div id="mv" class="ov" hidden></div><div id="call" class="ov" hidden></div>
 <dialog id="dlg" autofocus tabindex="-1"><button id="dx" class="ic" aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="in" id="box"></div></dialog>
 <script>
 {
@@ -235,7 +235,7 @@ function linkCard(l){if(l.k==='map')return el('a',{className:'lk',style:'text-de
   return yt?el('button',{className:'lk',onclick:go},el('div',{className:'th'},im,el('span',{className:'pb'},ico('M9 6l9 6-9 6z',26))),el('div',{},b,sm))
     :el('a',{className:'lk so',href:`https://open.spotify.com/${l.t}/${l.id}`,target:'_blank',rel:'noopener noreferrer',onclick:e=>e.stopPropagation()},el('div',{className:'th'},ico('M9 18V6l10-2v12M9 18a2.500 2.500 0 11-5 0 2.500 2.500 0 015 0M19 16a2.500 2.500 0 11-5 0 2.500 2.500 0 015 0',46),im),el('div',{},b,sm))}
 function shareUI(t){show(el('h2',{},'Envoyer à'),el('p',{className:'rs',style:'color:var(--dim)'},t.slice(0,200)),...rooms.filter(r=>!r.gone).map(r=>el('button',{className:'ln',onclick:async()=>{close();await open(r.id);$('txt').value=t;size();$('txt').focus()}},av(rn(r),r.is_group,!r.is_group&&other(r)),rn(r))))}
-function rich(s){const lk=linkOf(s);if(lk){const rest=s.replace(lk.u,'').trim();return el('div',{},rest?rich(rest):'',linkCard(lk))}const p=el('p');let i=0;for(const m of s.matchAll(/https:\/\/[^\s<>"]+/g)){p.append(s.slice(i,m.index),el('a',{href:m[0],target:'_blank',rel:'noopener noreferrer',onclick:e=>e.stopPropagation()},m[0]));i=m.index+m[0].length}p.append(s.slice(i));return p}
+function rich(s){const lk=linkOf(s);if(lk){const rest=s.replace(lk.u,'').trim();return el('div',{},rest?rich(rest):'',linkCard(lk))}const p=el('p',{className:'sx'});let i=0;for(const m of s.matchAll(/https:\/\/[^\s<>"]+/g)){p.append(s.slice(i,m.index),el('a',{href:m[0],target:'_blank',rel:'noopener noreferrer',onclick:e=>e.stopPropagation()},m[0]));i=m.index+m[0].length}p.append(s.slice(i));return p}
 // Sondages
 const TICK='M5 12.500l4.500 4.500L19 7.500';
 function pollView(m){const p=m.polls,V=m.poll_votes||[],mine=V.filter(v=>v.user_id===me).map(v=>v.choice),n=new Set(V.map(v=>v.user_id)).size;
@@ -251,7 +251,7 @@ function pollUI(){const room=cur,q=el('input',{maxLength:300,placeholder:'Quand 
   show(el('h2',{},'Nouveau sondage'),el('label',{},'Question',q),el('label',{},'Choix',box),plus,togg('Plusieurs réponses possibles',false,v=>many=v),el('button',{className:'go',onclick:async e=>{const o=[...box.children].map(i=>i.value.trim()).filter(Boolean);if(!q.value.trim())return toast('Écrivez une question.');if(o.length<2)return toast('Ajoutez au moins deux choix.');if(new Set(o).size<o.length)return toast('Deux choix sont identiques.');e.target.disabled=true;try{await api.poll(room,q.value.trim(),o,many);close();await loadMsgs(true);loadRooms()}catch(x){e.target.disabled=false;oops(x)}}},'Envoyer le sondage'),el('small',{},'Les votes sont visibles par tous les membres.'));q.focus()}
 let shown=0;
 function drawMsgs(stick){
-  const r=rooms.find(x=>x.id===cur);if(!r)return;const top=shown;
+  const r=rooms.find(x=>x.id===cur);if(!r)return;if(selM&&selM.room_id===cur&&selNow()){selLate=true;return}const top=shown;
   const b=$('msgs'),low=stick||(atEnd&&shown>0)||b.scrollHeight-b.scrollTop-b.clientHeight<90,fromEnd=b.scrollHeight-b.scrollTop,k=[];let day='';
   if(more)k.push(el('button',{className:'alt',onclick:older},'Messages précédents'));
   for(const [i,m] of msgs.entries()){
@@ -274,11 +274,12 @@ function drawMsgs(stick){
 }
 // Appui long : menu. Double appui : cœur.
 let held=false;
+let ptx=false;
 function press(m){let t,x,y,last=0,dx=0,tap;const stop=()=>clearTimeout(t),end=e=>{stop();e.currentTarget.style.transform='';if(dx>55){held=true;setTimeout(()=>held=false,60);reply(m)}dx=0};return {
-  onpointerdown:e=>{held=false;dx=0;x=e.clientX;y=e.clientY;stop();if(e.button===0)t=setTimeout(()=>{held=true;navigator.vibrate?.(10);menu(m)},420)},
-  onpointermove:e=>{const a=e.clientX-x,b=Math.abs(e.clientY-y);if(Math.hypot(a,b)>10)stop();if(e.pointerType==='touch'&&(dx||(a>14&&b<12))){dx=Math.max(0,Math.min(a,76));e.currentTarget.style.transform=`translateX(${dx}px)`}},
+  onpointerdown:e=>{held=false;dx=0;x=e.clientX;y=e.clientY;stop();ptx=e.pointerType!=='mouse'&&!!e.target.closest?.('.sx');if(e.button===0)t=setTimeout(()=>{if(ptx&&(selM||selNow()))return;held=true;navigator.vibrate?.(10);menu(m)},ptx?900:420)},
+  onpointermove:e=>{const a=e.clientX-x,b=Math.abs(e.clientY-y);if(Math.hypot(a,b)>10)stop();if(selM)return;if(e.pointerType==='touch'&&(dx||(a>14&&b<12))){dx=Math.max(0,Math.min(a,76));e.currentTarget.style.transform=`translateX(${dx}px)`}},
   onpointerup:end,onpointercancel:e=>{dx=0;end(e)},onpointerleave:stop,
-  oncontextmenu:e=>{e.preventDefault();stop();if(!held&&!$('dlg').open)menu(m)},
+  oncontextmenu:e=>{if(ptx||selNow())return stop();e.preventDefault();stop();if(!held&&!$('dlg').open)menu(m)},
   onclick:e=>{if(e.target.closest('a,.w,button'))return;const n=Date.now();if(n-last<320){last=0;clearTimeout(tap);const h=(m.reactions||[]).some(r=>r.user_id===me&&r.emoji==='❤️');api.react(m.id,h?null:'❤️').then(loadMsgs).catch(oops)}else{last=n;if(e.target.matches('.m>img')&&e.target.src){const u=e.target.src;tap=setTimeout(()=>media(u,'image'),330)}}},
   onkeydown:e=>{if(e.key==='Enter'&&e.target===e.currentTarget)menu(m)}}}
 $('msgs').addEventListener('click',e=>{if(held){held=false;e.preventDefault();e.stopPropagation()}},true);
@@ -530,7 +531,7 @@ function menu(m){
   const it=(i,t,f,red)=>el('li',{},el('button',{className:red?'err':'',onclick:ok(f)},ico(I[i],23),t)),aiRoom=ai&&rooms.find(r=>!r.is_group&&r.reads[ai]);
   const ul=el('ul',{className:'gl'},it('re','Répondre',()=>reply(m)),!m.polls&&it('fw','Transférer',()=>forward(m)),
     m.body&&it('cp','Copier',()=>navigator.clipboard?.writeText(m.body).then(()=>toast('Copié')).catch(()=>toast('Copie impossible'))),
-    m.body&&!m.polls&&it('wi','Wikipédia',()=>pick(m)),
+    m.body&&!m.polls&&m.body.length<60&&it('wi','Wikipédia',()=>wikiSearch(selClean(m.body.replace(/https?:\/\/\S+/g,' ')).slice(0,200))),
     m.sender===me&&m.body&&!m.polls&&Date.now()-new Date(m.created_at)<15*6e4&&it('ed','Modifier',()=>{setCtx({ed:true,m});$('txt').value=m.body;size();$('txt').focus()}),
     m.body&&aiRoom&&aiRoom.id!==m.room_id&&it('ai','Demander à Claude',async()=>{const t='À propos de ce message : « '+m.body.slice(0,1500)+' »\n';await open(aiRoom.id);$('txt').value=t;size();$('txt').focus()}),
     it('rm','Supprimer',()=>erase(m),true),el('hr'),
@@ -540,14 +541,17 @@ function menu(m){
   const place=()=>{const safe=innerWidth<761?54:12,max=innerHeight-box.offsetHeight-22;box.style.top=Math.max(safe,Math.min(R.top-66,max))+'px'};
   C.className=m.sender===me?'r':'';C.onpointerdown=e=>{armed=true;if(e.target===C||e.target===box){e.preventDefault();C.onclick=()=>{C.onclick=null;uncm()}}};
   C.replaceChildren(box);C.hidden=false;if(innerWidth>760){const c=$('chat').getBoundingClientRect();box.style.left=c.left+14+'px'}place();ul.querySelector('button').focus({preventScroll:true})}
-// Choisir des mots dans un message : premier mot, puis dernier mot
-function pick(m){const T=m.body.replace(/https?:\/\/\S+/g,' ').trim(),room=cur,aiRoom=ai&&rooms.find(r=>!r.is_group&&r.reads[ai]),clean=t=>t.replace(/\s+/g,' ').replace(/^[\s«»“”"'’(\[.,;:!?…-]+|[\s«»“”"(\[\]),;:!?….-]+$/g,'');
-  if(!T)return wikiSearch('');if(T.split(/\s+/).length<4)return wikiSearch(clean(T));let a=-1,b=-1;
-  const parts=T.split(/(\s+)/),W=[],box=el('div',{className:'pk',role:'group',ariaLabel:'Mots du message'}),val=()=>a<0?'':clean(parts.slice(W[a].i,W[b].i+1).join('')),out=el('p',{className:'pv',ariaLive:'polite'});
-  const B=[el('button',{className:'go',onclick:()=>{const v=val();close();if(cur===room)wikiSearch(v)}},'Chercher sur Wikipédia'),el('button',{className:'alt',onclick:()=>navigator.clipboard?.writeText(val()).then(()=>{close();toast('Copié')}).catch(()=>toast('Copie impossible'))},'Copier'),aiRoom&&el('button',{className:'alt',onclick:async()=>{const v=val();close();if(cur!==aiRoom.id)await open(aiRoom.id);$('txt').value='Dis-m’en plus sur « '+v.slice(0,1500)+' »';size();$('txt').focus()}},'Demander à Claude')].filter(Boolean);
-  const draw=()=>{W.forEach((w,i)=>{const on=a>=0&&i>=a&&i<=b;w.e.classList.toggle('on',on);w.e.classList.toggle('l',on&&i===a);w.e.classList.toggle('r',on&&i===b);w.e.ariaPressed=String(on)});B.forEach(x=>x.disabled=!val());out.textContent=val()?'« '+val()+' »':'Touchez le premier mot, puis le dernier.'};
-  parts.forEach((p,i)=>{if(!p.trim())return box.append(/\n/.test(p)?el('br'):' ');const n=W.length,e=el('button',{onclick:()=>{if(a<0)a=b=n;else if(a===b&&n===a)a=b=-1;else if(n<a)a=n;else if(n>b)b=n;else a=b=n;draw()}},p);W.push({i,e});box.append(e)});
-  show(el('h2',{},'Choisir le texte'),box,out,...B);draw()}
+// Sélection normale du téléphone dans une bulle, avec notre barre d'actions
+let selM=null,selT='',selLate=false,selTm;
+const selClean=t=>t.replace(/\s+/g,' ').replace(/^[\s«»“”"'’(\[.,;:!?…-]+|[\s«»“”"(\[\]),;:!?….-]+$/g,'');
+const selNow=()=>{const q=getSelection();if(!q||q.isCollapsed||!q.rangeCount)return null;const n=q.anchorNode,e=(n?.nodeType===1?n:n?.parentElement)?.closest('#msgs [data-id]'),t=q.toString().trim();return e&&t?{m:msgs.find(x=>x.id===+e.dataset.id),t,q}:null};
+function selOff(clear){clearTimeout(selTm);if(clear)getSelection()?.removeAllRanges();$('selb').hidden=true;selM=null;if(selLate){selLate=false;drawMsgs()}}
+function selPlace(){const s=selNow(),B=$('selb');if(!s||!selM)return;const R=s.q.getRangeAt(0).getBoundingClientRect(),c=$('chat').getBoundingClientRect(),low=$('foot').getBoundingClientRect().top;B.hidden=false;const w=B.offsetWidth,h=B.offsetHeight;let y=R.bottom+26;if(y+h>low-6)y=R.top-h-70>90?R.top-h-70:low-h-8;B.style.top=Math.max(70,y)+'px';B.style.left=Math.max(c.left+8,Math.min(R.left+R.width/2-w/2,c.right-w-8))+'px'}
+document.addEventListener('selectionchange',()=>{const s=selNow();clearTimeout(selTm);if(s?.m){selM=s.m;selT=s.t;selTm=setTimeout(selPlace,$('selb').hidden?180:60)}else if(selM)selTm=setTimeout(()=>selOff(),260)});
+$('msgs').addEventListener('scroll',()=>{if(selM)selPlace()},{passive:true});
+{const act=(t,f,l)=>el('button',{ariaLabel:l||t,onclick:()=>{const m=selM,v=selT;if(!m)return;selOff(true);f(m,v)}},t),B=$('selb');B.onpointerdown=e=>e.preventDefault();
+B.append(act('Copier',(m,v)=>navigator.clipboard?.writeText(v).then(()=>toast('Copié')).catch(()=>toast('Copie impossible'))),act('Wikipédia',(m,v)=>wikiSearch(selClean(v))),
+  act('Claude',async(m,v)=>{const a=ai&&rooms.find(r=>!r.is_group&&r.reads[ai]);if(!a)return toast('Claude n’est pas dans vos contacts.');if(cur!==a.id)await open(a.id);$('txt').value='Dis-m’en plus sur « '+selClean(v).slice(0,1500)+' »';size();$('txt').focus()},'Demander à Claude'),act('Répondre',m=>reply(m)),act('•••',m=>menu(m),'Autres actions'))}
 function erase(m){show(el('h2',{},'Supprimer ce message ?'),m.sender===me&&el('button',{className:'alt err',onclick:()=>{close();api.del(m).then(()=>{msgs=msgs.filter(x=>x.id!==m.id);refresh()}).catch(oops)}},'Supprimer pour tous'),
   el('button',{className:'alt err',onclick:()=>{close();api.hide(m.id).then(()=>{msgs=msgs.filter(x=>x.id!==m.id);refresh()}).catch(oops)}},'Supprimer pour moi'),el('button',{className:'alt',onclick:close},'Annuler'))}
 function infos(m){const r=rooms.find(x=>x.id===m.room_id),l=Object.entries(r?.reads||{}).filter(([u])=>u!==m.sender&&u!==me),lu=l.filter(([,t])=>new Date(t)>=new Date(m.created_at));
