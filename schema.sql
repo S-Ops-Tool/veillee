@@ -1,4 +1,4 @@
--- Veillée : à exécuter UNE fois dans Supabase > SQL Editor.
+-- Communication : à exécuter UNE fois dans Supabase > SQL Editor.
 -- La dernière ligne affiche le code d'invitation à donner à vos proches.
 
 create schema if not exists private;

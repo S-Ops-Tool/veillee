@@ -1,4 +1,4 @@
-# Veillée : installation
+# Communication : installation
 
 ## 1. Supabase (comptes, messages, photos)
 1. Créez un projet sur https://supabase.com (région Zurich ou Francfort).
@@ -15,7 +15,7 @@ Ne mettez jamais la clé « secret » ou « service_role » dans ce fichier.
 ```
 git init -b main
 git add .
-git commit -m "Veillée"
+git commit -m "Communication"
 gh repo create veillee --public --source=. --push
 gh api -X POST "repos/{owner}/{repo}/pages" -f "source[branch]=main" -f "source[path]=/"
 gh api "repos/{owner}/{repo}/pages" --jq .html_url
