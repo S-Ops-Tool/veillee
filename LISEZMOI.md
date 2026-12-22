@@ -1,0 +1,42 @@
+# Veillée : installation
+
+## 1. Supabase (comptes, messages, photos)
+1. Créez un projet sur https://supabase.com (région Zurich ou Francfort).
+2. Authentication > Sign In / Providers > Email : désactivez « Confirm email ».
+3. SQL Editor : collez tout `schema.sql`, puis Run (une seule fois). Le résultat affiche le code d'invitation.
+4. Project Settings > API : copiez l'URL du projet et la clé « publishable » (ou « anon »).
+
+## 2. Configuration
+En haut de `index.html`, collez ces deux valeurs dans `SUPABASE_URL` et `SUPABASE_KEY`.
+La clé publishable peut être publique : les données sont protégées par les règles de `schema.sql`.
+Ne mettez jamais la clé « secret » ou « service_role » dans ce fichier.
+
+## 3. Mise en ligne (dans le dossier veillee, avec GitHub CLI connecté)
+```
+git init -b main
+git add .
+git commit -m "Veillée"
+gh repo create veillee --public --source=. --push
+gh api -X POST "repos/{owner}/{repo}/pages" -f "source[branch]=main" -f "source[path]=/"
+gh api "repos/{owner}/{repo}/pages" --jq .html_url
+```
+La dernière commande affiche l'adresse à partager (active après une ou deux minutes).
+
+## 4. Vos proches
+Envoyez-leur l'adresse et le code d'invitation, puis :
+- iPhone : Safari > Partager > Sur l'écran d'accueil
+- Android : Chrome > menu ⋮ > Ajouter à l'écran d'accueil
+
+## Changer le code d'invitation (SQL Editor)
+```
+update private.invite set code = 'nouveaucode' returning code;
+```
+En minuscules. Les comptes existants ne sont pas touchés.
+
+## Limites de cette version
+- Pas de notifications, d'appels ni de chiffrement de bout en bout.
+- L'administrateur du projet Supabase peut techniquement lire les messages.
+- Pas de réinitialisation du mot de passe par e-mail.
+- Toute personne inscrite voit le prénom des autres inscrits.
+- Supprimer un message retire la photo de la conversation, mais son fichier reste dans Supabase.
+- L'indicateur « écrit… » passe par un canal non restreint, qui ne transporte aucun contenu.

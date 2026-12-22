@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Veillée</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4a1d3f"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Veillée">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<script>
+// ===== À REMPLIR : Supabase > Project Settings > API =====
+const SUPABASE_URL = "";
+const SUPABASE_KEY = "";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
+// Vides = mode démo, sans serveur.
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1219);--soft:light-dark(#f5eef3,#281b25);--ink:light-dark(#27131f,#f6ecf2);--dim:light-dark(#755e6c,#b79fae);--line:light-dark(#e6d9e2,#3b2a37);--top:#4a1d3f;--mine:light-dark(#ffe3a8,#6b4a12);--acc:#f2a516}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+#app{display:grid;grid-template-columns:340px 1fr;height:100dvh}
+header{background:var(--top);color:#fff;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;min-height:60px}
+header h1,header h2{font-size:20px;margin:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header small{display:block;font-weight:400;font-size:13px;opacity:.85;overflow:hidden;text-overflow:ellipsis}
+header button{min-width:44px;padding:0 10px;border-radius:10px}
+#list,#chat{display:flex;flex-direction:column;min-height:0}#list{border-right:1px solid var(--line)}
+#rooms{overflow-y:auto;flex:1}
+.row{display:flex;width:100%;gap:12px;align-items:center;padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}.row:hover,.row.on{background:var(--soft)}
+.row>span:nth-child(2){flex:1}.row b,.row small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row small{color:var(--dim);font-size:14px}
+.av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600}
+.n{background:var(--acc);color:#27131f;border-radius:12px;min-width:24px;padding:1px 7px;text-align:center;font-size:14px;font-weight:600}
+#msgs{flex:1;overflow-y:auto;padding:12px;background:var(--soft);display:flex;flex-direction:column;gap:6px}
+.day{align-self:center;font-size:13px;color:var(--dim);margin:8px}
+.m{max-width:min(82%,460px);align-self:flex-start;background:var(--bg);border-radius:4px 16px 16px 16px;padding:8px 11px;cursor:pointer}
+.m.me{align-self:flex-end;background:var(--mine);border-radius:16px 4px 16px 16px}
+.m p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}.m .who{font-size:13px;font-weight:600}.m .t{font-size:13px;color:var(--dim);text-align:right}
+.m.me .t{color:inherit;opacity:.75}.m a{color:inherit}.m>img{display:block;max-width:100%;max-height:320px;border-radius:10px;margin:2px 0 6px}
+.w{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;padding:0;margin:2px 0 6px}
+.w img{display:block;width:100%;height:140px;object-fit:cover}.w div{padding:10px}.w b{display:block}.w span{font-size:14px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.w i{font-size:13px;color:var(--dim);font-style:normal}
+.rx{font-size:14px;background:var(--soft);border-radius:12px;padding:1px 8px;display:inline-block;color:var(--ink)}
+#typing{font-size:14px;color:var(--dim);background:var(--soft);padding:0 14px;height:22px}
+#comp{display:flex;gap:4px;align-items:flex-end;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+#txt{flex:1;resize:none;border:1px solid var(--line);background:var(--bg);border-radius:20px;padding:10px 14px;max-height:130px}
+#comp button{flex:none;min-width:44px;border-radius:50%}#wk{font:600 21px Georgia,serif}#send{background:var(--top);color:#fff}
+#empty{flex:1;display:grid;place-items:center;color:var(--dim);padding:24px;text-align:center}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(520px,100vw);max-width:100vw;max-height:85dvh;border-radius:18px;overflow-y:auto}dialog::backdrop{background:#0008}
+.in{padding:18px;display:grid;gap:12px}.in h2{margin:0;font-size:22px}.in input,.in select{width:100%;min-height:46px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px}
+.in label{display:grid;gap:4px;font-size:14px}.in label.ck{display:flex;align-items:center;gap:10px;font-size:16px;min-height:44px}.in .ck input{width:22px;min-height:22px}
+.go{background:var(--top);color:#fff;border-radius:10px;padding:10px 16px;text-align:center;text-decoration:none}.alt{border:1px solid var(--line);border-radius:10px;padding:10px 16px}
+.res{display:flex;gap:10px;text-align:left;align-items:center;padding:8px;border-bottom:1px solid var(--line);width:100%}.res img{width:54px;height:54px;object-fit:cover;border-radius:8px;flex:none}.res small{color:var(--dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.flex{display:flex;gap:8px;flex-wrap:wrap}.flex>*{flex:1}.err{color:light-dark(#a3123a,#ff9db4);margin:0}.big{font-size:26px}
+#pic{max-width:100%;max-height:220px;border-radius:12px;justify-self:center}
+#auth{position:fixed;inset:0;background:var(--top);display:grid;place-items:center;padding:20px;overflow:auto;z-index:2}#auth form{background:var(--bg);border-radius:18px;width:min(400px,100%)}
+#demo{background:var(--acc);color:#27131f;font-size:14px;padding:4px 14px}
+@media(max-width:760px){#app{grid-template-columns:1fr}#list{border:0}#app:not(.open) #chat,#app.open #list{display:none}dialog{margin-bottom:0;border-radius:18px 18px 0 0}}
+@media(min-width:761px){#back{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="auth" hidden><form class="in"><h2 id="ah">Connexion</h2>
+<label class="su" hidden>Votre prénom<input id="aname" maxlength="40" autocomplete="given-name"></label>
+<label>E-mail<input id="amail" type="email" required autocomplete="email"></label>
+<label>Mot de passe (8 caractères minimum)<input id="apass" type="password" minlength="8" required autocomplete="current-password"></label>
+<label class="su" hidden>Code d'invitation<input id="acode" autocapitalize="none" autocomplete="off"></label>
+<p class="err" id="aerr" role="alert"></p><button class="go">Continuer</button><button type="button" class="alt" id="asw">Créer mon compte</button></form></div>
+<div id="app"><section id="list"><header><h1>Veillée</h1><button id="new" aria-label="Nouvelle conversation">＋ Nouveau</button><button id="out" hidden>Quitter</button></header>
+<div id="demo" hidden>Démo : rien n'est envoyé ni enregistré.</div><div id="rooms"></div></section>
+<section id="chat"><div id="empty">Choisissez une conversation.</div>
+<header class="c" hidden><button id="back" aria-label="Retour">←</button><h2 id="title"></h2></header>
+<div id="msgs" class="c" hidden></div><div id="typing" class="c" hidden aria-live="polite"></div>
+<form id="comp" class="c" hidden><button type="button" id="wk" aria-label="Chercher dans Wikipédia">W</button><button type="button" id="ph" aria-label="Envoyer une photo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button><input type="file" id="file" accept="image/*" hidden>
+<textarea id="txt" rows="1" maxlength="4000" placeholder="Message ou /wiki sujet" aria-label="Message"></textarea><button id="send" aria-label="Envoyer">➤</button></form></section></div>
+<dialog id="dlg"><div class="in" id="box"></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i), DEMO=!SUPABASE_URL||!SUPABASE_KEY;
+// Tout texte passe par textContent : aucun HTML venant d'un message n'est interprété.
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a in e?e[a]=p[a]:e.setAttribute(a,p[a]);e.append(...k.filter(x=>x!=null&&x!==false));return e};
+let api,me,people={},rooms=[],cur=null,msgs=[],more=false;
+const nm=id=>id===me?'Vous':people[id]||'Quelqu’un';
+const other=r=>Object.keys(r.reads).find(i=>i!==me);
+const rn=r=>r.is_group?r.name:nm(other(r));
+const hue=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
+const av=s=>el('span',{className:'av',style:`background:hsl(${hue(s)} 45% 38%)`,ariaHidden:'true'},s.slice(0,1).toUpperCase());
+const hm=d=>new Date(d).toLocaleTimeString('fr',{hour:'2-digit',minute:'2-digit'});
+const sum=m=>!m?'Nouvelle conversation':m.wiki?'W '+m.wiki.title:m.body||'Photo';
+const show=(...k)=>{$('box').replaceChildren(...k.filter(Boolean));if(!$('dlg').open)$('dlg').showModal()};
+const close=()=>$('dlg').close();
+const oops=e=>{console.error(e);show(el('h2',{},'Action impossible'),el('p',{},'Vérifiez votre connexion, puis réessayez.'),el('button',{className:'go',onclick:close},'Fermer'))};
+$('dlg').onclick=e=>{if(e.target===$('dlg'))close()};
+
+// ---------- Wikipédia ----------
+const LANGS={fr:'Français',en:'English',de:'Deutsch',it:'Italiano',es:'Español',br:'Brezhoneg'};
+let lang='fr';try{lang=LANGS[localStorage.lang]?localStorage.lang:'fr'}catch{}
+const wurl=w=>`https://${LANGS[w.lang]?w.lang:'fr'}.wikipedia.org/wiki/${encodeURIComponent(String(w.title).replace(/ /g,'_'))}`;
+const wimg=w=>typeof w.img==='string'&&w.img.startsWith('https://upload.wikimedia.org/')?w.img:null;
+const SAMPLE=[{lang:'fr',title:'Aurore polaire',text:'Une aurore polaire est un phénomène lumineux du ciel nocturne, visible surtout près des pôles. Elle apparaît quand des particules venues du Soleil rencontrent la haute atmosphère.'},{lang:'fr',title:'Raclette',text:'La raclette est un plat d’origine valaisanne : du fromage fondu, raclé sur des pommes de terre.'},{lang:'fr',title:'Solstice',text:'Un solstice est le moment de l’année où le Soleil atteint sa position la plus haute ou la plus basse dans le ciel, donnant le jour le plus long ou le plus court.'}];
+async function wq(l,p){
+  const u=`https://${l}.wikipedia.org/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',redirects:1,prop:'extracts|pageimages',exintro:1,explaintext:1,exlimit:'max',piprop:'thumbnail',pithumbsize:640,pilimit:'max',...p});
+  const r=await fetch(u);if(!r.ok)throw Error('wiki '+r.status);
+  return ((await r.json()).query?.pages||[]).filter(x=>!x.missing).sort((a,b)=>(a.index||0)-(b.index||0)).map(x=>({lang:l,title:x.title,text:(x.extract||'').slice(0,900),img:x.thumbnail?.source||null}));
+}
+const wsearch=(l,q)=>wq(l,{generator:'search',gsrsearch:q,gsrlimit:8});
+function wikiSearch(q=''){
+  const room=cur,out=el('div'),inp=el('input',{type:'search',value:q.slice(0,200),placeholder:'Sujet, lieu, personne…',ariaLabel:'Sujet'});
+  const sel=el('select',{ariaLabel:'Langue'},...Object.entries(LANGS).map(([k,v])=>el('option',{value:k,selected:k===lang},v)));
+  let n=0,t;
+  const run=async()=>{const s=inp.value.trim(),k=++n;if(!s)return out.replaceChildren();out.textContent='Recherche…';let r,note='';
+    try{r=await wsearch(lang,s)}catch(e){if(!DEMO){if(k===n)out.textContent='Wikipédia ne répond pas. Réessayez.';return}r=SAMPLE;note='Wikipédia est inaccessible dans cet aperçu : voici des exemples.'}
+    if(k!==n)return;
+    out.replaceChildren(...(note?[el('p',{},note)]:[]),...r.map(w=>el('button',{className:'res',onclick:()=>wikiOpen(w,room)},wimg(w)&&el('img',{src:wimg(w),alt:''}),el('span',{},el('b',{},w.title),el('small',{},w.text)))));if(!r.length)out.textContent='Aucun article trouvé.'};
+  inp.oninput=()=>{clearTimeout(t);t=setTimeout(run,350)};sel.onchange=()=>{lang=sel.value;try{localStorage.lang=lang}catch{}run()};
+  show(el('h2',{},'Wikipédia'),inp,sel,out);inp.focus();if(q)run();
+}
+function wikiOpen(w,room){
+  show(el('h2',{},w.title),wimg(w)&&el('img',{id:'pic',src:wimg(w),alt:''}),el('p',{style:'margin:0'},w.text||'Pas de résumé disponible.'),
+  el('div',{className:'flex'},room&&el('button',{className:'go',onclick:()=>{close();post(room,{wiki:w})}},'Envoyer'),el('a',{className:'alt',href:wurl(w),target:'_blank',rel:'noopener',style:'text-align:center;color:inherit'},'Article complet')),
+  el('small',{},'Source : Wikipédia, CC BY-SA 4.0'));
+}
+// Un lien Wikipédia collé seul devient une fiche
+async function wikiLink(s){const m=s.match(/^https:\/\/(\w+)\.(?:m\.)?wikipedia\.org\/wiki\/([^?#\s]+)\S*$/);if(!m||!LANGS[m[1]])return null;try{return (await wq(m[1],{titles:decodeURIComponent(m[2])}))[0]||null}catch{return null}}
+
+// ---------- Affichage ----------
+function drawRooms(){
+  rooms.sort((a,b)=>new Date(b.last?.created_at||b.created_at)-new Date(a.last?.created_at||a.created_at));
+  $('rooms').replaceChildren(...rooms.map(r=>el('button',{className:'row'+(r.id===cur?' on':''),onclick:()=>open(r.id)},av(rn(r)),el('span',{},el('b',{},rn(r)),el('small',{},(r.last&&(r.is_group||r.last.sender===me)?nm(r.last.sender)+' : ':'')+sum(r.last))),r.unread>0&&r.id!==cur&&el('span',{className:'n'},String(r.unread)))));
+  if(!rooms.length)$('rooms').append(el('p',{style:'padding:20px'},'Aucune conversation. Appuyez sur « Nouveau » pour écrire à un proche déjà inscrit.'));
+}
+function rich(s){const p=el('p');let i=0;for(const m of s.matchAll(/https:\/\/[^\s<>"]+/g)){p.append(s.slice(i,m.index),el('a',{href:m[0],target:'_blank',rel:'noopener noreferrer',onclick:e=>e.stopPropagation()},m[0]));i=m.index+m[0].length}p.append(s.slice(i));return p}
+function drawMsgs(stick){
+  const r=rooms.find(x=>x.id===cur);if(!r)return;
+  const b=$('msgs'),low=stick||b.scrollHeight-b.scrollTop-b.clientHeight<90,fromEnd=b.scrollHeight-b.scrollTop,k=[];let day='';
+  if(more)k.push(el('button',{className:'alt',onclick:older},'Messages précédents'));
+  const mine=msgs.filter(m=>m.sender===me).at(-1);
+  for(const m of msgs){
+    const d=new Date(m.created_at).toLocaleDateString('fr',{weekday:'long',day:'numeric',month:'long'});if(d!==day)k.push(el('div',{className:'day'},day=d));
+    const im=m.image_path&&el('img',{alt:'Photo'});if(im)api.img(m.image_path).then(u=>{if(u)im.src=u}).catch(()=>{});
+    if(im)im.onload=()=>{if(low)b.scrollTop=b.scrollHeight};
+    const seen=m===mine&&Object.entries(r.reads).every(([u,t])=>u===me||new Date(t)>=new Date(m.created_at));
+    const rx={};(m.reactions||[]).forEach(x=>rx[x.emoji]=(rx[x.emoji]||0)+1);
+    k.push(el('div',{className:'m'+(m.sender===me?' me':''),tabIndex:0,onclick:()=>menu(m),onkeydown:e=>{if(e.key==='Enter'&&e.target===e.currentTarget)menu(m)}},
+      r.is_group&&m.sender!==me&&el('div',{className:'who',style:`color:light-dark(hsl(${hue(nm(m.sender))} 60% 32%),hsl(${hue(nm(m.sender))} 60% 75%))`},nm(m.sender)),
+      im,m.wiki&&el('button',{className:'w',onclick:e=>{e.stopPropagation();wikiOpen(m.wiki)}},wimg(m.wiki)&&el('img',{src:wimg(m.wiki),alt:''}),el('div',{},el('b',{},String(m.wiki.title)),el('span',{},String(m.wiki.text||'')),el('i',{},'Wikipédia'))),
+      m.body&&rich(m.body),el('div',{className:'t'},hm(m.created_at)+(seen?' · Vu':'')),
+      Object.keys(rx).length>0&&el('span',{className:'rx'},Object.entries(rx).map(([e,n])=>e+(n>1?' '+n:'')).join('  '))));
+  }
+  b.replaceChildren(...k);b.scrollTop=low?b.scrollHeight:b.scrollHeight-fromEnd;
+}
+function menu(m){
+  const mineR=(m.reactions||[]).find(x=>x.user_id===me)?.emoji;
+  show(el('div',{className:'flex'},...['❤️','👍','😂','😮','😢','🙏'].map(e=>el('button',{className:'big',ariaLabel:'Réagir '+e,style:e===mineR?'background:var(--mine);border-radius:12px':'',onclick:()=>{close();api.react(m.id,e===mineR?null:e).then(loadMsgs).catch(oops)}},e))),
+    m.body&&el('button',{className:'alt',onclick:()=>wikiSearch(String(getSelection()).trim()||m.body)},'Chercher dans Wikipédia'),
+    m.body&&el('button',{className:'alt',onclick:()=>{navigator.clipboard?.writeText(m.body).catch(()=>{});close()}},'Copier'),
+    m.sender===me&&el('button',{className:'alt err',onclick:()=>{close();api.del(m).then(refresh).catch(oops)}},'Supprimer pour tous'));
+}
+// ---------- Données ----------
+async function loadRooms(){rooms=await api.rooms();if(rooms.some(r=>Object.keys(r.reads).some(u=>!people[u])))people=await api.people();drawRooms();if(cur)head()}
+async function loadMsgs(stick){const id=cur;if(!id)return;const l=await api.msgs(id);if(id!==cur)return;
+  if(msgs.length&&l.length&&msgs[0].id<l[0].id)l.unshift(...msgs.filter(m=>m.id<l[0].id));else more=l.length===60;
+  msgs=l;drawMsgs(stick===true)}
+async function older(){const id=cur,l=await api.msgs(id,msgs[0].id).catch(oops);if(!l||id!==cur)return;more=l.length===60;msgs=[...l,...msgs];drawMsgs()}
+const seenNow=async()=>{if(cur&&!document.hidden){const r=rooms.find(x=>x.id===cur);if(r?.unread)await api.read(cur)}};
+async function refresh(){try{await loadRooms();await loadMsgs();await seenNow()}catch(e){console.error(e)}}
+let rt;const soon=()=>{clearTimeout(rt);rt=setTimeout(refresh,150)};
+function head(){const r=rooms.find(x=>x.id===cur);if(r)$('title').replaceChildren(rn(r),r.is_group?el('small',{},Object.keys(r.reads).map(nm).join(', ')):'')}
+async function open(id){
+  cur=id;msgs=[];more=false;$('empty').hidden=true;document.querySelectorAll('.c').forEach(e=>e.hidden=false);$('msgs').replaceChildren();$('typing').textContent='';
+  $('app').classList.add('open');if(location.hash!=='#chat')try{location.hash='chat'}catch{}
+  head();drawRooms();api.join(id,typed);
+  try{await loadMsgs(true);await seenNow();await loadRooms()}catch(e){oops(e)}
+}
+const shut=()=>{cur=null;$('app').classList.remove('open');document.querySelectorAll('.c').forEach(e=>e.hidden=true);$('empty').hidden=false;drawRooms()};
+$('back').onclick=()=>{shut();try{history.replaceState(null,'','#')}catch{}};
+addEventListener('hashchange',()=>{if(location.hash!=='#chat'&&cur)shut()});
+let tt;const typed=u=>{if(u===me)return;$('typing').textContent=nm(u)+' écrit…';clearTimeout(tt);tt=setTimeout(()=>$('typing').textContent='',3000)};
+async function post(room,m){try{await api.send(room,m);if(room===cur)await loadMsgs(true);await loadRooms();return true}catch(e){oops(e);return false}}
+$('comp').onsubmit=async e=>{e.preventDefault();const t=$('txt'),s=t.value.trim(),room=cur;if(!s)return;
+  const w=s.match(/^\/wiki(?:\s+(.+))?$/is);t.value='';size();if(w)return wikiSearch(w[1]||'');
+  const card=await wikiLink(s);if(!await post(room,card?{wiki:card}:{body:s})&&cur===room&&!t.value){t.value=s;size()}};
+const size=()=>{const t=$('txt');t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+let lt=0;$('txt').oninput=()=>{size();if(Date.now()-lt>2000){lt=Date.now();api.typing(me)}};
+$('txt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();$('comp').requestSubmit()}};
+$('wk').onclick=()=>wikiSearch($('txt').value.trim());
+$('ph').onclick=()=>$('file').click();
+$('file').onchange=async()=>{const f=$('file').files[0],room=cur;$('file').value='';if(!f)return;try{
+  const b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=el('canvas',{width:Math.round(b.width*k),height:Math.round(b.height*k)});c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+  await post(room,{image_path:await api.upload(room,await new Promise(r=>c.toBlob(r,'image/jpeg',.82)))})}catch(e){oops(e)}};
+$('new').onclick=async()=>{try{people=await api.people()}catch(e){return oops(e)}
+  const ids=Object.keys(people).filter(i=>i!==me),name=el('input',{maxLength:60}),box=ids.map(i=>el('input',{type:'checkbox',value:i})),lab=el('label',{hidden:true},'Nom du groupe',name);
+  const pick=()=>box.filter(b=>b.checked).map(b=>b.value);box.forEach(b=>b.onchange=()=>lab.hidden=pick().length<2);
+  show(el('h2',{},'Nouvelle conversation'),ids.length?null:el('p',{},'Personne d’autre n’est inscrit pour le moment. Envoyez le lien et le code d’invitation à vos proches.'),
+    ...box.map(b=>el('label',{className:'ck'},b,people[b.value])),lab,
+    ids.length>0&&el('button',{className:'go',onclick:async()=>{const p=pick();if(!p.length)return;try{const id=await api.create(name.value,p,p.length>1);close();await loadRooms();open(id)}catch(e){oops(e)}}},'Commencer'))};
+
+// ---------- Supabase ----------
+function real(sb){
+  const ok=({data,error})=>{if(error)throw error;return data},urls={};let ch;
+  return {
+    people:async()=>Object.fromEntries(ok(await sb.from('profiles').select('id,name')).map(p=>[p.id,p.name])),
+    rooms:async()=>ok(await sb.rpc('my_rooms')),
+    msgs:async(r,b)=>{let q=sb.from('messages').select('*,reactions(user_id,emoji)').eq('room_id',r).order('id',{ascending:false}).limit(60);if(b)q=q.lt('id',b);return ok(await q).reverse()},
+    send:async(r,m)=>ok(await sb.from('messages').insert({room_id:r,...m})),
+    del:async m=>ok(await sb.from('messages').delete().eq('id',m.id)),
+    react:async(id,e)=>{ok(await sb.from('reactions').delete().eq('message_id',id).eq('user_id',me));if(e)ok(await sb.from('reactions').insert({message_id:id,emoji:e}))},
+    upload:async(r,b)=>{const p=r+'/'+crypto.randomUUID()+'.jpg';ok(await sb.storage.from('photos').upload(p,b,{contentType:'image/jpeg'}));return p},
+    img:async p=>{const u=urls[p];if(u&&u.x>Date.now())return u.u;const d=ok(await sb.storage.from('photos').createSignedUrl(p,3600));urls[p]={u:d.signedUrl,x:Date.now()+3e6};return d.signedUrl},
+    create:async(n,o,g)=>ok(await sb.rpc('create_room',{room_name:n,others:o,grp:g})),
+    read:async r=>ok(await sb.rpc('mark_read',{r})),
+    join:(r,cb)=>{if(ch)sb.removeChannel(ch);ch=sb.channel('typing:'+r).on('broadcast',{event:'t'},x=>cb(x.payload?.u)).subscribe()},
+    typing:u=>ch?.send({type:'broadcast',event:'t',payload:{u}}),
+    listen:()=>{const c=sb.channel('db');for(const table of ['messages','reactions','room_members'])c.on('postgres_changes',{event:'*',schema:'public',table},p=>{if(table==='messages'&&p.eventType==='DELETE')msgs=msgs.filter(m=>m.id!==p.old.id);soon()});c.subscribe(s=>{if(s==='SUBSCRIBED')soon()})}
+  };
+}
+// ---------- Démo ----------
+function fake(){
+  const at=m=>new Date(Date.now()-m*6e4).toISOString();let id=20;const P={me:'Moi',a:'Camille',b:'Louis',c:'Mamie Jo'};
+  const R=[{id:'g',name:'Noël en famille',is_group:true,created_at:at(900),reads:{me:at(30),a:at(1),b:at(1),c:at(1)}},{id:'d',is_group:false,created_at:at(800),reads:{me:at(1),b:at(1)}}];
+  const M=[{id:1,room_id:'g',sender:'c',body:'Qui apporte le fromage jeudi ?',created_at:at(95)},{id:2,room_id:'g',sender:'b',body:'Moi ! D’ailleurs, ça vient d’où la raclette ?',created_at:at(90)},{id:3,room_id:'g',sender:'a',wiki:SAMPLE[1],created_at:at(88),reactions:[{user_id:'c',emoji:'❤️'},{user_id:'b',emoji:'❤️'}]},{id:4,room_id:'g',sender:'a',body:'Voilà, débat clos 😄',created_at:at(20)},{id:5,room_id:'d',sender:'b',body:'Tu as vu les photos d’aurores ?',created_at:at(300)}];
+  const N=['Bien vu !','Je ne savais pas.','Merci, je lis ça ce soir.'];
+  return {people:async()=>P,rooms:async()=>R.map(r=>{const l=M.filter(m=>m.room_id===r.id);return {...r,reads:{...r.reads},last:l.at(-1),unread:l.filter(m=>m.sender!=='me'&&m.created_at>r.reads.me).length}}),
+    msgs:async r=>M.filter(m=>m.room_id===r),
+    send:async(r,m)=>{M.push({id:++id,room_id:r,sender:'me',created_at:at(0),...m});const x=R.find(q=>q.id===r),u=Object.keys(x.reads).find(i=>i!=='me');setTimeout(()=>{if(cur===r)typed(u)},700);setTimeout(()=>{for(const i in x.reads)if(i!=='me')x.reads[i]=at(0);M.push({id:++id,room_id:r,sender:u,body:N[id%3],created_at:at(0)});$('typing').textContent='';refresh()},2200)},
+    del:async m=>{M.splice(M.findIndex(x=>x.id===m.id),1)},react:async(i,e)=>{const m=M.find(x=>x.id===i);m.reactions=(m.reactions||[]).filter(x=>x.user_id!=='me');if(e)m.reactions.push({user_id:'me',emoji:e})},
+    upload:async(r,b)=>URL.createObjectURL(b),img:async p=>p,
+    create:async(n,o,g)=>{const e=!g&&R.find(r=>!r.is_group&&r.reads[o[0]]);if(e)return e.id;const i='r'+(++id);R.push({id:i,name:n||'Groupe',is_group:g,created_at:at(0),reads:Object.fromEntries([...o,'me'].map(u=>[u,at(0)]))});return i},
+    read:async r=>{R.find(x=>x.id===r).reads.me=at(0)},join(){},typing(){},listen(){}};
+}
+// ---------- Démarrage ----------
+async function start(uid){me=uid;$('auth').hidden=true;try{people=await api.people();await loadRooms()}catch(e){oops(e)}api.listen()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me)refresh()});
+if(location.hash==='#chat')try{history.replaceState(null,'','#')}catch{}
+if(DEMO){$('demo').hidden=false;api=fake();start('me')}
+else{
+  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+  s.onerror=()=>oops('supabase-js');
+  s.onload=async()=>{
+    const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{detectSessionInUrl:false}});api=real(sb);$('out').hidden=false;$('out').onclick=async()=>{await sb.auth.signOut({scope:'local'});location.reload()};
+    const {data}=await sb.auth.getSession();if(data.session)return start(data.session.user.id);
+    let up=false;$('auth').hidden=false;
+    $('asw').onclick=()=>{up=!up;document.querySelectorAll('.su').forEach(e=>{e.hidden=!up;e.querySelector('input').required=up});$('ah').textContent=up?'Créer mon compte':'Connexion';$('asw').textContent=up?'J’ai déjà un compte':'Créer mon compte';$('apass').autocomplete=up?'new-password':'current-password';$('aerr').textContent=''};
+    document.querySelector('#auth form').onsubmit=async e=>{e.preventDefault();$('aerr').textContent='';const email=$('amail').value.trim(),password=$('apass').value;
+      const {data,error}=up?await sb.auth.signUp({email,password,options:{data:{name:$('aname').value.trim(),invite:$('acode').value.trim()}}}):await sb.auth.signInWithPassword({email,password});
+      if(error)$('aerr').textContent=/Database error/i.test(error.message)?'Code d’invitation incorrect.':/Invalid login/i.test(error.message)?'E-mail ou mot de passe incorrect.':/already/i.test(error.message)?'Ce compte existe déjà : connectez-vous.':error.message;
+      else if(!data.session)$('aerr').textContent='Compte créé, mais la confirmation par e-mail est encore activée dans Supabase.';
+      else start(data.session.user.id)}};
+  document.head.append(s);
+  navigator.serviceWorker?.register('sw.js').catch(()=>{});
+}
+}
+</script></body></html>
