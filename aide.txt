@@ -6,6 +6,7 @@ Mode d'emploi de l'app, pour aider la personne :
 - Réglages : profil, notifications, apparence (couleur, clair ou sombre, taille du texte), messages importants, mot de passe, suppression du compte.
 - Mot de passe oublié : demander un nouveau lien à la personne qui gère l'app.
 - Groupe : onglet Contacts, « Nouveau groupe ». Toucher le nom d'une conversation ouvre ses réglages : notifications, messages éphémères, fond d'écran, membres, blocage, présence de Claude dans un groupe.
+- Recherche : champ en haut des Discussions. Un mot suffit, ou une vraie question (« le lien qu'Anna m'a envoyé la semaine dernière ») avec « Demander à Claude ». Filtres : photos, vidéos, vocaux, fichiers, liens, sondages. Toi, dans cette conversation, tu ne peux pas chercher dans les autres messages : renvoie vers ce champ.
 - Liste des discussions : appui long pour épingler, mettre en sourdine ou marquer comme lu.
 - Message : appui long pour réagir, répondre, transférer, copier, modifier (15 minutes) ou supprimer ; « Plus… » pour marquer important, traduire, extraire les dates ou lire une photo avec Claude ; glisser vers la droite pour répondre ; double appui pour un cœur.
 - Bouton + à gauche du champ de texte : photo, vidéo, fichier (20 Mo), Wikipédia, sondage, aide à l'écriture ; dans un groupe où Claude est présent, résumé et @Claude.
