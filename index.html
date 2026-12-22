@@ -8,7 +8,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "25"; // même valeur que version.txt
+const APPV = "26"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -247,7 +247,7 @@ function mapCard(l){const c=el('a',{className:'lk',style:'text-decoration:none',
 // Titre et image d'un lien, demandés à Spotify ou YouTube par le téléphone, puis gardés
 const lkM={};function lkInfo(l,f){const k='lk:'+(l.t||'yt')+l.id;let d=lkM[k];if(!d)try{d=JSON.parse(localStorage[k])}catch{}if(d&&!d.then){lkM[k]=d;return f(d)}
   (d||(lkM[k]=(async()=>{try{const u=l.k==='yt'?'https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+l.id):'https://open.spotify.com/oembed?url='+encodeURIComponent(`https://open.spotify.com/${l.t}/${l.id}`),q=await fetch(u,{referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});if(!q.ok)throw 0;const j=await q.json(),o={t:String(j.title||'').slice(0,160),a:l.k==='yt'?String(j.author_name||'').slice(0,80):'',i:/^https:\/\/[\w.-]+\.(spotifycdn\.com|scdn\.co)\//.test(j.thumbnail_url)?j.thumbnail_url:''};if(!o.t)throw 0;try{localStorage[k]=JSON.stringify(o)}catch{}return lkM[k]=o}catch{setTimeout(()=>delete lkM[k],6e4);return null}})())).then(f)}
-function linkCard(l){if(l.k==='map')return mapCard(l);const yt=l.k==='yt',b=el('b',{},yt?'Vidéo YouTube':SPT[l.t]+' Spotify'),sm=el('small',{},yt?'YouTube':SPT[l.t]+' · Spotify'),im=el('img',{alt:'',referrerPolicy:'no-referrer'}),set=d=>{if(!d)return;b.textContent=d.t;if(d.a)sm.textContent=d.a+' · YouTube';if(!yt&&d.i){im.src=d.i;im.hidden=false}};
+function linkCard(l){if(l.k==='map')return mapCard(l);const go=e=>{e.stopPropagation();player(l)};const yt=l.k==='yt',b=el('b',{},yt?'Vidéo YouTube':SPT[l.t]+' Spotify'),sm=el('small',{},yt?'YouTube':SPT[l.t]+' · Spotify'),im=el('img',{alt:'',referrerPolicy:'no-referrer'}),set=d=>{if(!d)return;b.textContent=d.t;if(d.a)sm.textContent=d.a+' · YouTube';if(!yt&&d.i){im.src=d.i;im.hidden=false}};
   if(yt)im.src=`https://i.ytimg.com/vi/${l.id}/hqdefault.jpg`;else im.hidden=true;lkInfo(l,set);
   return yt?el('button',{className:'lk',onclick:go},el('div',{className:'th'},im,el('span',{className:'pb'},ico('M9 6l9 6-9 6z',26))),el('div',{},b,sm))
     :el('a',{className:'lk so',href:`https://open.spotify.com/${l.t}/${l.id}`,target:'_blank',rel:'noopener noreferrer',onclick:e=>e.stopPropagation()},el('div',{className:'th'},ico('M9 18V6l10-2v12M9 18a2.500 2.500 0 11-5 0 2.500 2.500 0 015 0M19 16a2.500 2.500 0 11-5 0 2.500 2.500 0 015 0',46),im),el('div',{},b,sm))}
@@ -336,7 +336,7 @@ function drawMsgs(stick){
       m.forwarded&&el('div',{className:'fw'},'↪ Transféré'),m.quote&&el('button',{className:'q',onclick:e=>{e.stopPropagation();jump(m.room_id,m.quote.id)}},el('b',{},nm(m.quote.sender)),el('span',{},sum(m.quote))),m.file_path&&fileView(m),kind(m)==='audio'&&voiceText(m),
       r.is_group&&first&&m.sender!==me&&el('div',{className:'who',style:`color:light-dark(hsl(${hue(nm(m.sender))} 60% 32%),hsl(${hue(nm(m.sender))} 60% 75%))`},nm(m.sender)),
       im,m.wiki&&el('button',{className:'w',onclick:e=>{e.stopPropagation();wikiOpen(m.wiki)}},wimg(m.wiki)&&el('img',{src:wimg(m.wiki),alt:''}),el('div',{},el('b',{},String(m.wiki.title)),el('span',{},String(m.wiki.text||'')),el('i',{},'Wikipédia'))),
-      m.expenses?expView(m):m.polls?(m.polls.kind==='list'?listView:m.polls.kind==='draw'?drawView:pollView)(m):trView(m,r),m.sender===ai&&!r.is_group&&/\binvit/i.test(m.body||'')&&el('button',{className:'go',style:'width:100%;margin:10px 0 4px',onclick:e=>{e.stopPropagation();invite()}},'Créer le lien d’invitation'),(end||m.edited_at||m.star||m.keeps)&&el('div',{className:'t'},(m.star?'★ ':'')+(m.keeps?'album · ':'')+(m.edited_at?'modifié · ':'')+hm(m.created_at),m.sender===me&&el('span',{className:'tk'+(seen?' ok':''),role:'img',ariaLabel:seen?'Vu':'Envoyé'},seen?'✓✓':'✓')),
+      (()=>{try{return m.expenses?expView(m):m.polls?(m.polls.kind==='list'?listView:m.polls.kind==='draw'?drawView:pollView)(m):trView(m,r)}catch(e){console.error(e);return el('p',{className:'sx'},m.body||'')}})(),m.sender===ai&&!r.is_group&&/\binvit/i.test(m.body||'')&&el('button',{className:'go',style:'width:100%;margin:10px 0 4px',onclick:e=>{e.stopPropagation();invite()}},'Créer le lien d’invitation'),(end||m.edited_at||m.star||m.keeps)&&el('div',{className:'t'},(m.star?'★ ':'')+(m.keeps?'album · ':'')+(m.edited_at?'modifié · ':'')+hm(m.created_at),m.sender===me&&el('span',{className:'tk'+(seen?' ok':''),role:'img',ariaLabel:seen?'Vu':'Envoyé'},seen?'✓✓':'✓')),
       has&&el('span',{className:'rx'},Object.entries(rx).map(([e,n])=>e+(n>1?' '+n:'')).join('  '))));
   }
   shown=Math.max(shown,...msgs.map(m=>m.id));b.replaceChildren(...k);b.scrollTop=low?b.scrollHeight:b.scrollHeight-fromEnd;
