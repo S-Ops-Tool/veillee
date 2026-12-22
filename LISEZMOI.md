@@ -34,9 +34,11 @@ update private.invite set code = 'nouveaucode' returning code;
 En minuscules. Les comptes existants ne sont pas touchés.
 
 ## Limites de cette version
-- Pas de notifications, d'appels ni de chiffrement de bout en bout.
+- Pas d'appels, de statuts ni de chiffrement de bout en bout.
 - L'administrateur du projet Supabase peut techniquement lire les messages.
 - Pas de réinitialisation du mot de passe par e-mail.
-- Toute personne inscrite voit le prénom des autres inscrits.
-- Supprimer un message retire la photo de la conversation, mais son fichier reste dans Supabase.
-- L'indicateur « écrit… » passe par un canal non restreint, qui ne transporte aucun contenu.
+- Toute personne inscrite voit le prénom et la photo des autres, et peut inviter quelqu'un.
+- Fichiers : 20 Mo maximum. Supprimer un message n'efface pas son fichier du stockage.
+
+`schema.sql` contient la première version de la base. Les évolutions (notifications, invitations, groupes, fichiers, assistant)
+sont dans Supabase > Database > Migrations, et les fonctions `assistant` et `push` dans Edge Functions.
