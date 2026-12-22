@@ -1,3 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><title>Essai</title><pre id="o"></pre><script>
-const o=document.getElementById('o');for(const u of ['https://open.spotify.com/oembed?url='+encodeURIComponent('https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC'),'https://open.spotify.com/oembed?url='+encodeURIComponent('https://open.spotify.com/album/4aawyAB9vmqN3uQ7FjRGTy'),'https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v=dQw4w9WgXcQ')])fetch(u).then(async r=>o.append('OK '+r.status+' '+JSON.stringify({...await r.json(),html:0})+'\n\n')).catch(e=>o.append('ECHEC '+u.slice(0,40)+' '+e+'\n\n'));
-</script>
