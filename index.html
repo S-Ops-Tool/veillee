@@ -89,7 +89,7 @@ dialog{margin-bottom:0;width:100vw;border-radius:28px 28px 0 0;padding-bottom:en
 const $=i=>document.getElementById(i), DEMO=!SUPABASE_URL||!SUPABASE_KEY;
 // Tout texte passe par textContent : aucun HTML venant d'un message n'est interprété.
 const el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a in e?e[a]=p[a]:e.setAttribute(a,p[a]);e.append(...k.filter(x=>x!=null&&x!==false));return e};
-let out,api,me,people={},rooms=[],cur=null,msgs=[],more=false;
+let out,ai,api,me,people={},rooms=[],cur=null,msgs=[],more=false;
 const nm=id=>id===me?'Vous':people[id]||'Quelqu’un';
 const other=r=>Object.keys(r.reads).find(i=>i!==me);
 const rn=r=>r.is_group?r.name:nm(other(r));
@@ -211,7 +211,15 @@ const shut=()=>{cur=null;$('txt').blur();$('down').hidden=true;$('app').classLis
 $('back').onclick=()=>{shut();try{history.replaceState(null,'','#')}catch{}};
 addEventListener('hashchange',()=>{if(location.hash!=='#chat'&&cur)shut()});
 let tt;const typed=u=>{if(u===me)return;$('typing').textContent=nm(u)+' écrit…';clearTimeout(tt);tt=setTimeout(()=>$('typing').textContent='',3000)};
-async function post(room,m){try{await api.send(room,m);if(room===cur)await loadMsgs(true);await loadRooms();return true}catch(e){oops(e);return false}}
+// Contact IA : l'app demande une réponse après chaque message envoyé dans sa conversation
+const AIERR={no_key:'La clé Claude n’est pas encore enregistrée dans Supabase.',bad_key:'La clé Claude est refusée. Vérifiez-la dans Supabase.',credit:'Le crédit de la clé Claude est épuisé.',limit:'Limite quotidienne de messages à Claude atteinte.',not_allowed:'Claude n’est pas encore ouvert à votre compte.'};
+async function ask(room){
+  const r=rooms.find(x=>x.id===room);if(!ai||!api.ask||!r||r.is_group||!r.reads[ai])return;
+  const w=()=>{if(cur===room){clearTimeout(tt);$('typing').textContent=nm(ai)+' écrit…'}};w();
+  try{const d=await api.ask(room);if(d?.error&&d.error!=='nothing')toast(AIERR[d.error]||'Claude ne répond pas. Réessayez dans un instant.')}catch(e){console.error(e);toast('Claude ne répond pas. Réessayez dans un instant.')}
+  if(cur===room)$('typing').textContent='';refresh();
+}
+async function post(room,m){try{await api.send(room,m);ask(room);if(room===cur)await loadMsgs(true);await loadRooms();return true}catch(e){oops(e);return false}}
 $('comp').onsubmit=async e=>{e.preventDefault();const t=$('txt'),s=t.value.trim(),room=cur;if(!s)return;
   const w=s.match(/^\/wiki(?:\s+(.+))?$/is);t.value='';size();if(w)return wikiSearch(w[1]||'');
   const card=await wikiLink(s);if(!await post(room,card?{wiki:card}:{body:s})&&cur===room&&!t.value){t.value=s;size()}};
@@ -235,7 +243,8 @@ $('new').onclick=async()=>{try{people=await api.people()}catch(e){return oops(e)
 function real(sb){
   const ok=({data,error})=>{if(error)throw error;return data},urls={};let ch;
   return {
-    people:async()=>Object.fromEntries(ok(await sb.from('profiles').select('id,name')).map(p=>[p.id,p.name])),
+    people:async()=>{const l=ok(await sb.from('profiles').select('id,name,is_ai'));ai=l.find(p=>p.is_ai)?.id;return Object.fromEntries(l.map(p=>[p.id,p.name]))},
+    ask:async room=>ok(await sb.functions.invoke('assistant',{body:{room}})),
     rooms:async()=>ok(await sb.rpc('my_rooms')),
     msgs:async(r,b)=>{let q=sb.from('messages').select('*,reactions(user_id,emoji)').eq('room_id',r).order('id',{ascending:false}).limit(60);if(b)q=q.lt('id',b);return ok(await q).reverse()},
     send:async(r,m)=>ok(await sb.from('messages').insert({room_id:r,...m})),
