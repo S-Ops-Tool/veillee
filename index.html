@@ -8,7 +8,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "21"; // même valeur que version.txt
+const APPV = "22"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -395,7 +395,11 @@ const flag=k=>{try{return localStorage[k]}catch{}},mark=k=>{try{localStorage[k]=
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;if(me)tips()});addEventListener('appinstalled',()=>{bip=null;tips()});
 async function install(){if(bip){bip.prompt();await bip.userChoice.catch(()=>{});bip=null;return tips()}
   show(el('h2',{},'Installer l’app'),el('ol',{className:'steps'},el('li',{},'Touchez Partager, le carré avec une flèche vers le haut, en bas de Safari.'),el('li',{},'Faites défiler et choisissez « Sur l’écran d’accueil », puis « Ajouter ».'),el('li',{},'Ouvrez Communication depuis sa nouvelle icône et reconnectez-vous une fois, avec le même compte.')),el('p',{style:'margin:0'},'Ensuite, l’app se souvient de vous.'),el('button',{className:'go',onclick:close},'Compris'))}
-let late=false,newv=false,vt=Date.now();async function checkV(){if(DEMO||newv||Date.now()-vt<3e5)return;vt=Date.now();try{const r=await fetch('version.txt?'+vt,{cache:'no-store'});if(r.ok&&(await r.text()).trim()!==APPV){newv=true;tips()}}catch{}}
+let late=false,newv=false,vt=Date.now();async function checkV(back){if(DEMO||Date.now()-vt<(back?15e3:12e4))return;vt=Date.now();try{const r=await fetch('version.txt?'+vt,{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d+$/.test(v)||+v<=+APPV)return;if(back&&calm())return renew(v);if(!newv){newv=true;tips()}}catch{}}
+// Mise à jour automatique au retour dans l'app, seulement si rien n'est en cours
+const calm=()=>!call&&!mr&&!dc&&!ctx&&!selM&&!$('dlg').open&&!$('txt').value.trim()&&!Object.values(drafts).some(t=>t?.trim())&&['cm','mv','sv','rec'].every(i=>$(i).hidden);
+function renew(v){try{if(sessionStorage.upd===v){if(!newv){newv=true;tips()}return}sessionStorage.upd=v;history.replaceState(null,'',location.pathname+(cur?'#r='+cur:''))}catch{return}location.reload()}
+setInterval(()=>{if(!document.hidden&&me)checkV()},6e4);
 function tips(){const t=[];
   if(admin&&late)t.push(el('div',{className:'tip'},el('p',{},'La sauvegarde hebdomadaire n’a pas fonctionné depuis plus de 9 jours.'),el('button',{className:'alt',onclick:()=>{late=false;tips();backupUI()}},'Voir')));
   if(newv)t.push(el('div',{className:'tip'},el('p',{},'Une nouvelle version de l’app est disponible.'),el('button',{className:'go',onclick:()=>location.reload()},'Actualiser')));else
@@ -774,7 +778,7 @@ async function start(uid){me=uid;$('auth').hidden=true;try{people=await api.peop
   if(canPush()&&Notification.permission==='granted'&&!flag('nopush'))subscribe().catch(e=>console.error(e));
   const h=first.match(/^#r=([0-9a-f-]{36})$/);if(h&&rooms.some(r=>r.id===h[1]))open(h[1])}
 navigator.serviceWorker?.addEventListener('message',async e=>{const id=e.data?.room;if(!id||!me)return;if(!rooms.some(r=>r.id===id))await loadRooms();if(rooms.some(r=>r.id===id))open(id)});
-document.addEventListener('visibilitychange',()=>{beat();if(!document.hidden&&me){refresh();checkV()}});
+document.addEventListener('visibilitychange',()=>{beat();if(!document.hidden&&me){refresh();checkV(true)}});
 const first=location.hash,shp=new URLSearchParams(location.search),shared=[shp.get('title'),shp.get('text'),shp.get('url')].filter((x,i,a)=>x&&a.findIndex(y=>y&&y.includes(x))===i).join(' ').slice(0,3000);if(shared)try{history.replaceState(null,'',location.pathname+location.hash)}catch{}
 let inv=(first.match(/^#i=([a-z0-9]{6,20})$/i)||[])[1];try{if(inv)localStorage.inv=inv;else inv=localStorage.inv}catch{}
 if(first)try{history.replaceState(null,'','#')}catch{}
