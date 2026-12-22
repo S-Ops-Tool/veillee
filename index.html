@@ -8,7 +8,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "20"; // même valeur que version.txt
+const APPV = "21"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -385,7 +385,7 @@ async function invite1(){let c;try{c=await api.invite()}catch(e){return /too_man
     el('button',{className:'alt',onclick:()=>navigator.clipboard.writeText(text).then(()=>toast('Invitation copiée')).catch(()=>toast('Copie impossible'))},'Copier l’invitation'),el('div',{className:'code'},c))}
 // ---------- Notifications ----------
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),APP=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-const canPush=()=>'PushManager'in window&&'Notification'in window&&!!navigator.serviceWorker&&!!api.savePush;let pushed=false;
+const canPush=()=>'PushManager'in window&&'Notification'in window&&!!navigator.serviceWorker&&!!api.savePush;let pushed=false,phide=null;
 const key=()=>Uint8Array.from(atob(VAPID.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-VAPID.length%4)%4)),c=>c.charCodeAt(0));
 async function subscribe(){const g=await navigator.serviceWorker.ready,j=(await g.pushManager.getSubscription()||await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key()})).toJSON();await api.savePush(j.endpoint,j.keys.p256dh,j.keys.auth);pushed=true}
 async function enable(){const p=await Notification.requestPermission();if(p!=='granted'){tips();return toast('Notifications refusées. Vous pouvez les autoriser dans les réglages du téléphone.')}try{await subscribe();try{delete localStorage.nopush}catch{}toast('Notifications activées')}catch(e){oops(e)}tips()}
@@ -509,7 +509,7 @@ function profileUI(){const n=el('input',{value:people[me]||'',maxLength:40,ariaL
   show(el('h2',{},'Mon profil'),f,el('button',{className:'ln',onclick:()=>f.click()},av(people[me]||'?',false,me),'Changer ma photo'),el('label',{},'Prénom',n),el('button',{className:'go',onclick:async()=>{if(!n.value.trim())return;try{await api.name(n.value.trim());await reMe();close();toast('Profil enregistré')}catch(e){oops(e)}}},'Enregistrer'))}
 function settings(){const G=(t,...k)=>{k=k.filter(Boolean);return k.length?[t&&el('p',{className:'gh'},t),el('div',{className:'gp'},...k)]:[]},t=look();
   $('pane').replaceChildren(...[el('button',{className:'pf',onclick:profileUI},av(people[me]||'?',false,me),el('span',{style:'flex:1'},el('b',{},people[me]||''),el('small',{},'Photo et prénom')),ico(CH,20)),
-    ...G('',canPush()&&togg('Notifications',pushed,async(v,i)=>{if(v){await enable();i.checked=pushed}else await disable().catch(oops);settings()}),pushed&&set('M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4','Tester une notification',async()=>{try{const d=await api.testPush();toast(d?.ok?'Verrouillez votre téléphone : notification dans 8 secondes.':'Test impossible. Réactivez les notifications.')}catch(e){oops(e)}}),
+    ...G('',canPush()&&togg('Notifications',pushed,async(v,i)=>{if(v){await enable();i.checked=pushed}else await disable().catch(oops);settings()}),pushed&&api.pushHide&&phide!==null&&togg('Masquer le contenu',phide,async(v,i)=>{try{phide=await api.pushHide(v);toast(phide?'Les notifications diront seulement « Nouveau message ».':'Le nom et le message s’afficheront.')}catch(e){i.checked=phide;oops(e)}}),pushed&&set('M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4','Tester une notification',async()=>{try{const d=await api.testPush();toast(d?.ok?'Verrouillez votre téléphone : notification dans 8 secondes.':'Test impossible. Réactivez les notifications.')}catch(e){oops(e)}}),
       set('M12 21a9 9 0 110-18c5 0 9 3 9 7 0 3-2 4-4 4h-2a2 2 0 00-1 4c0 2-1 3-2 3M7.500 11h.01M11 7.500h.01M15.500 8.500h.01','Apparence',lookUI,{v:(LOOK.find(x=>x[1]===t.c)||LOOK[0])[0]}),set(I.st,'Messages importants',important)),
     ...G('',set(ADD,'Inviter un proche',invite),api.pass&&set('M7 11h10v9H7zM9 11V8a3 3 0 016 0v3','Changer mon mot de passe',passUI)),
     ...(admin?G('Administration',set(I.ai,'Claude : usage et coût',adminUI),api.account&&set('M15 8a4 4 0 11-4 4M11.500 11.500L4 19v2h3v-2h2v-2h2l2-2','Mots de passe oubliés',accessUI),api.backup&&set('M12 4v11M7 10l5 5 5-5M4 20h16','Sauvegarde',backupUI)):[]),
@@ -646,12 +646,14 @@ function head(){const r=rooms.find(x=>x.id===cur);if(r)$('txt').placeholder=r.is
 async function open(id){
   if(mr){keep=false;mr.stop()}ctx=null;setCtx(null);$('txt').value=drafts[id]||'';size();cur=id;online=false;msgs=[];more=false;shown=0;atEnd=true;$('down').hidden=true;paintWall();$('empty').hidden=true;document.querySelectorAll('.c').forEach(e=>e.hidden=false);$('msgs').replaceChildren();$('typing').textContent='';{const q=rooms.find(x=>x.id===id);$('sum').hidden=!(q?.is_group&&q.reads[ai]&&q.unread>=3&&api.tool);if(!$('sum').hidden){const n=q.unread,since=q.reads[me];$('sum').textContent='✦ Résumer les '+n+' messages non lus';$('sum').onclick=()=>{$('sum').hidden=true;tool({kind:'summary',room:id,since},'Résumé')}}}
   $('app').classList.add('open');if(location.hash!=='#chat')try{location.hash='chat'}catch{}
-  head();who();drawRooms();api.join(id,typed);navigator.serviceWorker?.getRegistration?.().then(g=>g?.getNotifications({tag:id})).then(l=>l?.forEach(n=>n.close())).catch(()=>{});
+  head();who();drawRooms();api.join(id,typed);navigator.serviceWorker?.getRegistration?.().then(g=>g?.getNotifications()).then(l=>l?.forEach(n=>{if(n.data?.room===id)n.close()})).catch(()=>{});
   try{await loadMsgs(true);await seenNow();await loadRooms()}catch(e){oops(e)}
   try{if(!localStorage.tip){localStorage.tip=1;toast('Appui long : options. Glissez à droite : répondre. Double appui : ❤️')}}catch{}
 }
 const shut=()=>{$('sum').hidden=true;if(mr){keep=false;mr.stop()}if(dc)dicEnd();cur=null;setTimeout(()=>{if(!cur)$('ctx').hidden=true},290);$('txt').blur();$('down').hidden=true;$('app').classList.remove('open');setTimeout(()=>{if(!cur){document.querySelectorAll('.c').forEach(e=>e.hidden=true);$('empty').hidden=false}},290);drawRooms()};
-$('back').onclick=()=>{shut();try{history.replaceState(null,'','#')}catch{}};
+$('back').onclick=()=>{const h=location.hash==='#chat';shut();try{if(h&&!IOS)history.back();else history.replaceState(null,'','#')}catch{}};
+// Android : la touche Retour ferme d'abord le panneau ouvert
+if(!IOS&&window.CloseWatcher)for(const [i,f] of [['cm',()=>uncm()],['mv',()=>{$('mv').hidden=true;$('mv').replaceChildren()}],['sv',()=>unview()]]){let w=null;new MutationObserver(()=>{const on=!$(i).hidden;if(on&&!w){try{w=new CloseWatcher();w.onclose=()=>{w=null;if(!$(i).hidden)f()}}catch{w=null}}else if(!on&&w){const x=w;w=null;x.destroy()}}).observe($(i),{attributes:true,attributeFilter:['hidden']})}
 addEventListener('hashchange',()=>{if(location.hash!=='#chat'&&cur)shut()});
 let tt;const typed=u=>{if(u===me)return;$('typing').textContent=nm(u)+' écrit…';clearTimeout(tt);tt=setTimeout(()=>$('typing').textContent='',3000)};
 // Contact IA : l'app demande une réponse après chaque message envoyé dans sa conversation
@@ -736,7 +738,7 @@ function real(sb){
     invite:async()=>ok(await sb.rpc('create_invite')),groupInv:async stop=>ok(await sb.rpc('group_invite',{stop})),name:async name=>ok(await sb.from('profiles').update({name}).eq('id',me)),
     photo:async b=>{const p=me+'/'+crypto.randomUUID()+'.jpg';ok(await sb.storage.from('avatars').upload(p,b,{contentType:'image/jpeg'}));ok(await sb.from('profiles').update({avatar:p}).eq('id',me))},
     search:async b=>ok(await sb.rpc('search_messages',b)),find:async q=>ok(await sb.functions.invoke('find',{body:{q}})),
-    savePush:async(e,p,a)=>ok(await sb.rpc('save_push',{e,p,a})),dropPush:async e=>ok(await sb.rpc('drop_push',{e})),beat:async v=>ok(await sb.rpc('beat',{on_screen:v})),testPush:async()=>ok(await sb.functions.invoke('push',{body:{action:'test'}})),
+    savePush:async(e,p,a)=>ok(await sb.rpc('save_push',{e,p,a})),pushHide:async hide=>ok(await sb.rpc('push_privacy',{hide})),dropPush:async e=>ok(await sb.rpc('drop_push',{e})),beat:async v=>ok(await sb.rpc('beat',{on_screen:v})),testPush:async()=>ok(await sb.functions.invoke('push',{body:{action:'test'}})),
     create:async(n,o,g)=>ok(await sb.rpc('create_room',{room_name:n,others:o,grp:g})),
     read:async r=>ok(await sb.rpc('mark_read',{r})),
     join:(r,cb)=>{if(ch)sb.removeChannel(ch);ch=sb.channel('typing:'+r).on('broadcast',{event:'t'},x=>cb(x.payload?.u)).subscribe()},
@@ -768,7 +770,7 @@ async function join(){const go=async c=>{await api.redeem(c,uname);inv=null;try{
   if(inv)try{return await go(inv)}catch(e){console.error(e)}
   const i=el('input',{autocapitalize:'none',autocomplete:'off',ariaLabel:'Code d’invitation',value:inv||''}),er=el('p',{className:'err'});$('auth').hidden=false;document.querySelector('#auth form').hidden=true;$('inst').hidden=false;
   $('inst').replaceChildren(el('h2',{},'Votre invitation'),el('p',{style:'margin:0'},'Rouvrez le lien reçu, ou saisissez le code qui se trouve à la fin du lien.'),i,er,el('button',{className:'go',onclick:async()=>{er.textContent='';try{await go(i.value)}catch{er.textContent='Code incorrect, expiré ou déjà utilisé.'}}},'Continuer'),out||'')}
-async function start(uid){me=uid;$('auth').hidden=true;try{people=await api.people();if(!people[me])return join();if(inv)await useInv();$('meb').replaceChildren(av(people[me]||'?',false,me));await loadRooms()}catch(e){oops(e)}api.listen();beat();tips();if(shared&&!h0){h0=true;shareUI(shared)}Promise.all([api.blocks?.(),api.isAdmin?.()]).then(([b,a])=>{blocks=b||[];admin=!!a;if(tab==='me')drawTab();if(admin&&api.backup)api.backup().then(x=>{if(x?.at&&Date.now()-new Date(x.at)>9*864e5){late=true;tips()}}).catch(()=>{})}).catch(e=>console.error(e));loadStat();incoming();if(IOS&&!APP&&!DEMO&&!flag('guide')){mark('guide');install()}
+async function start(uid){me=uid;$('auth').hidden=true;try{people=await api.people();if(!people[me])return join();if(inv)await useInv();$('meb').replaceChildren(av(people[me]||'?',false,me));await loadRooms()}catch(e){oops(e)}api.listen();beat();tips();if(shared&&!h0){h0=true;shareUI(shared)}api.pushHide?.(null).then(v=>{phide=v;if(tab==='me')drawTab()}).catch(e=>console.error(e));Promise.all([api.blocks?.(),api.isAdmin?.()]).then(([b,a])=>{blocks=b||[];admin=!!a;if(tab==='me')drawTab();if(admin&&api.backup)api.backup().then(x=>{if(x?.at&&Date.now()-new Date(x.at)>9*864e5){late=true;tips()}}).catch(()=>{})}).catch(e=>console.error(e));loadStat();incoming();if(IOS&&!APP&&!DEMO&&!flag('guide')){mark('guide');install()}
   if(canPush()&&Notification.permission==='granted'&&!flag('nopush'))subscribe().catch(e=>console.error(e));
   const h=first.match(/^#r=([0-9a-f-]{36})$/);if(h&&rooms.some(r=>r.id===h[1]))open(h[1])}
 navigator.serviceWorker?.addEventListener('message',async e=>{const id=e.data?.room;if(!id||!me)return;if(!rooms.some(r=>r.id===id))await loadRooms();if(rooms.some(r=>r.id===id))open(id)});
