@@ -1,5 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><title>Essai de transcription</title><pre id="o">…</pre><script type="module">
-const w=new Worker('../voix.js',{type:'module'}),o=document.getElementById('o'),t0=performance.now(),say=s=>o.textContent+='\n'+((performance.now()-t0)/1000).toFixed(1)+' s '+s;
-w.onerror=e=>say('ERREUR '+e.message);w.onmessage=({data:d})=>{if(d.load!==undefined)o.dataset.l=d.load.toFixed(2);else say(JSON.stringify(d)+' chargé '+o.dataset.l)};
-for(const [l,n] of [['fr','french'],['it','italian']]){const b=await(await fetch(l+'.m4a')).arrayBuffer(),a=await new OfflineAudioContext(1,1,16000).decodeAudioData(b);w.postMessage({id:l,pcm:a.getChannelData(0).slice(),lang:n})}
-</script>
