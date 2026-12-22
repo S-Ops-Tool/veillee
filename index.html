@@ -8,7 +8,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "15"; // même valeur que version.txt
+const APPV = "16"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -532,7 +532,7 @@ function menu(m){
     m.sender===me&&m.body&&!m.polls&&Date.now()-new Date(m.created_at)<15*6e4&&it('ed','Modifier',()=>{setCtx({ed:true,m});$('txt').value=m.body;size();$('txt').focus()}),
     m.body&&aiRoom&&aiRoom.id!==m.room_id&&it('ai','Demander à Claude',async()=>{const t='À propos de ce message : « '+m.body.slice(0,1500)+' »\n';await open(aiRoom.id);$('txt').value=t;size();$('txt').focus()}),
     it('rm','Supprimer',()=>erase(m),true),el('hr'),
-    el('li',{},el('button',{onclick:e=>{if(!armed&&e.detail)return;ul.replaceChildren(it('st',m.star?'Retirer des importants':'Marquer important',()=>api.star(m.id,!m.star).then(loadMsgs).catch(oops)),m.body?it('wi','Voir sur Wikipédia',()=>wikiSearch(m.body)):'',api.tool&&m.body?it('tr','Traduire',()=>translate(m)):'',api.tool&&m.image_path?it('im','Lire la photo avec Claude',()=>tool({kind:'photo',message:m.id},'Photo')):'',api.tool&&(m.body||m.image_path)?it('ca','Extraire les dates',()=>dates(m)):'',it('nf','Infos',()=>infos(m)));place()}},ico(I.mo,23),'Plus…')));
+    el('li',{},el('button',{onclick:e=>{if(!armed&&e.detail)return;ul.replaceChildren(it('st',m.star?'Retirer des importants':'Marquer important',()=>api.star(m.id,!m.star).then(loadMsgs).catch(oops)),m.body?it('wi','Voir sur Wikipédia',()=>wikiSearch(m.body)):'',api.tool&&m.body?it('tr','Traduire',()=>translate(m)):'',api.tool&&(m.image_path||/^(yt|sp)$/.test(linkOf(m.body||'')?.k))?it('im','Lire l’image avec Claude',()=>tool({kind:'photo',message:m.id},'Image')):'',api.tool&&(m.body||m.image_path)?it('ca','Extraire les dates',()=>dates(m)):'',it('nf','Infos',()=>infos(m)));place()}},ico(I.mo,23),'Plus…')));
   const copy=src.cloneNode(true);copy.removeAttribute('data-id');copy.removeAttribute('tabindex');copy.classList.remove('pop','flash');copy.inert=true;
   const box=el('div',{},el('div',{className:'eb gl'},...['👍','❤️','😂','😮','😢','🙏'].map(e=>el('button',{className:e===mineR?'on':'',ariaLabel:'Réagir '+e,onclick:ok(()=>react(e))},e)),el('button',{ariaLabel:'Autre emoji',onclick:ok(()=>show(el('h2',{},'Réagir'),el('div',{className:'grid'},...EMO.map(e=>el('button',{ariaLabel:'Réagir '+e,onclick:()=>{close();react(e)}},e)))))},ico('M12 5v14M5 12h14',24))),copy,ul);
   const place=()=>{const safe=innerWidth<761?54:12,max=innerHeight-box.offsetHeight-22;box.style.top=Math.max(safe,Math.min(R.top-66,max))+'px'};
