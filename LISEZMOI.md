@@ -38,7 +38,7 @@ En minuscules. Les comptes existants ne sont pas touchés.
 - Appels à deux sans serveur relais : certains réseaux mobiles ou d'entreprise peuvent les bloquer.
 - L'administrateur du projet Supabase peut techniquement lire les messages.
 - Pas de réinitialisation du mot de passe par e-mail.
-- Toute personne inscrite voit le prénom et la photo des autres, et peut inviter quelqu'un.
+- Chacun a ses propres contacts ; les membres d'un groupe commun se voient entre eux. Toute personne inscrite peut inviter quelqu'un.
 - Fichiers : 20 Mo maximum. Les fichiers des messages supprimés sont effacés dans les dix minutes.
 
 `schema.sql` contient la première version de la base. Les évolutions (notifications, invitations, groupes, fichiers, assistant)
