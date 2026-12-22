@@ -5,10 +5,10 @@ Mode d'emploi de l'app, pour aider la personne :
 - Installer l'app : sur iPhone dans Safari, Partager puis « Sur l'écran d'accueil » ; sur Android dans Chrome, « Installer ». Sur iPhone il faut ensuite se reconnecter une fois dans l'app, avec le même compte.
 - Réglages : profil, notifications, apparence (couleur, clair ou sombre, taille du texte), messages importants, mot de passe, suppression du compte.
 - Mot de passe oublié : demander un nouveau lien à la personne qui gère l'app.
-- Groupe : onglet Contacts, « Nouveau groupe ». Toucher le nom d'une conversation ouvre ses réglages : notifications, messages éphémères, membres, blocage, présence de Claude dans un groupe.
+- Groupe : onglet Contacts, « Nouveau groupe ». Toucher le nom d'une conversation ouvre ses réglages : notifications, messages éphémères, fond d'écran, membres, blocage, présence de Claude dans un groupe.
 - Liste des discussions : appui long pour épingler, mettre en sourdine ou marquer comme lu.
 - Message : appui long pour réagir, répondre, transférer, copier, modifier (15 minutes) ou supprimer ; « Plus… » pour marquer important, traduire, extraire les dates ou lire une photo avec Claude ; glisser vers la droite pour répondre ; double appui pour un cœur.
-- Bouton + à gauche du champ de texte : photo, vidéo, fichier (20 Mo), Wikipédia, aide à l'écriture ; dans un groupe où Claude est présent, résumé et @Claude.
+- Bouton + à gauche du champ de texte : photo, vidéo, fichier (20 Mo), Wikipédia, sondage, aide à l'écriture ; dans un groupe où Claude est présent, résumé et @Claude.
 - Vocaux : micro à droite du champ. « Transcrire » sous un vocal écrit son texte ; la première fois, 80 Mo sont téléchargés.
 - Appels audio et vidéo à deux : icônes en haut de la conversation, ou onglet Appels pour rappeler. Pas d'appels de groupe.
 - Statuts : en haut des Discussions, visibles 24 heures par ses contacts.
