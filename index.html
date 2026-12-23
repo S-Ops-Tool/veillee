@@ -8,7 +8,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "30"; // même valeur que version.txt
+const APPV = "31"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -2864,6 +2864,33 @@ body:has(#auth:not([hidden])) #tabs {
 }
 .rep.fait {
   opacity: 0.55;
+}
+#ordi {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--mine);
+  color: #fff;
+  display: grid;
+  align-content: center;
+  gap: 40px;
+  padding: 60px;
+  font-size: 40px;
+  line-height: 1.35;
+}
+#ordi b {
+  font-size: 56px;
+  line-height: 1.15;
+}
+#ordi p {
+  margin: 0;
+}
+#ordi button {
+  font-size: 34px;
+  min-height: 100px;
+  border-radius: 50px;
+  background: #ffffff26;
+  color: #fff;
 }
 </style><script>try{const t=JSON.parse(localStorage.look||'{}'),h=document.documentElement;if(/^#[0-9a-f]{6}$/i.test(t.c))h.style.setProperty('--mine',t.c);if(t.m==='light'||t.m==='dark')h.dataset.m=t.m;if(+t.f>=15&&+t.f<=21)h.style.setProperty('--fs',t.f+'px')}catch{}</script></head><body>
 <div id="auth" hidden><div class="hi"><img src="icon-180.png" alt=""><b>Communication</b>Vos proches, et Wikipédia en plus.</div><div class="in" id="inst" hidden style="background:var(--bg);border-radius:28px;width:min(400px,100%)"></div><form class="in"><h2 id="ah">Connexion</h2><p id="hint" style="margin:0" hidden></p><button type="button" class="go" id="gg" hidden>Continuer avec Google</button><div class="or" id="gor" hidden>ou avec un e-mail</div>
@@ -11617,6 +11644,38 @@ if (DEMO) {
   };
   document.head.append(s);
   navigator.serviceWorker?.register('sw.js').catch(() => {});
+}
+// ---------- Téléphone réglé sur « version pour ordinateur » ----------
+// La page fait alors 980 points de large : après l'inscription, le téléphone reste zoomé sur une zone vide et tout semble noir.
+if (
+  navigator.maxTouchPoints > 0 &&
+  innerWidth > 760 &&
+  innerHeight > innerWidth &&
+  /X11; Linux/.test(navigator.userAgent) &&
+  !flag('ordi')
+) {
+  const d = el(
+    'div',
+    { id: 'ordi', role: 'alertdialog' },
+    el('b', {}, 'Votre navigateur affiche la version pour ordinateur'),
+    el(
+      'p',
+      {},
+      'Sur un téléphone, l’app paraît alors minuscule ou toute noire. Ouvrez le menu du navigateur, en bas ou en haut à droite, et désactivez « Version pour ordinateur ».',
+    ),
+    el(
+      'button',
+      {
+        onclick: () => {
+          mark('ordi');
+          d.remove();
+        },
+      },
+      'Continuer quand même',
+    ),
+  );
+  document.body.append(d);
+  addEventListener('resize', () => innerWidth <= 760 && d.remove());
 }
 }
 </script></body></html>
