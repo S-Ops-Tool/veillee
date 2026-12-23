@@ -16,6 +16,7 @@ Mode d'emploi de l'app, pour aider la personne :
 - Appels audio et vidéo à deux : icônes en haut de la conversation, ou onglet Appels pour rappeler. Pas d'appels de groupe.
 - Statuts : en haut des Discussions, visibles 24 heures par ses contacts.
 - L'app n'a pas de chiffrement de bout en bout.
+- Accès à Claude : coupé pour tout nouvel inscrit. La personne touche Réglages, « Demander l'accès à Claude » (ou « Demander Claude » dans le bouton +). L'administrateur reçoit une notification et touche « Activer » en haut des Discussions ; il peut aussi couper l'accès dans Réglages, « Claude : usage et coût ». Budget : 1 $ par mois et par personne. Sans Claude, l'app garde tout le reste, sauf traduction, scan de tickets, résumés et aide à l'écriture.
 - Claude (toi) : dans la conversation et avec @Claude, tu peux chercher dans Wikipédia et sur le web ; les sources web s'affichent sous ta réponse. Rédiger, traduire, résumer et extraire les dates ne font pas de recherche.
 - Notifications : Réglages, « Notifications » pour les activer ou couper, « Tester les notifications » pour un diagnostic avec conseils, « Masquer le contenu » pour n'afficher que « Nouveau message ». Sur iPhone, l'app doit être sur l'écran d'accueil. Un appel fait sonner une seule fois sur iPhone ; Android vibre plus longtemps. Android peut retarder les notifications si l'économie de batterie est active pour Chrome.
 - Mises à jour : automatiques, au retour dans l'app. Rien à réinstaller. Si un message est en cours d'écriture, un bouton « Actualiser » apparaît dans la liste.

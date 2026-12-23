@@ -8,7 +8,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "28"; // même valeur que version.txt
+const APPV = "29"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -2977,7 +2977,8 @@ const ico = (d, z = 24) => {
 }; // tracés fixes uniquement
 const hm = (d) => new Date(d).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' });
 const kind = (m) => (m.file_type || '').split('/')[0];
-const sysT = /^(📹|📞|📍 Ma position|🚗|🚆|🚶|🚲|Bonjour .{1,40}, je suis Claude, une IA)/;
+const sysT =
+  /^(📹|📞|📍 Ma position|🚗|🚆|🚶|🚲|Bonjour .{1,40}, je suis Claude, une IA|Claude est activé pour votre compte)/;
 const short = (t) =>
   t
     .replace(/https?:\/\/\S+/g, (u) =>
@@ -6475,8 +6476,50 @@ function renew(v) {
 setInterval(() => {
   if (!document.hidden && me) checkV();
 }, 6e4);
+const aiSkip = new Set();
 function tips() {
   const t = [];
+  for (const q of aiSt.reqs.filter((q) => !aiSkip.has(q.id)))
+    t.push(
+      el(
+        'div',
+        { className: 'tip' },
+        el('p', {}, brut(q.name), ' ', el('span', {}, 'demande l’accès à Claude')),
+        el(
+          'div',
+          { className: 'flex' },
+          el(
+            'button',
+            {
+              className: 'go',
+              onclick: async (e) => {
+                e.target.disabled = true;
+                try {
+                  await api.aiUser(q.id, true);
+                  toast('Claude activé pour ' + q.name);
+                  aiState();
+                } catch (x) {
+                  e.target.disabled = false;
+                  oops(x);
+                }
+              },
+            },
+            'Activer',
+          ),
+          el(
+            'button',
+            {
+              className: 'alt',
+              onclick: () => {
+                aiSkip.add(q.id);
+                tips();
+              },
+            },
+            'Plus tard',
+          ),
+        ),
+      ),
+    );
   if (admin && late)
     t.push(
       el(
@@ -7282,6 +7325,13 @@ async function adminUI() {
       el('label', {}, 'Budget mensuel ($)', b),
     ),
     el('button', { className: 'go', onclick: () => save(a.enabled) }, 'Enregistrer'),
+    el(
+      'small',
+      {},
+      'Claude est coupé à l’inscription : activez-le ici, personne par personne. Chacun est limité à ' +
+        usd(a.per_user ?? 1) +
+        ' par mois, sauf vous.',
+    ),
     el('div', { className: 'sec', style: 'margin-left:0' }, 'Par personne, ce mois'),
     ...a.users.map((u) =>
       el(
@@ -7295,7 +7345,11 @@ async function adminUI() {
           el(
             'small',
             { style: 'display:block;color:var(--dim);font-size:14px' },
-            u.n + ' questions · ' + usd(u.month) + (+u.today ? ' · ' + u.today + ' aujourd’hui' : ''),
+            (u.asked ? 'demande Claude · ' : '') +
+              u.n +
+              ' questions · ' +
+              usd(u.month) +
+              (+u.today ? ' · ' + u.today + ' aujourd’hui' : ''),
           ),
         ),
         el('input', {
@@ -7307,7 +7361,10 @@ async function adminUI() {
             const v = e.target.checked;
             api
               .aiUser(u.id, v)
-              .then(() => toast('Claude ' + (v ? 'activé' : 'désactivé') + ' pour ' + u.name))
+              .then(() => {
+                toast('Claude ' + (v ? 'activé' : 'désactivé') + ' pour ' + u.name);
+                aiState();
+              })
               .catch((x) => {
                 e.target.checked = !v;
                 oops(x);
@@ -7843,6 +7900,7 @@ function settings() {
       ...G(
         '',
         set(ADD, 'Inviter un proche', invite),
+        !aiSt.on && aiSt.can_ask && set(I.ai, 'Demander l’accès à Claude', askAiUI),
         api.pass && set('M7 11h10v9H7zM9 11V8a3 3 0 016 0v3', 'Changer mon mot de passe', passUI),
       ),
       ...(admin
@@ -8166,7 +8224,7 @@ function menu(m) {
         .catch(oops);
   const it = (i, t, f, red) =>
       el('li', {}, el('button', { className: red ? 'err' : '', onclick: ok(f) }, ico(I[i], 23), t)),
-    aiRoom = ai && rooms.find((r) => !r.is_group && r.reads[ai]);
+    aiRoom = api.tool && ai && rooms.find((r) => !r.is_group && r.reads[ai]);
   const ul = el(
     'ul',
     { className: 'gl' },
@@ -8347,6 +8405,7 @@ function selOff(clear) {
   }
 }
 function selPlace() {
+  $('selcl').hidden = !api.tool;
   const s = selNow(),
     B = $('selb');
   if (!s || !selM) return;
@@ -8418,6 +8477,7 @@ $('msgs').addEventListener(
     act('Répondre', (m) => reply(m)),
     act('•••', (m) => menu(m), 'Autres actions'),
   );
+  B.children[2].id = 'selcl';
 }
 function erase(m) {
   show(
@@ -8959,6 +9019,67 @@ const toolErr = (d) =>
       ...AIERR,
     }[d?.error] || 'Claude ne répond pas. Réessayez dans un instant.',
   );
+// Claude est coupé à l'inscription. Coupé, ses boutons disparaissent ; la personne peut le demander à l'administrateur.
+let aiSt = { on: true, can_ask: false, asked: false, reqs: [] },
+  aiFull = null;
+async function aiState() {
+  if (!api.myAi) return;
+  let s;
+  try {
+    s = await api.myAi();
+  } catch (e) {
+    return console.error(e);
+  }
+  if (!s) return;
+  aiFull ??= { tool: api.tool, outils: api.outils, find: api.find, ask: api.ask };
+  const was = aiSt.on,
+    n = JSON.stringify(s) !== JSON.stringify(aiSt);
+  aiSt = s;
+  for (const k in aiFull) api[k] = s.on ? aiFull[k] : undefined;
+  if (!n) return;
+  tips();
+  if (tab === 'me') drawTab();
+  if (cur && was !== s.on) {
+    head();
+    drawMsgs();
+  }
+}
+function askAiUI() {
+  if (aiSt.asked) return toast('Demande déjà envoyée. Claude vous écrira dès qu’il sera activé.');
+  show(
+    el('h2', {}, 'Demander l’accès à Claude'),
+    el(
+      'p',
+      { style: 'margin:0' },
+      'Claude est une IA. Il répond à vos questions, traduit les messages, lit les tickets de caisse et aide à écrire.',
+    ),
+    el(
+      'p',
+      { style: 'margin:0' },
+      'La personne qui gère l’app reçoit votre demande avec votre prénom et active Claude pour vous. Elle voit ensuite combien de fois vous l’utilisez et le coût. Ce que vous confiez à Claude est envoyé à Anthropic.',
+    ),
+    el(
+      'button',
+      {
+        className: 'go',
+        onclick: async (e) => {
+          e.target.disabled = true;
+          try {
+            await api.askAi();
+            close();
+            toast('Demande envoyée. Claude vous écrira dès qu’il sera activé.');
+            aiState();
+          } catch (x) {
+            e.target.disabled = false;
+            oops(x);
+          }
+        },
+      },
+      'Envoyer la demande',
+    ),
+    el('button', { className: 'alt', onclick: close }, 'Annuler'),
+  );
+}
 async function run(q) {
   show(el('h2', {}, 'Claude'), el('p', { className: 'rs' }, T('Un instant…')));
   const box = $('box').firstChild;
@@ -9231,6 +9352,7 @@ function plus() {
       navigator.clipboard?.readText && it('li', 'Lien', '#6b4fc4', paste),
       it('wi', 'Wikipédia', '#4a4f57', () => wikiSearch($('txt').value.trim())),
       T && it('ai', 'Rédiger avec Claude', '#a8481f', writeHelp),
+      !T && aiSt.can_ask && it('ai', 'Demander Claude', '#a8481f', askAiUI),
       hum && api.addExp && it('eu', 'Frais', '#0e7a5f', () => fraisUI(r.id)),
       api.mkList && it('ls', 'Liste', '#1f6fd6', () => listUI(r.id)),
       r.is_group && api.mkDraw && it('gi', 'Tirage', '#c2273a', () => drawUI(r.id)),
@@ -9386,6 +9508,7 @@ async function loadRooms() {
   if (rooms.some((r) => Object.keys(r.reads).some((u) => !people[u]))) people = await api.people();
   drawRooms();
   if (cur) head();
+  if (!aiSt.on) aiState();
 }
 async function loadMsgs(stick) {
   const id = cur;
@@ -9430,7 +9553,7 @@ const soon = () => {
 };
 function head() {
   const r = rooms.find((x) => x.id === cur);
-  if (r) $('txt').placeholder = r.is_group && r.reads[ai] ? 'Message ou @Claude' : 'Message';
+  if (r) $('txt').placeholder = r.is_group && r.reads[ai] && api.tool ? 'Message ou @Claude' : 'Message';
   if (r)
     $('title').replaceChildren(
       av(rn(r), r.is_group, !r.is_group && other(r)),
@@ -9596,13 +9719,15 @@ const AIERR = {
   bad_key: 'La clé Claude est refusée. Vérifiez-la dans Supabase.',
   credit: 'Le crédit de la clé Claude est épuisé.',
   limit: 'Vous avez atteint la limite de messages à Claude pour aujourd’hui.',
-  not_allowed: 'Claude est désactivé pour votre compte.',
+  not_allowed: 'Claude n’est pas activé pour vous. Demandez-le dans les Réglages.',
   off: 'Claude est désactivé pour le moment.',
+  budget_me: 'Vous avez atteint votre budget Claude de ce mois.',
   budget: 'Le budget Claude du mois est atteint.',
 };
 async function ask(room) {
   const r = rooms.find((x) => x.id === room);
-  if (!ai || !api.ask || !r || !r.reads[ai]) return;
+  if (!ai || !r || !r.reads[ai]) return;
+  if (!api.ask) return void (api.myAi && toast(AIERR[aiSt.can_ask ? 'not_allowed' : 'off']));
   const w = () => {
     if (cur === room) {
       clearTimeout(tt);
@@ -10032,6 +10157,8 @@ function real(sb) {
     },
     block: async (u, v) => ok(await sb.rpc('block_user', { u, v })),
     blocks: async () => ok(await sb.rpc('my_blocks')),
+    myAi: async () => ok(await sb.rpc('my_ai')),
+    askAi: async () => ok(await sb.rpc('ask_ai')),
     isAdmin: async () => ok(await sb.rpc('is_admin')),
     aiStats: async () => ok(await sb.rpc('admin_ai')),
     aiSet: async (on_, per_day_, budget_) => ok(await sb.rpc('admin_ai_set', { on_, per_day_, budget_ })),
@@ -10622,6 +10749,7 @@ async function start(uid) {
     if (!people[me]) return join();
     if (inv) await useInv();
     $('meb').replaceChildren(av(people[me] || '?', false, me));
+    await aiState();
     await loadRooms();
   } catch (e) {
     oops(e);
@@ -10680,6 +10808,7 @@ document.addEventListener('visibilitychange', () => {
   beat();
   if (!document.hidden && me) {
     refresh();
+    aiState();
     checkV(true);
   }
 });

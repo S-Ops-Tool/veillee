@@ -254,8 +254,50 @@ function renew(v) {
 setInterval(() => {
   if (!document.hidden && me) checkV();
 }, 6e4);
+const aiSkip = new Set();
 function tips() {
   const t = [];
+  for (const q of aiSt.reqs.filter((q) => !aiSkip.has(q.id)))
+    t.push(
+      el(
+        'div',
+        { className: 'tip' },
+        el('p', {}, brut(q.name), ' ', el('span', {}, 'demande l’accès à Claude')),
+        el(
+          'div',
+          { className: 'flex' },
+          el(
+            'button',
+            {
+              className: 'go',
+              onclick: async (e) => {
+                e.target.disabled = true;
+                try {
+                  await api.aiUser(q.id, true);
+                  toast('Claude activé pour ' + q.name);
+                  aiState();
+                } catch (x) {
+                  e.target.disabled = false;
+                  oops(x);
+                }
+              },
+            },
+            'Activer',
+          ),
+          el(
+            'button',
+            {
+              className: 'alt',
+              onclick: () => {
+                aiSkip.add(q.id);
+                tips();
+              },
+            },
+            'Plus tard',
+          ),
+        ),
+      ),
+    );
   if (admin && late)
     t.push(
       el(

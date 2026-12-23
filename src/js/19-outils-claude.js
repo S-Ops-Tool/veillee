@@ -21,6 +21,67 @@ const toolErr = (d) =>
       ...AIERR,
     }[d?.error] || 'Claude ne répond pas. Réessayez dans un instant.',
   );
+// Claude est coupé à l'inscription. Coupé, ses boutons disparaissent ; la personne peut le demander à l'administrateur.
+let aiSt = { on: true, can_ask: false, asked: false, reqs: [] },
+  aiFull = null;
+async function aiState() {
+  if (!api.myAi) return;
+  let s;
+  try {
+    s = await api.myAi();
+  } catch (e) {
+    return console.error(e);
+  }
+  if (!s) return;
+  aiFull ??= { tool: api.tool, outils: api.outils, find: api.find, ask: api.ask };
+  const was = aiSt.on,
+    n = JSON.stringify(s) !== JSON.stringify(aiSt);
+  aiSt = s;
+  for (const k in aiFull) api[k] = s.on ? aiFull[k] : undefined;
+  if (!n) return;
+  tips();
+  if (tab === 'me') drawTab();
+  if (cur && was !== s.on) {
+    head();
+    drawMsgs();
+  }
+}
+function askAiUI() {
+  if (aiSt.asked) return toast('Demande déjà envoyée. Claude vous écrira dès qu’il sera activé.');
+  show(
+    el('h2', {}, 'Demander l’accès à Claude'),
+    el(
+      'p',
+      { style: 'margin:0' },
+      'Claude est une IA. Il répond à vos questions, traduit les messages, lit les tickets de caisse et aide à écrire.',
+    ),
+    el(
+      'p',
+      { style: 'margin:0' },
+      'La personne qui gère l’app reçoit votre demande avec votre prénom et active Claude pour vous. Elle voit ensuite combien de fois vous l’utilisez et le coût. Ce que vous confiez à Claude est envoyé à Anthropic.',
+    ),
+    el(
+      'button',
+      {
+        className: 'go',
+        onclick: async (e) => {
+          e.target.disabled = true;
+          try {
+            await api.askAi();
+            close();
+            toast('Demande envoyée. Claude vous écrira dès qu’il sera activé.');
+            aiState();
+          } catch (x) {
+            e.target.disabled = false;
+            oops(x);
+          }
+        },
+      },
+      'Envoyer la demande',
+    ),
+    el('button', { className: 'alt', onclick: close }, 'Annuler'),
+  );
+}
 async function run(q) {
   show(el('h2', {}, 'Claude'), el('p', { className: 'rs' }, T('Un instant…')));
   const box = $('box').firstChild;
@@ -293,6 +354,7 @@ function plus() {
       navigator.clipboard?.readText && it('li', 'Lien', '#6b4fc4', paste),
       it('wi', 'Wikipédia', '#4a4f57', () => wikiSearch($('txt').value.trim())),
       T && it('ai', 'Rédiger avec Claude', '#a8481f', writeHelp),
+      !T && aiSt.can_ask && it('ai', 'Demander Claude', '#a8481f', askAiUI),
       hum && api.addExp && it('eu', 'Frais', '#0e7a5f', () => fraisUI(r.id)),
       api.mkList && it('ls', 'Liste', '#1f6fd6', () => listUI(r.id)),
       r.is_group && api.mkDraw && it('gi', 'Tirage', '#c2273a', () => drawUI(r.id)),

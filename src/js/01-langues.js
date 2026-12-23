@@ -189,7 +189,8 @@ const ico = (d, z = 24) => {
 }; // tracés fixes uniquement
 const hm = (d) => new Date(d).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' });
 const kind = (m) => (m.file_type || '').split('/')[0];
-const sysT = /^(📹|📞|📍 Ma position|🚗|🚆|🚶|🚲|Bonjour .{1,40}, je suis Claude, une IA)/;
+const sysT =
+  /^(📹|📞|📍 Ma position|🚗|🚆|🚶|🚲|Bonjour .{1,40}, je suis Claude, une IA|Claude est activé pour votre compte)/;
 const short = (t) =>
   t
     .replace(/https?:\/\/\S+/g, (u) =>

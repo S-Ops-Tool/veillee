@@ -145,6 +145,8 @@ function real(sb) {
     },
     block: async (u, v) => ok(await sb.rpc('block_user', { u, v })),
     blocks: async () => ok(await sb.rpc('my_blocks')),
+    myAi: async () => ok(await sb.rpc('my_ai')),
+    askAi: async () => ok(await sb.rpc('ask_ai')),
     isAdmin: async () => ok(await sb.rpc('is_admin')),
     aiStats: async () => ok(await sb.rpc('admin_ai')),
     aiSet: async (on_, per_day_, budget_) => ok(await sb.rpc('admin_ai_set', { on_, per_day_, budget_ })),

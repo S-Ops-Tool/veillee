@@ -518,6 +518,7 @@ function settings() {
       ...G(
         '',
         set(ADD, 'Inviter un proche', invite),
+        !aiSt.on && aiSt.can_ask && set(I.ai, 'Demander l’accès à Claude', askAiUI),
         api.pass && set('M7 11h10v9H7zM9 11V8a3 3 0 016 0v3', 'Changer mon mot de passe', passUI),
       ),
       ...(admin
@@ -841,7 +842,7 @@ function menu(m) {
         .catch(oops);
   const it = (i, t, f, red) =>
       el('li', {}, el('button', { className: red ? 'err' : '', onclick: ok(f) }, ico(I[i], 23), t)),
-    aiRoom = ai && rooms.find((r) => !r.is_group && r.reads[ai]);
+    aiRoom = api.tool && ai && rooms.find((r) => !r.is_group && r.reads[ai]);
   const ul = el(
     'ul',
     { className: 'gl' },
@@ -1022,6 +1023,7 @@ function selOff(clear) {
   }
 }
 function selPlace() {
+  $('selcl').hidden = !api.tool;
   const s = selNow(),
     B = $('selb');
   if (!s || !selM) return;
@@ -1093,6 +1095,7 @@ $('msgs').addEventListener(
     act('Répondre', (m) => reply(m)),
     act('•••', (m) => menu(m), 'Autres actions'),
   );
+  B.children[2].id = 'selcl';
 }
 function erase(m) {
   show(

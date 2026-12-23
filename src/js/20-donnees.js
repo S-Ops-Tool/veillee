@@ -81,6 +81,7 @@ async function loadRooms() {
   if (rooms.some((r) => Object.keys(r.reads).some((u) => !people[u]))) people = await api.people();
   drawRooms();
   if (cur) head();
+  if (!aiSt.on) aiState();
 }
 async function loadMsgs(stick) {
   const id = cur;
@@ -125,7 +126,7 @@ const soon = () => {
 };
 function head() {
   const r = rooms.find((x) => x.id === cur);
-  if (r) $('txt').placeholder = r.is_group && r.reads[ai] ? 'Message ou @Claude' : 'Message';
+  if (r) $('txt').placeholder = r.is_group && r.reads[ai] && api.tool ? 'Message ou @Claude' : 'Message';
   if (r)
     $('title').replaceChildren(
       av(rn(r), r.is_group, !r.is_group && other(r)),
@@ -291,13 +292,15 @@ const AIERR = {
   bad_key: 'La clé Claude est refusée. Vérifiez-la dans Supabase.',
   credit: 'Le crédit de la clé Claude est épuisé.',
   limit: 'Vous avez atteint la limite de messages à Claude pour aujourd’hui.',
-  not_allowed: 'Claude est désactivé pour votre compte.',
+  not_allowed: 'Claude n’est pas activé pour vous. Demandez-le dans les Réglages.',
   off: 'Claude est désactivé pour le moment.',
+  budget_me: 'Vous avez atteint votre budget Claude de ce mois.',
   budget: 'Le budget Claude du mois est atteint.',
 };
 async function ask(room) {
   const r = rooms.find((x) => x.id === room);
-  if (!ai || !api.ask || !r || !r.reads[ai]) return;
+  if (!ai || !r || !r.reads[ai]) return;
+  if (!api.ask) return void (api.myAi && toast(AIERR[aiSt.can_ask ? 'not_allowed' : 'off']));
   const w = () => {
     if (cur === room) {
       clearTimeout(tt);

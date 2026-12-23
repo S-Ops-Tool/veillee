@@ -220,6 +220,13 @@ async function adminUI() {
       el('label', {}, 'Budget mensuel ($)', b),
     ),
     el('button', { className: 'go', onclick: () => save(a.enabled) }, 'Enregistrer'),
+    el(
+      'small',
+      {},
+      'Claude est coupé à l’inscription : activez-le ici, personne par personne. Chacun est limité à ' +
+        usd(a.per_user ?? 1) +
+        ' par mois, sauf vous.',
+    ),
     el('div', { className: 'sec', style: 'margin-left:0' }, 'Par personne, ce mois'),
     ...a.users.map((u) =>
       el(
@@ -233,7 +240,11 @@ async function adminUI() {
           el(
             'small',
             { style: 'display:block;color:var(--dim);font-size:14px' },
-            u.n + ' questions · ' + usd(u.month) + (+u.today ? ' · ' + u.today + ' aujourd’hui' : ''),
+            (u.asked ? 'demande Claude · ' : '') +
+              u.n +
+              ' questions · ' +
+              usd(u.month) +
+              (+u.today ? ' · ' + u.today + ' aujourd’hui' : ''),
           ),
         ),
         el('input', {
@@ -245,7 +256,10 @@ async function adminUI() {
             const v = e.target.checked;
             api
               .aiUser(u.id, v)
-              .then(() => toast('Claude ' + (v ? 'activé' : 'désactivé') + ' pour ' + u.name))
+              .then(() => {
+                toast('Claude ' + (v ? 'activé' : 'désactivé') + ' pour ' + u.name);
+                aiState();
+              })
               .catch((x) => {
                 e.target.checked = !v;
                 oops(x);

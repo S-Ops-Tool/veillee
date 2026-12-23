@@ -75,6 +75,7 @@ async function start(uid) {
     if (!people[me]) return join();
     if (inv) await useInv();
     $('meb').replaceChildren(av(people[me] || '?', false, me));
+    await aiState();
     await loadRooms();
   } catch (e) {
     oops(e);
@@ -133,6 +134,7 @@ document.addEventListener('visibilitychange', () => {
   beat();
   if (!document.hidden && me) {
     refresh();
+    aiState();
     checkV(true);
   }
 });
