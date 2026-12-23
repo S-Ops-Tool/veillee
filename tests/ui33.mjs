@@ -1,6 +1,6 @@
 // Conversation privée : deux téléphones, un faux serveur en mémoire qui ne doit rien pouvoir lire, puis un serveur malhonnête.
 import { chromium, devices } from 'playwright'; import { readFileSync } from 'fs'; import { createServer } from 'http';
-const D = '..', html = readFileSync(D + '/index.html', 'utf8').replace(/SUPABASE_URL = ".*?"/, 'SUPABASE_URL = ""').replace('const pvMaskOn = () => true', 'const pvMaskOn = () => false').replace('async function pvMe() {', 'async function pvMe() { return true;').replace(/\n\{\n([\s\S]*)\n\}\s*<\/script>/, (_, x) => '\n' + x + '\n</script>');
+const D = '..', html = readFileSync(D + '/index.html', 'utf8').replace(/SUPABASE_URL = ".*?"/, 'SUPABASE_URL = ""').replace('const pvMaskOn = () => true', 'const pvMaskOn = () => false').replace(/async function pvMe\([^)]*\) \{/, '$& return true;').replace(/\n\{\n([\s\S]*)\n\}\s*<\/script>/, (_, x) => '\n' + x + '\n</script>');
 const web = createServer((q, r) => { const f = q.url.split(/[?#]/)[0].slice(1) || 'index.html'; try { r.setHeader('content-type', f.endsWith('html') ? 'text/html' : f.endsWith('js') ? 'text/javascript' : f.endsWith('json') ? 'application/json' : 'image/png'); r.end(f === 'index.html' ? html : readFileSync(D + '/' + f)); } catch { r.statusCode = 404; r.end(); } }).listen(8953);
 const ok = (n, v) => { if (!v) { console.log('ERR', n); process.exitCode = 1; } };
 const N = { a: 'Vianney', b: 'Anna' }, now = () => new Date().toISOString();

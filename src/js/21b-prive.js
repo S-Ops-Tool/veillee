@@ -248,6 +248,7 @@ function prive(a) {
     rooms: async () => {
       const l = await o.rooms();
       PV.rooms = new Map(l.filter((r) => r.private).map((r) => [r.id, other(r)]));
+      if (PV.rooms.size) pvInit().catch(() => {});
       return Promise.all(l.map(async (r) => (r.private ? { ...r, last: await pvOpen(r.last, true) } : r)));
     },
     msgs: async (r, b) => {
@@ -379,7 +380,7 @@ async function pvActivate(again) {
 }
 // Montre le code gardé ici, s'il ouvre toujours la clé (il a pu être remplacé depuis un autre appareil)
 async function pvMyCode() {
-  if (!(await pvMe())) return;
+  if (!(await pvMe({ strict: true }))) return;
   await pvInit(true);
   const c = PV.mine[PV.srv?.kid]?.code,
     ok = c && (await pvUnlock(PV.srv.box, PV.srv.pub, c, me).catch(() => null));
@@ -577,7 +578,7 @@ function pvSettings() {
           el('button', { className: 'go', onclick: () => pvEnter() }, 'Saisir mon code de secours'),
         s === 'ok' &&
           pvP(
-            'Chez vous comme chez votre contact, elles s’ouvrent par le visage, l’empreinte ou le code du téléphone, et se masquent après une minute sans toucher l’écran. Pendant la lecture, une IA installée sur le téléphone peut encore voir l’écran.',
+            'Chez vous comme chez votre contact, elles s’ouvrent par le visage, l’empreinte ou le code du téléphone, une fois toutes les dix minutes au plus, et se masquent quand vous quittez l’app. Pendant la lecture, une IA installée sur le téléphone peut encore voir l’écran.',
           ),
         s === 'ok' && el('button', { className: 'go', onclick: pvNew }, 'Nouvelle conversation privée'),
         s === 'ok' &&
@@ -618,7 +619,7 @@ async function pvBar() {
       b = 'Saisir mon code de secours';
       f = () => pvEnter();
     } else if (pvHid(r.id)) {
-      t = 'Messages masqués. Une IA ne peut pas les ouvrir à votre place.';
+      t = 'Messages masqués.';
       b = 'Afficher';
       f = () => pvReveal();
     } else if (!c.last) t = n + ' doit ouvrir cette conversation et l’activer. Vous pourrez ensuite écrire.';

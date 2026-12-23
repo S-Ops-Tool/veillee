@@ -9,7 +9,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "39"; // même valeur que version.txt
+const APPV = "40"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -10555,6 +10555,8 @@ async function open(id) {
   who();
   drawRooms();
   api.join(id, typed);
+  // Un seul geste : toucher la conversation lance la reconnaissance, tout de suite pour que le téléphone l'accepte
+  if (pvHid(id) && pvState() === 'ok') pvReveal(true);
   navigator.serviceWorker
     ?.getRegistration?.()
     .then((g) => g?.getNotifications())
@@ -10571,15 +10573,6 @@ async function open(id) {
   } catch (e) {
     oops(e);
   }
-  // Un seul geste : toucher la conversation lance la reconnaissance
-  if (
-    cur === id &&
-    pvHid(id) &&
-    conf('pvf:' + me, '') &&
-    navigator.userActivation?.isActive &&
-    pvState() === 'ok'
-  )
-    pvReveal();
   try {
     if (!localStorage.tip && !isPv(id)) {
       localStorage.tip = 1;
@@ -11509,6 +11502,7 @@ function prive(a) {
     rooms: async () => {
       const l = await o.rooms();
       PV.rooms = new Map(l.filter((r) => r.private).map((r) => [r.id, other(r)]));
+      if (PV.rooms.size) pvInit().catch(() => {});
       return Promise.all(l.map(async (r) => (r.private ? { ...r, last: await pvOpen(r.last, true) } : r)));
     },
     msgs: async (r, b) => {
@@ -11640,7 +11634,7 @@ async function pvActivate(again) {
 }
 // Montre le code gardé ici, s'il ouvre toujours la clé (il a pu être remplacé depuis un autre appareil)
 async function pvMyCode() {
-  if (!(await pvMe())) return;
+  if (!(await pvMe({ strict: true }))) return;
   await pvInit(true);
   const c = PV.mine[PV.srv?.kid]?.code,
     ok = c && (await pvUnlock(PV.srv.box, PV.srv.pub, c, me).catch(() => null));
@@ -11838,7 +11832,7 @@ function pvSettings() {
           el('button', { className: 'go', onclick: () => pvEnter() }, 'Saisir mon code de secours'),
         s === 'ok' &&
           pvP(
-            'Chez vous comme chez votre contact, elles s’ouvrent par le visage, l’empreinte ou le code du téléphone, et se masquent après une minute sans toucher l’écran. Pendant la lecture, une IA installée sur le téléphone peut encore voir l’écran.',
+            'Chez vous comme chez votre contact, elles s’ouvrent par le visage, l’empreinte ou le code du téléphone, une fois toutes les dix minutes au plus, et se masquent quand vous quittez l’app. Pendant la lecture, une IA installée sur le téléphone peut encore voir l’écran.',
           ),
         s === 'ok' && el('button', { className: 'go', onclick: pvNew }, 'Nouvelle conversation privée'),
         s === 'ok' &&
@@ -11879,7 +11873,7 @@ async function pvBar() {
       b = 'Saisir mon code de secours';
       f = () => pvEnter();
     } else if (pvHid(r.id)) {
-      t = 'Messages masqués. Une IA ne peut pas les ouvrir à votre place.';
+      t = 'Messages masqués.';
       b = 'Afficher';
       f = () => pvReveal();
     } else if (!c.last) t = n + ' doit ouvrir cette conversation et l’activer. Vous pourrez ensuite écrire.';
@@ -12142,8 +12136,10 @@ $('cp').onclick = () => {
 };
 // ---------- Conversations privées masquées : rien n'est affiché ni déchiffré tant que la personne n'est pas reconnue ----------
 // Une IA qui regarde l'écran ou qui pilote le téléphone peut toucher un bouton, pas présenter un visage ou une empreinte.
-const PVM = { open: null, grace: null, pick: 0, busy: false, fails: 0, bio: false, drafts: {} };
-const PV_IDLE = 60e3;
+// Reconnue une fois, la personne l'est pour dix minutes d'usage ; fermer l'app oublie tout
+const PVM = { open: null, back: null, until: 0, busy: false, fails: 0, bio: false, drafts: {} };
+const PV_IDLE = 180e3,
+  PV_KNOWN = 600e3;
 const pvBioReady = (async () => {
   try {
     PVM.bio = !!(await window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable?.());
@@ -12247,27 +12243,36 @@ const pvNoBio = () =>
     pvP('Activez le verrouillage de l’écran dans les réglages de l’appareil, puis rouvrez Communication.'),
     el('button', { className: 'go', onclick: close }, 'Compris'),
   );
-async function pvMe() {
+async function pvMe({ strict = false, auto = false } = {}) {
+  if (!strict && Date.now() < PVM.until) return true;
   await pvBioReady;
-  if (!PVM.bio) return (pvNoBio(), false);
-  if (conf('pvf:' + me, '')) {
-    if (await pvFace()) {
-      PVM.fails = 0;
-      return true;
-    }
-    if (++PVM.fails < 2) {
-      toast('Le téléphone ne vous a pas reconnu. Réessayez.');
-      return false;
-    }
-    // La clé d'accès a peut-être été supprimée du téléphone : en refaire une exige aussi d'être reconnu
+  if (!PVM.bio) return (auto || pvNoBio(), false);
+  const known = conf('pvf:' + me, '');
+  // Lancée toute seule à l'ouverture, une tentative ratée ne compte pas et n'affiche rien
+  if (auto && !known) return false;
+  if (known ? await pvFace() : await pvFaceAsk()) {
     PVM.fails = 0;
-    return pvFaceAsk(true);
+    PVM.until = Date.now() + PV_KNOWN;
+    return true;
   }
-  return pvFaceAsk();
+  if (known && !auto) {
+    // La clé d'accès a peut-être été supprimée du téléphone : en refaire une exige aussi d'être reconnu
+    if (++PVM.fails < 3) toast('Le téléphone ne vous a pas reconnu. Réessayez.');
+    else
+      toast('Toujours pas reconnu ?', 'Refaire la clé d’accès', async () => {
+        if (await pvFaceAsk(true)) {
+          PVM.fails = 0;
+          PVM.until = Date.now() + PV_KNOWN;
+          if (pvHid(cur)) pvReveal();
+        }
+      });
+  }
+  return false;
 }
 let pvT;
 const pvTouch = () => {
   clearTimeout(pvT);
+  if (PVM.open) PVM.until = Math.max(PVM.until, Date.now() + PV_KNOWN);
   if (PVM.open)
     pvT = setTimeout(() => {
       const busy = call || mr || [...document.querySelectorAll('audio,video')].some((x) => !x.paused);
@@ -12276,10 +12281,10 @@ const pvTouch = () => {
 };
 for (const t of ['pointerdown', 'keydown', 'touchmove', 'wheel', 'input'])
   document.addEventListener(t, pvTouch, { passive: true, capture: true });
-async function pvReveal(ask = true) {
+async function pvReveal(auto) {
   const id = cur;
   if (!pvHid(id) || PVM.busy) return;
-  if (ask && !(await pvMe())) return;
+  if (!(await pvMe({ auto }))) return;
   if (cur !== id || document.hidden) return;
   PVM.open = id;
   pvTouch();
@@ -12337,17 +12342,14 @@ const pvShapes = () =>
 document.addEventListener('visibilitychange', () => {
   if (PVM.busy) return;
   if (document.hidden) {
-    // Choisir une photo ou ouvrir la caméra fait sortir de l'app : un seul retour sans redemander
-    PVM.grace = PVM.open && Date.now() - PVM.pick < 18e4 ? PVM.open : null;
-    PVM.pick = 0;
+    PVM.back = PVM.open;
     pvHide();
-  } else if (PVM.grace) {
-    const g = PVM.grace;
-    PVM.grace = null;
-    if (cur === g) pvReveal(false);
+  } else {
+    const b = PVM.back;
+    PVM.back = null;
+    if (b && cur === b && Date.now() < PVM.until) pvReveal(true);
   }
 });
-for (const i of ['file', 'fcam', 'fimg']) $(i).addEventListener('click', () => (PVM.pick = Date.now()));
 // ---------- Démo ----------
 function fake() {
   const at = (m) => new Date(Date.now() - m * 6e4).toISOString();

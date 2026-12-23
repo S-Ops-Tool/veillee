@@ -226,6 +226,8 @@ async function open(id) {
   who();
   drawRooms();
   api.join(id, typed);
+  // Un seul geste : toucher la conversation lance la reconnaissance, tout de suite pour que le téléphone l'accepte
+  if (pvHid(id) && pvState() === 'ok') pvReveal(true);
   navigator.serviceWorker
     ?.getRegistration?.()
     .then((g) => g?.getNotifications())
@@ -242,15 +244,6 @@ async function open(id) {
   } catch (e) {
     oops(e);
   }
-  // Un seul geste : toucher la conversation lance la reconnaissance
-  if (
-    cur === id &&
-    pvHid(id) &&
-    conf('pvf:' + me, '') &&
-    navigator.userActivation?.isActive &&
-    pvState() === 'ok'
-  )
-    pvReveal();
   try {
     if (!localStorage.tip && !isPv(id)) {
       localStorage.tip = 1;

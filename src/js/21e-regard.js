@@ -1,7 +1,9 @@
 // ---------- Conversations privées masquées : rien n'est affiché ni déchiffré tant que la personne n'est pas reconnue ----------
 // Une IA qui regarde l'écran ou qui pilote le téléphone peut toucher un bouton, pas présenter un visage ou une empreinte.
-const PVM = { open: null, grace: null, pick: 0, busy: false, fails: 0, bio: false, drafts: {} };
-const PV_IDLE = 60e3;
+// Reconnue une fois, la personne l'est pour dix minutes d'usage ; fermer l'app oublie tout
+const PVM = { open: null, back: null, until: 0, busy: false, fails: 0, bio: false, drafts: {} };
+const PV_IDLE = 180e3,
+  PV_KNOWN = 600e3;
 const pvBioReady = (async () => {
   try {
     PVM.bio = !!(await window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable?.());
@@ -105,27 +107,36 @@ const pvNoBio = () =>
     pvP('Activez le verrouillage de l’écran dans les réglages de l’appareil, puis rouvrez Communication.'),
     el('button', { className: 'go', onclick: close }, 'Compris'),
   );
-async function pvMe() {
+async function pvMe({ strict = false, auto = false } = {}) {
+  if (!strict && Date.now() < PVM.until) return true;
   await pvBioReady;
-  if (!PVM.bio) return (pvNoBio(), false);
-  if (conf('pvf:' + me, '')) {
-    if (await pvFace()) {
-      PVM.fails = 0;
-      return true;
-    }
-    if (++PVM.fails < 2) {
-      toast('Le téléphone ne vous a pas reconnu. Réessayez.');
-      return false;
-    }
-    // La clé d'accès a peut-être été supprimée du téléphone : en refaire une exige aussi d'être reconnu
+  if (!PVM.bio) return (auto || pvNoBio(), false);
+  const known = conf('pvf:' + me, '');
+  // Lancée toute seule à l'ouverture, une tentative ratée ne compte pas et n'affiche rien
+  if (auto && !known) return false;
+  if (known ? await pvFace() : await pvFaceAsk()) {
     PVM.fails = 0;
-    return pvFaceAsk(true);
+    PVM.until = Date.now() + PV_KNOWN;
+    return true;
   }
-  return pvFaceAsk();
+  if (known && !auto) {
+    // La clé d'accès a peut-être été supprimée du téléphone : en refaire une exige aussi d'être reconnu
+    if (++PVM.fails < 3) toast('Le téléphone ne vous a pas reconnu. Réessayez.');
+    else
+      toast('Toujours pas reconnu ?', 'Refaire la clé d’accès', async () => {
+        if (await pvFaceAsk(true)) {
+          PVM.fails = 0;
+          PVM.until = Date.now() + PV_KNOWN;
+          if (pvHid(cur)) pvReveal();
+        }
+      });
+  }
+  return false;
 }
 let pvT;
 const pvTouch = () => {
   clearTimeout(pvT);
+  if (PVM.open) PVM.until = Math.max(PVM.until, Date.now() + PV_KNOWN);
   if (PVM.open)
     pvT = setTimeout(() => {
       const busy = call || mr || [...document.querySelectorAll('audio,video')].some((x) => !x.paused);
@@ -134,10 +145,10 @@ const pvTouch = () => {
 };
 for (const t of ['pointerdown', 'keydown', 'touchmove', 'wheel', 'input'])
   document.addEventListener(t, pvTouch, { passive: true, capture: true });
-async function pvReveal(ask = true) {
+async function pvReveal(auto) {
   const id = cur;
   if (!pvHid(id) || PVM.busy) return;
-  if (ask && !(await pvMe())) return;
+  if (!(await pvMe({ auto }))) return;
   if (cur !== id || document.hidden) return;
   PVM.open = id;
   pvTouch();
@@ -195,14 +206,11 @@ const pvShapes = () =>
 document.addEventListener('visibilitychange', () => {
   if (PVM.busy) return;
   if (document.hidden) {
-    // Choisir une photo ou ouvrir la caméra fait sortir de l'app : un seul retour sans redemander
-    PVM.grace = PVM.open && Date.now() - PVM.pick < 18e4 ? PVM.open : null;
-    PVM.pick = 0;
+    PVM.back = PVM.open;
     pvHide();
-  } else if (PVM.grace) {
-    const g = PVM.grace;
-    PVM.grace = null;
-    if (cur === g) pvReveal(false);
+  } else {
+    const b = PVM.back;
+    PVM.back = null;
+    if (b && cur === b && Date.now() < PVM.until) pvReveal(true);
   }
 });
-for (const i of ['file', 'fcam', 'fimg']) $(i).addEventListener('click', () => (PVM.pick = Date.now()));
