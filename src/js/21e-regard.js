@@ -48,7 +48,12 @@ async function pvFace(anew) {
       publicKey: {
         challenge: rnd(32),
         rp: { id: location.hostname, name: 'Communication' },
-        user: { id: rnd(16), name: 'Conversations privées', displayName: 'Conversations privées' },
+        // Toujours le même identifiant : refaire la clé remplace l'ancienne au lieu d'en ajouter une
+        user: {
+          id: new TextEncoder().encode(me),
+          name: 'Conversations privées',
+          displayName: 'Conversations privées',
+        },
         pubKeyCredParams: [
           { type: 'public-key', alg: -7 },
           { type: 'public-key', alg: -257 },
@@ -71,33 +76,6 @@ async function pvFace(anew) {
     PVM.busy = false;
   }
 }
-// Première fois : on explique avant que le téléphone n'ouvre sa fenêtre
-const pvFaceAsk = (anew) =>
-  new Promise((done) => {
-    let r = false;
-    $('dlg').addEventListener('close', () => done(r), { once: true });
-    show(
-      el('h2', {}, 'Vous seul ouvrez vos messages privés'),
-      pvP(
-        'Votre téléphone va enregistrer une clé d’accès pour Communication. Ensuite, il vous reconnaîtra par votre visage, votre empreinte ou son code. Une IA ne peut pas le faire à votre place.',
-      ),
-      el(
-        'button',
-        {
-          className: 'go',
-          onclick: async (e) => {
-            e.target.disabled = true;
-            r = await pvFace(anew);
-            e.target.disabled = false;
-            if (r) close();
-            else toast('Le téléphone ne vous a pas reconnu. Réessayez.');
-          },
-        },
-        'Continuer',
-      ),
-      el('button', { className: 'alt', onclick: close }, 'Annuler'),
-    );
-  });
 const pvNoBio = () =>
   show(
     el('h2', {}, 'Cet appareil ne peut pas vous reconnaître'),
@@ -114,17 +92,17 @@ async function pvMe({ strict = false, auto = false } = {}) {
   const known = conf('pvf:' + me, '');
   // Lancée toute seule à l'ouverture, une tentative ratée ne compte pas et n'affiche rien
   if (auto && !known) return false;
-  if (known ? await pvFace() : await pvFaceAsk()) {
+  if (await pvFace()) {
     PVM.fails = 0;
     PVM.until = Date.now() + PV_KNOWN;
     return true;
   }
-  if (known && !auto) {
+  if (!auto) {
     // La clé d'accès a peut-être été supprimée du téléphone : en refaire une exige aussi d'être reconnu
     if (++PVM.fails < 3) toast('Le téléphone ne vous a pas reconnu. Réessayez.');
     else
       toast('Toujours pas reconnu ?', 'Refaire la clé d’accès', async () => {
-        if (await pvFaceAsk(true)) {
+        if (await pvFace(true)) {
           PVM.fails = 0;
           PVM.until = Date.now() + PV_KNOWN;
           if (pvHid(cur)) pvReveal();
