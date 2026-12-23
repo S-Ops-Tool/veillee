@@ -34,7 +34,7 @@ update private.invite set code = 'nouveaucode' returning code;
 En minuscules. Les comptes existants ne sont pas touchés.
 
 ## Limites de cette version
-- Pas d'appels de groupe ni de chiffrement de bout en bout.
+- Appels de groupe limités à quatre personnes. Pas de chiffrement de bout en bout.
 - Appels à deux sans serveur relais : certains réseaux mobiles ou d'entreprise peuvent les bloquer.
 - L'administrateur du projet Supabase peut techniquement lire les messages.
 - Mot de passe oublié : l'administrateur crée un lien et l'envoie lui-même (pas d'e-mail automatique).
