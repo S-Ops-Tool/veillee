@@ -262,6 +262,7 @@ function drawMsgs(stick) {
     k = [];
   let day = '';
   if (more) k.push(el('button', { className: 'alt', onclick: older }, 'Messages précédents'));
+  else k.push(espCard(r));
   for (const [i, m] of msgs.entries()) {
     const near = (x) =>
       x &&
@@ -411,7 +412,7 @@ function drawMsgs(stick) {
     );
   }
   shown = Math.max(shown, ...msgs.map((m) => m.id));
-  b.replaceChildren(...k);
+  b.replaceChildren(...k.filter(Boolean));
   b.scrollTop = low ? b.scrollHeight : b.scrollHeight - fromEnd;
 }
 // Appui long : menu. Double appui : cœur.

@@ -154,11 +154,11 @@ function head() {
         'span',
         {},
         rn(r),
-        (r.is_group || r.ttl || online || r.private) &&
+        (r.is_group || r.ttl || online || r.private || (isDuo(r) && api.mkPriv)) &&
           el(
             'small',
             {},
-            (online ? 'en ligne ' : '') +
+            (isDuo(r) && api.mkPriv ? (online ? '✦ en ligne ' : '✦ assistée ') : online ? 'en ligne ' : '') +
               (r.private ? 'privée ' : '') +
               (r.ttl ? '⏱ éphémères ' : '') +
               (r.is_group ? (r.ttl ? '· ' : '') + Object.keys(r.reads).map(nm).join(', ') : ''),
@@ -172,6 +172,7 @@ function head() {
       (r.is_group
         ? !api.gStart || Object.keys(r.reads).filter((u) => !bots.has(u)).length < 2
         : bots.has(other(r)));
+  $('cp').hidden = !api.mkPriv || !isDuo(r);
   gLive();
   pvBar();
 }

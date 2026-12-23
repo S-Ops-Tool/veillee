@@ -2892,3 +2892,69 @@ body:has(#auth:not([hidden])) #tabs {
   border-radius: 24px;
   text-align: center;
 }
+
+#cp {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  margin-left: auto;
+}
+#cp:not([hidden]) + #calls {
+  margin-left: 0;
+}
+.esp {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: light-dark(#fff, #ffffff14);
+  line-height: 1.45;
+}
+.esp.pvx {
+  background: #1f1a24;
+  color: #fff;
+}
+.espc {
+  display: block;
+  margin: 4px auto 12px;
+  max-width: 310px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  color: var(--dim);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}
+.espc i {
+  display: block;
+  font-style: normal;
+  font-weight: 600;
+}
+@media (max-width: 400px) {
+  #chat > header {
+    gap: 5px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  #back,
+  #cp {
+    width: 42px;
+  }
+  #calls {
+    padding: 3px 0;
+  }
+  #calls .ic {
+    width: 40px;
+  }
+  #title {
+    gap: 7px;
+    padding-right: 11px;
+  }
+  #title .av {
+    width: 34px;
+    height: 34px;
+  }
+}

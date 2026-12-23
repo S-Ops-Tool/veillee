@@ -23,8 +23,6 @@ for (const loc of ['fr-CH', 'it-CH']) {
   // Ouverture déjà remplie, même si le réseau est lent
   await p.waitForTimeout(1200); await p.evaluate(() => { window.OM = api.msgs; api.msgs = async (...a) => { await new Promise((r) => setTimeout(r, 1500)); return OM(...a); }; });
   ok('déjà remplie', await p.evaluate((g) => { open(g); return $('msgs').children.length > 1; }, g)); await p.evaluate(() => { api.msgs = OM; }); await p.waitForTimeout(1700);
-  // Exclusion
-  await p.evaluate(() => $('title').click()); await p.waitForTimeout(250); const lab = p.locator('#box .ck', { hasText: loc === 'fr-CH' ? 'Accessible à mon Claude' : 'Accessibile al mio Claude' }); await p.screenshot({ path: `/tmp/mcp-fiche-${loc}.png` }); await lab.locator('input').click(); await p.waitForTimeout(150); ok('exclue', (await p.evaluate(() => ETAT.off[0])) === g); await p.evaluate(() => { ETAT.off = []; close(); });
   // Brouillons
   await p.evaluate(async (g) => { ETAT.drafts[g] = 'Oui, samedi à 14 h.'; await loadMcp(); }, g); ok('brouillon dans le champ', (await p.inputValue('#txt')) === 'Oui, samedi à 14 h.'); await p.waitForTimeout(150); await p.screenshot({ path: `/tmp/mcp-brouillon-${loc}.png` });
   const n = await p.evaluate(() => msgs.length); ok('pas envoyé', n === (await p.evaluate(() => msgs.filter((m) => !/samedi/.test(m.body || '')).length)));

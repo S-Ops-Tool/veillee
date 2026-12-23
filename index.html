@@ -9,7 +9,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "34"; // même valeur que version.txt
+const APPV = "35"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -2910,6 +2910,72 @@ body:has(#auth:not([hidden])) #tabs {
   border-radius: 24px;
   text-align: center;
 }
+
+#cp {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  margin-left: auto;
+}
+#cp:not([hidden]) + #calls {
+  margin-left: 0;
+}
+.esp {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: light-dark(#fff, #ffffff14);
+  line-height: 1.45;
+}
+.esp.pvx {
+  background: #1f1a24;
+  color: #fff;
+}
+.espc {
+  display: block;
+  margin: 4px auto 12px;
+  max-width: 310px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  color: var(--dim);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}
+.espc i {
+  display: block;
+  font-style: normal;
+  font-weight: 600;
+}
+@media (max-width: 400px) {
+  #chat > header {
+    gap: 5px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  #back,
+  #cp {
+    width: 42px;
+  }
+  #calls {
+    padding: 3px 0;
+  }
+  #calls .ic {
+    width: 40px;
+  }
+  #title {
+    gap: 7px;
+    padding-right: 11px;
+  }
+  #title .av {
+    width: 34px;
+    height: 34px;
+  }
+}
 </style><script>try{const t=JSON.parse(localStorage.look||'{}'),h=document.documentElement;if(/^#[0-9a-f]{6}$/i.test(t.c))h.style.setProperty('--mine',t.c);if(t.m==='light'||t.m==='dark')h.dataset.m=t.m;if(+t.f>=15&&+t.f<=21)h.style.setProperty('--fs',t.f+'px')}catch{}</script></head><body>
 <div id="auth" hidden><div class="hi"><img src="icon-180.png" alt=""><b>Communication</b>Vos proches, et Wikipédia en plus.</div><div class="in" id="inst" hidden style="background:var(--bg);border-radius:28px;width:min(400px,100%)"></div><form class="in"><h2 id="ah">Connexion</h2><p id="hint" style="margin:0" hidden></p><button type="button" class="go" id="gg" hidden>Continuer avec Google</button><div class="or" id="gor" hidden>ou avec un e-mail</div>
 <label class="su" hidden>Votre prénom<input id="aname" maxlength="40" autocomplete="given-name"></label>
@@ -2921,7 +2987,7 @@ body:has(#auth:not([hidden])) #tabs {
 <div id="demo" hidden>Démo : rien n'est envoyé ni enregistré.</div><form id="fbar" role="search"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg><input id="find" type="search" enterkeyhint="search" autocomplete="off" placeholder="Rechercher ou demander" aria-label="Rechercher ou poser une question"><button type="button" id="fno" hidden>Annuler</button></form><div id="res" hidden></div><div id="stat"></div><div id="tips"></div><div id="rooms"><div class="sk"><i></i><u></u></div><div class="sk"><i></i><u></u></div><div class="sk"><i></i><u></u></div></div>
 <div id="pane" hidden></div><nav id="tabs" class="gl" role="tablist"><button role="tab" data-t="chat" aria-selected="true"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg><span>Discussions</span><span class="n" id="tn" hidden></span></button><button role="tab" data-t="calls" aria-selected="false"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span>Appels</span></button><button role="tab" data-t="people" aria-selected="false"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8M4 21c0-5 4-7 8-7s8 2 8 7"/></svg><span>Contacts</span></button><button role="tab" data-t="me" aria-selected="false"><span id="meb"></span><span>Réglages</span></button></nav></section>
 <section id="chat"><div id="empty">Choisissez une conversation.</div>
-<header class="c" hidden><button id="back" class="ic gl" aria-label="Retour"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="title" class="gl" role="button" tabindex="0"></h2><div id="calls" class="gl" hidden><button id="ca" class="ic" aria-label="Appel audio"><svg width="23" height="23" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></button><button id="cv" class="ic" aria-label="Appel vidéo"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M3 6h12v12H3zM15 10.500l6-3.500v10l-6-3.500"/></svg></button></div></header>
+<header class="c" hidden><button id="back" class="ic gl" aria-label="Retour"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="title" class="gl" role="button" tabindex="0"></h2><button id="cp" class="ic gl" aria-label="Passer en privé" hidden><svg width="21" height="21" viewBox="0 0 24 24"><path d="M7 11h10v9H7zM9 11V8a3 3 0 016 0v3"/></svg></button><div id="calls" class="gl" hidden><button id="ca" class="ic" aria-label="Appel audio"><svg width="23" height="23" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></button><button id="cv" class="ic" aria-label="Appel vidéo"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M3 6h12v12H3zM15 10.500l6-3.500v10l-6-3.500"/></svg></button></div></header>
 <div id="msgs" class="c" hidden></div><button id="sum" class="gl" hidden></button><button id="glv" class="gl" hidden></button>
 <button id="down" class="ic gl" aria-label="Aller au dernier message" hidden><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
 <div id="foot"><div id="typing" class="c" hidden aria-live="polite"></div><div id="ctx" class="gl" hidden></div><div id="pvb" class="gl" hidden role="status"></div><div id="rec" class="gl" hidden><button class="ic" id="recno" aria-label="Annuler le vocal"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button><span>0:00</span><button id="rectx" aria-label="Écrire ce que je dis au lieu d’envoyer le vocal"><b>Aa</b> Texte</button><button class="ic" id="recok" aria-label="Envoyer le vocal"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
@@ -5030,6 +5096,7 @@ function drawMsgs(stick) {
     k = [];
   let day = '';
   if (more) k.push(el('button', { className: 'alt', onclick: older }, 'Messages précédents'));
+  else k.push(espCard(r));
   for (const [i, m] of msgs.entries()) {
     const near = (x) =>
       x &&
@@ -5179,7 +5246,7 @@ function drawMsgs(stick) {
     );
   }
   shown = Math.max(shown, ...msgs.map((m) => m.id));
-  b.replaceChildren(...k);
+  b.replaceChildren(...k.filter(Boolean));
   b.scrollTop = low ? b.scrollHeight : b.scrollHeight - fromEnd;
 }
 // Appui long : menu. Double appui : cœur.
@@ -6067,8 +6134,7 @@ $('title').onclick = () => {
       !r.is_group &&
       !bots.has(other(r)) &&
       api.mkPriv &&
-      el('button', { className: 'alt', onclick: () => pvStart(other(r)) }, '🔒 Conversation privée'),
-    mcpTog(r),
+      el('button', { className: 'alt', onclick: () => pvAsk(r) }, '🔒 Passer en privé'),
     !r.private &&
       api.roomLang &&
       api.outils &&
@@ -10211,11 +10277,11 @@ function head() {
         'span',
         {},
         rn(r),
-        (r.is_group || r.ttl || online || r.private) &&
+        (r.is_group || r.ttl || online || r.private || (isDuo(r) && api.mkPriv)) &&
           el(
             'small',
             {},
-            (online ? 'en ligne ' : '') +
+            (isDuo(r) && api.mkPriv ? (online ? '✦ en ligne ' : '✦ assistée ') : online ? 'en ligne ' : '') +
               (r.private ? 'privée ' : '') +
               (r.ttl ? '⏱ éphémères ' : '') +
               (r.is_group ? (r.ttl ? '· ' : '') + Object.keys(r.reads).map(nm).join(', ') : ''),
@@ -10229,6 +10295,7 @@ function head() {
       (r.is_group
         ? !api.gStart || Object.keys(r.reads).filter((u) => !bots.has(u)).length < 2
         : bots.has(other(r)));
+  $('cp').hidden = !api.mkPriv || !isDuo(r);
   gLive();
   pvBar();
 }
@@ -11600,7 +11667,7 @@ async function pvBar() {
   );
 }
 // ---------- Connecteur : une IA extérieure lit les conversations ordinaires et prépare des brouillons ----------
-let mcp = { allowed: false, drafts: {}, off: [] },
+let mcp = { allowed: false, drafts: {} },
   mcpAsk = null;
 const MCPU = 'https://smyxuhstcweeupmajjif.supabase.co/functions/v1/connecteur',
   MCPR = ['https://claude.ai/api/mcp/auth_callback', 'https://claude.com/api/mcp/auth_callback'],
@@ -11662,7 +11729,7 @@ async function mcpConsent(a) {
     el('h2', {}, 'Autoriser Claude ?'),
     pvP('Votre Claude (claude.ai) pourra :'),
     mcpL(
-      'lire et chercher dans vos conversations ordinaires et vos groupes',
+      'lire et chercher dans vos conversations assistées ✦ et vos groupes',
       'préparer des brouillons, que vous relisez et envoyez vous-même',
     ),
     pvP('Il ne pourra pas :'),
@@ -11688,7 +11755,6 @@ async function mcpConsent(a) {
   );
 }
 function mcpUI() {
-  const n = mcp.off.filter((i) => rooms.some((r) => r.id === i)).length;
   let sure = false;
   show(
     el('h2', {}, 'Connecteur Claude'),
@@ -11707,10 +11773,7 @@ function mcpUI() {
       ),
     !mcp.since && el('div', { className: 'code', style: 'font-size:14px;word-break:break-all' }, brut(MCPU)),
     !mcp.since && copyB(MCPU),
-    pvP(
-      'Les conversations privées 🔒 restent hors de portée. Pour exclure une autre conversation, touchez son nom.',
-    ),
-    n > 0 && pvP('Conversations exclues : ' + n),
+    pvP('Claude lit vos conversations assistées ✦. Les conversations privées 🔒 lui restent fermées.'),
     mcp.since &&
       el(
         'button',
@@ -11736,18 +11799,6 @@ function mcpUI() {
       ),
   );
 }
-const mcpTog = (r) =>
-  mcp.since &&
-  !r.private &&
-  togg('Accessible à mon Claude', !mcp.off.includes(r.id), async (v, i) => {
-    try {
-      await api.mcpRoom(r.id, v);
-      await loadMcp();
-    } catch (e) {
-      i.checked = !v;
-      oops(e);
-    }
-  });
 // Brouillon déposé par Claude : dans le champ s'il est vide, sinon proposé
 function mcpFill(id) {
   const t = mcp.drafts[id];
@@ -11770,6 +11821,89 @@ function mcpDone(id) {
   delete mcp.drafts[id];
   api.mcpDone(id).catch((e) => console.error(e));
 }
+// ---------- Deux espaces : assisté (une IA peut aider) ou privé (chiffré, sans IA) ----------
+const isDuo = (r) => !!r && !r.private && !r.is_group && !bots.has(other(r));
+const pvOf = (r) => rooms.find((x) => x.private && other(x) === other(r));
+// Le cadenas : ouvre la conversation privée, ou propose de la créer
+function pvAsk(r) {
+  const p = pvOf(r);
+  if (p) {
+    close();
+    return open(p.id);
+  }
+  show(
+    el('h2', {}, 'Passer en privé avec ' + nm(other(r))),
+    pvP(
+      'Une conversation séparée, chiffrée de bout en bout. Aucune IA de l’app ne peut la lire, ni la personne qui gère l’app.',
+    ),
+    pvP('Les messages déjà écrits restent ici, dans la conversation assistée.'),
+    el('button', { className: 'go', onclick: () => pvStart(other(r)) }, '🔒 Passer en privé'),
+    el('button', { className: 'alt', onclick: close }, 'Annuler'),
+  );
+}
+const DEUX = () => [
+  el(
+    'div',
+    { className: 'esp' },
+    el('b', {}, '✦ Assistée'),
+    el(
+      'span',
+      {},
+      'Vos conversations habituelles et les groupes. L’IA d’un participant peut les lire, messages passés compris, pour chercher, résumer, organiser ou préparer un brouillon. Ce qu’elle lit est transmis à Anthropic. Elle n’écrit jamais à votre place.',
+    ),
+  ),
+  el(
+    'div',
+    { className: 'esp pvx' },
+    el('b', {}, '🔒 Privée'),
+    el(
+      'span',
+      {},
+      'À deux, chiffrée de bout en bout. Aucune IA de l’app ne peut la lire, ni la personne qui gère l’app. Pour un sujet confidentiel, touchez le cadenas en haut de la conversation.',
+    ),
+  ),
+  el('small', {}, 'Les groupes n’ont pas encore de version privée.'),
+];
+function twoUI() {
+  show(
+    el('h2', {}, 'Deux espaces, une règle'),
+    pvP('Ce qui est confidentiel va dans une conversation privée. Pour le reste, l’IA peut vous aider.'),
+    ...DEUX(),
+    el(
+      'button',
+      {
+        className: 'go',
+        onclick: () => {
+          mark('deux');
+          close();
+        },
+      },
+      'J’ai compris',
+    ),
+  );
+}
+// Montré une fois à chacun, sans couper une autre fenêtre ni un appel
+function twoOnce() {
+  if (flag('deux') || !api.mkPriv) return;
+  if ($('dlg').open || call || cur) return void setTimeout(twoOnce, 4000);
+  twoUI();
+}
+// Rappel de la règle au début de chaque conversation
+const espCard = (r) =>
+  !api.mkPriv || (!r.private && !r.is_group && !isDuo(r))
+    ? null
+    : el(
+        'button',
+        { className: 'espc', onclick: twoUI },
+        r.private
+          ? '🔒 Conversation privée. Chiffrée de bout en bout, aucune IA de l’app n’y a accès.'
+          : '✦ Conversation assistée. L’IA d’un participant peut la lire pour l’aider.',
+        r.private || r.is_group ? null : el('i', {}, 'Sujet confidentiel ? Touchez le cadenas en haut.'),
+      );
+$('cp').onclick = () => {
+  const r = rooms.find((x) => x.id === cur);
+  if (isDuo(r)) pvAsk(r);
+};
 // ---------- Démo ----------
 function fake() {
   const at = (m) => new Date(Date.now() - m * 6e4).toISOString();
@@ -12310,7 +12444,10 @@ async function start(uid) {
     const a = mcpAsk;
     mcpAsk = null;
     mcpConsent(a);
-  } else loadMcp();
+  } else {
+    loadMcp();
+    if (!DEMO) setTimeout(twoOnce, 1500);
+  }
   loadStat();
   incoming();
   if (IOS && !APP && !DEMO && !flag('guide') && !$('dlg').open && !mcpWait) {

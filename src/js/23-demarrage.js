@@ -118,7 +118,10 @@ async function start(uid) {
     const a = mcpAsk;
     mcpAsk = null;
     mcpConsent(a);
-  } else loadMcp();
+  } else {
+    loadMcp();
+    if (!DEMO) setTimeout(twoOnce, 1500);
+  }
   loadStat();
   incoming();
   if (IOS && !APP && !DEMO && !flag('guide') && !$('dlg').open && !mcpWait) {

@@ -82,8 +82,7 @@ $('title').onclick = () => {
       !r.is_group &&
       !bots.has(other(r)) &&
       api.mkPriv &&
-      el('button', { className: 'alt', onclick: () => pvStart(other(r)) }, '🔒 Conversation privée'),
-    mcpTog(r),
+      el('button', { className: 'alt', onclick: () => pvAsk(r) }, '🔒 Passer en privé'),
     !r.private &&
       api.roomLang &&
       api.outils &&

@@ -1,5 +1,5 @@
 // ---------- Connecteur : une IA extérieure lit les conversations ordinaires et prépare des brouillons ----------
-let mcp = { allowed: false, drafts: {}, off: [] },
+let mcp = { allowed: false, drafts: {} },
   mcpAsk = null;
 const MCPU = 'https://smyxuhstcweeupmajjif.supabase.co/functions/v1/connecteur',
   MCPR = ['https://claude.ai/api/mcp/auth_callback', 'https://claude.com/api/mcp/auth_callback'],
@@ -61,7 +61,7 @@ async function mcpConsent(a) {
     el('h2', {}, 'Autoriser Claude ?'),
     pvP('Votre Claude (claude.ai) pourra :'),
     mcpL(
-      'lire et chercher dans vos conversations ordinaires et vos groupes',
+      'lire et chercher dans vos conversations assistées ✦ et vos groupes',
       'préparer des brouillons, que vous relisez et envoyez vous-même',
     ),
     pvP('Il ne pourra pas :'),
@@ -87,7 +87,6 @@ async function mcpConsent(a) {
   );
 }
 function mcpUI() {
-  const n = mcp.off.filter((i) => rooms.some((r) => r.id === i)).length;
   let sure = false;
   show(
     el('h2', {}, 'Connecteur Claude'),
@@ -106,10 +105,7 @@ function mcpUI() {
       ),
     !mcp.since && el('div', { className: 'code', style: 'font-size:14px;word-break:break-all' }, brut(MCPU)),
     !mcp.since && copyB(MCPU),
-    pvP(
-      'Les conversations privées 🔒 restent hors de portée. Pour exclure une autre conversation, touchez son nom.',
-    ),
-    n > 0 && pvP('Conversations exclues : ' + n),
+    pvP('Claude lit vos conversations assistées ✦. Les conversations privées 🔒 lui restent fermées.'),
     mcp.since &&
       el(
         'button',
@@ -135,18 +131,6 @@ function mcpUI() {
       ),
   );
 }
-const mcpTog = (r) =>
-  mcp.since &&
-  !r.private &&
-  togg('Accessible à mon Claude', !mcp.off.includes(r.id), async (v, i) => {
-    try {
-      await api.mcpRoom(r.id, v);
-      await loadMcp();
-    } catch (e) {
-      i.checked = !v;
-      oops(e);
-    }
-  });
 // Brouillon déposé par Claude : dans le champ s'il est vide, sinon proposé
 function mcpFill(id) {
   const t = mcp.drafts[id];
