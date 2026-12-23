@@ -15,7 +15,7 @@ const S = {
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
 const phone = async (u, c) => {
   c ??= await b.newContext({ ...devices['iPhone 13'], defaultBrowserType: undefined, deviceScaleFactor: 1, locale: 'fr-CH' });
-  const p = await c.newPage(); p.on('pageerror', (e) => console.log('ERR', u, e.message));
+  await c.addInitScript(() => { try { localStorage.pvm = '0'; } catch {} }); const p = await c.newPage(); p.on('pageerror', (e) => console.log('ERR', u, e.message));
   await p.exposeFunction('srv', async (f, ...a) => S[f](u, ...a) ?? null); await p.goto('http://localhost:8953/'); await p.waitForTimeout(500);
   await p.evaluate(async ([u, N, L]) => { me = u; people = N; bots = new Set(); ai = null; rooms = []; lastIn = null; const s = {}; for (const f of L) s[f] = (...a) => srv(f, ...a);
     s.put = async (r, b) => { const x = new Uint8Array(await b.arrayBuffer()); return srv('putRaw', r, btoa(String.fromCharCode(...x))); }; s.upload = s.put; s.img = s.file; for (const k of ['keep', 'album', 'poll', 'event', 'roomLang', 'outils', 'tool', 'addExp', 'mkList']) s[k] = async () => { window.LEAK = k; };

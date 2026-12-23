@@ -251,6 +251,11 @@ let shown = 0;
 function drawMsgs(stick) {
   const r = rooms.find((x) => x.id === cur);
   if (!r) return;
+  if (pvHid(cur) && pvState() === 'ok') {
+    shown = 0;
+    $('msgs').replaceChildren(pvShapes());
+    return;
+  }
   if (selM && selM.room_id === cur && selNow()) {
     selLate = true;
     return;

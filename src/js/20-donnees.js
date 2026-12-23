@@ -123,7 +123,7 @@ async function older() {
   drawMsgs();
 }
 const seenNow = async () => {
-  if (cur && !document.hidden) {
+  if (cur && !document.hidden && !pvHid(cur)) {
     const r = rooms.find((x) => x.id === cur);
     if (r?.unread) await api.read(cur);
   }
@@ -177,13 +177,14 @@ function head() {
   pvBar();
 }
 async function open(id) {
+  if (PVM.open && PVM.open !== id) pvHide();
   if (mr) {
     keep = false;
     mr.stop();
   }
   ctx = null;
   setCtx(null);
-  $('txt').value = drafts[id] || '';
+  $('txt').value = pvHid(id) ? '' : drafts[id] || '';
   size();
   cur = id;
   online = false;
@@ -241,6 +242,15 @@ async function open(id) {
   } catch (e) {
     oops(e);
   }
+  // Un seul geste : toucher la conversation lance la reconnaissance
+  if (
+    cur === id &&
+    pvHid(id) &&
+    conf('pvf:' + me, '') &&
+    navigator.userActivation?.isActive &&
+    pvState() === 'ok'
+  )
+    pvReveal();
   try {
     if (!localStorage.tip && !isPv(id)) {
       localStorage.tip = 1;
@@ -249,6 +259,7 @@ async function open(id) {
   } catch {}
 }
 const shut = () => {
+  pvHide();
   $('sum').hidden = true;
   if (mr) {
     keep = false;
@@ -258,7 +269,7 @@ const shut = () => {
   cur = null;
   setTimeout(() => {
     if (!cur) $('ctx').hidden = true;
-  }, 290);
+  }, 0);
   $('txt').blur();
   $('down').hidden = true;
   $('app').classList.remove('open');
@@ -267,7 +278,7 @@ const shut = () => {
       document.querySelectorAll('.c').forEach((e) => (e.hidden = true));
       $('empty').hidden = false;
     }
-  }, 290);
+  }, 0);
   drawRooms();
 };
 $('back').onclick = () => {

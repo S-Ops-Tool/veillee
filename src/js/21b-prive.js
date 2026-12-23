@@ -186,8 +186,10 @@ async function pvUnseal(room, from, body) {
     new TextDecoder().decode(await pvDec(await pvSk(room, my, k.pub), raw(t), pvAad(room, from))),
   );
 }
-async function pvOpen(m) {
+async function pvOpen(m, list) {
   if (!m || !PV.rooms.has(m.room_id)) return m;
+  if (!String(m.body || '').startsWith('e0:') && pvMaskOn() && (list === true || PVM.open !== m.room_id))
+    return pvMasked(m);
   const n = { ...m, pv: true },
     b = String(m.body || ''),
     id = m.room_id + m.sender + b;
@@ -246,7 +248,7 @@ function prive(a) {
     rooms: async () => {
       const l = await o.rooms();
       PV.rooms = new Map(l.filter((r) => r.private).map((r) => [r.id, other(r)]));
-      return Promise.all(l.map(async (r) => (r.private ? { ...r, last: await pvOpen(r.last) } : r)));
+      return Promise.all(l.map(async (r) => (r.private ? { ...r, last: await pvOpen(r.last, true) } : r)));
     },
     msgs: async (r, b) => {
       const l = await o.msgs(r, b);
@@ -259,7 +261,7 @@ function prive(a) {
         }),
       );
     },
-    stars: async () => Promise.all((await o.stars()).map(pvOpen)),
+    stars: async () => Promise.all((await o.stars()).map((m) => pvOpen(m, true))),
     send: async (r, m) => {
       if (!isPv(r)) return o.send(r, m);
       const p = {},
@@ -377,6 +379,7 @@ async function pvActivate(again) {
 }
 // Montre le code gardé ici, s'il ouvre toujours la clé (il a pu être remplacé depuis un autre appareil)
 async function pvMyCode() {
+  if (!(await pvMe())) return;
   await pvInit(true);
   const c = PV.mine[PV.srv?.kid]?.code,
     ok = c && (await pvUnlock(PV.srv.box, PV.srv.pub, c, me).catch(() => null));
@@ -572,6 +575,11 @@ function pvSettings() {
         s === 'none' && el('button', { className: 'go', onclick: () => pvActivate() }, 'Activer'),
         s === 'locked' &&
           el('button', { className: 'go', onclick: () => pvEnter() }, 'Saisir mon code de secours'),
+        s === 'ok' && pvMaskTog(),
+        s === 'ok' &&
+          pvP(
+            'Elles se masquent quand vous quittez l’app ou après une minute sans toucher l’écran. Pendant que vous lisez, une IA installée sur votre téléphone peut encore voir l’écran.',
+          ),
         s === 'ok' && el('button', { className: 'go', onclick: pvNew }, 'Nouvelle conversation privée'),
         s === 'ok' &&
           el(
@@ -610,6 +618,10 @@ async function pvBar() {
       t = 'Ce téléphone ne connaît pas encore votre clé.';
       b = 'Saisir mon code de secours';
       f = () => pvEnter();
+    } else if (pvHid(r.id)) {
+      t = PVM.bio ? 'Messages masqués. Une IA ne peut pas les ouvrir à votre place.' : 'Messages masqués.';
+      b = 'Afficher';
+      f = () => pvReveal();
     } else if (!c.last) t = n + ' doit ouvrir cette conversation et l’activer. Vous pourrez ensuite écrire.';
     else if (c.fresh) {
       t = 'La clé de votre contact a changé.';

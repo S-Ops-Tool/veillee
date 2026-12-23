@@ -9,7 +9,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "35"; // même valeur que version.txt
+const APPV = "36"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -792,16 +792,11 @@ dialog::backdrop {
     position: absolute;
     inset: 0;
     border: 0;
-    transition:
-      transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
-      visibility 0.28s;
   }
   #chat {
-    transform: translateX(100%);
     visibility: hidden;
   }
   .open #chat {
-    transform: none;
     visibility: visible;
   }
   .open #list {
@@ -2976,6 +2971,19 @@ body:has(#auth:not([hidden])) #tabs {
     height: 34px;
   }
 }
+.pvs {
+  display: grid;
+  gap: 10px;
+  padding: 10px 0;
+}
+.pvs i {
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--ink) 11%, transparent);
+}
+.pvs i.me {
+  justify-self: end;
+  background: color-mix(in srgb, var(--mine) 45%, transparent);
+}
 </style><script>try{const t=JSON.parse(localStorage.look||'{}'),h=document.documentElement;if(/^#[0-9a-f]{6}$/i.test(t.c))h.style.setProperty('--mine',t.c);if(t.m==='light'||t.m==='dark')h.dataset.m=t.m;if(+t.f>=15&&+t.f<=21)h.style.setProperty('--fs',t.f+'px')}catch{}</script></head><body>
 <div id="auth" hidden><div class="hi"><img src="icon-180.png" alt=""><b>Communication</b>Vos proches, et Wikipédia en plus.</div><div class="in" id="inst" hidden style="background:var(--bg);border-radius:28px;width:min(400px,100%)"></div><form class="in"><h2 id="ah">Connexion</h2><p id="hint" style="margin:0" hidden></p><button type="button" class="go" id="gg" hidden>Continuer avec Google</button><div class="or" id="gor" hidden>ou avec un e-mail</div>
 <label class="su" hidden>Votre prénom<input id="aname" maxlength="40" autocomplete="given-name"></label>
@@ -5085,6 +5093,11 @@ let shown = 0;
 function drawMsgs(stick) {
   const r = rooms.find((x) => x.id === cur);
   if (!r) return;
+  if (pvHid(cur) && pvState() === 'ok') {
+    shown = 0;
+    $('msgs').replaceChildren(pvShapes());
+    return;
+  }
   if (selM && selM.room_id === cur && selNow()) {
     selLate = true;
     return;
@@ -10246,7 +10259,7 @@ async function older() {
   drawMsgs();
 }
 const seenNow = async () => {
-  if (cur && !document.hidden) {
+  if (cur && !document.hidden && !pvHid(cur)) {
     const r = rooms.find((x) => x.id === cur);
     if (r?.unread) await api.read(cur);
   }
@@ -10300,13 +10313,14 @@ function head() {
   pvBar();
 }
 async function open(id) {
+  if (PVM.open && PVM.open !== id) pvHide();
   if (mr) {
     keep = false;
     mr.stop();
   }
   ctx = null;
   setCtx(null);
-  $('txt').value = drafts[id] || '';
+  $('txt').value = pvHid(id) ? '' : drafts[id] || '';
   size();
   cur = id;
   online = false;
@@ -10364,6 +10378,15 @@ async function open(id) {
   } catch (e) {
     oops(e);
   }
+  // Un seul geste : toucher la conversation lance la reconnaissance
+  if (
+    cur === id &&
+    pvHid(id) &&
+    conf('pvf:' + me, '') &&
+    navigator.userActivation?.isActive &&
+    pvState() === 'ok'
+  )
+    pvReveal();
   try {
     if (!localStorage.tip && !isPv(id)) {
       localStorage.tip = 1;
@@ -10372,6 +10395,7 @@ async function open(id) {
   } catch {}
 }
 const shut = () => {
+  pvHide();
   $('sum').hidden = true;
   if (mr) {
     keep = false;
@@ -10381,7 +10405,7 @@ const shut = () => {
   cur = null;
   setTimeout(() => {
     if (!cur) $('ctx').hidden = true;
-  }, 290);
+  }, 0);
   $('txt').blur();
   $('down').hidden = true;
   $('app').classList.remove('open');
@@ -10390,7 +10414,7 @@ const shut = () => {
       document.querySelectorAll('.c').forEach((e) => (e.hidden = true));
       $('empty').hidden = false;
     }
-  }, 290);
+  }, 0);
   drawRooms();
 };
 $('back').onclick = () => {
@@ -11222,8 +11246,10 @@ async function pvUnseal(room, from, body) {
     new TextDecoder().decode(await pvDec(await pvSk(room, my, k.pub), raw(t), pvAad(room, from))),
   );
 }
-async function pvOpen(m) {
+async function pvOpen(m, list) {
   if (!m || !PV.rooms.has(m.room_id)) return m;
+  if (!String(m.body || '').startsWith('e0:') && pvMaskOn() && (list === true || PVM.open !== m.room_id))
+    return pvMasked(m);
   const n = { ...m, pv: true },
     b = String(m.body || ''),
     id = m.room_id + m.sender + b;
@@ -11282,7 +11308,7 @@ function prive(a) {
     rooms: async () => {
       const l = await o.rooms();
       PV.rooms = new Map(l.filter((r) => r.private).map((r) => [r.id, other(r)]));
-      return Promise.all(l.map(async (r) => (r.private ? { ...r, last: await pvOpen(r.last) } : r)));
+      return Promise.all(l.map(async (r) => (r.private ? { ...r, last: await pvOpen(r.last, true) } : r)));
     },
     msgs: async (r, b) => {
       const l = await o.msgs(r, b);
@@ -11295,7 +11321,7 @@ function prive(a) {
         }),
       );
     },
-    stars: async () => Promise.all((await o.stars()).map(pvOpen)),
+    stars: async () => Promise.all((await o.stars()).map((m) => pvOpen(m, true))),
     send: async (r, m) => {
       if (!isPv(r)) return o.send(r, m);
       const p = {},
@@ -11413,6 +11439,7 @@ async function pvActivate(again) {
 }
 // Montre le code gardé ici, s'il ouvre toujours la clé (il a pu être remplacé depuis un autre appareil)
 async function pvMyCode() {
+  if (!(await pvMe())) return;
   await pvInit(true);
   const c = PV.mine[PV.srv?.kid]?.code,
     ok = c && (await pvUnlock(PV.srv.box, PV.srv.pub, c, me).catch(() => null));
@@ -11608,6 +11635,11 @@ function pvSettings() {
         s === 'none' && el('button', { className: 'go', onclick: () => pvActivate() }, 'Activer'),
         s === 'locked' &&
           el('button', { className: 'go', onclick: () => pvEnter() }, 'Saisir mon code de secours'),
+        s === 'ok' && pvMaskTog(),
+        s === 'ok' &&
+          pvP(
+            'Elles se masquent quand vous quittez l’app ou après une minute sans toucher l’écran. Pendant que vous lisez, une IA installée sur votre téléphone peut encore voir l’écran.',
+          ),
         s === 'ok' && el('button', { className: 'go', onclick: pvNew }, 'Nouvelle conversation privée'),
         s === 'ok' &&
           el(
@@ -11646,6 +11678,10 @@ async function pvBar() {
       t = 'Ce téléphone ne connaît pas encore votre clé.';
       b = 'Saisir mon code de secours';
       f = () => pvEnter();
+    } else if (pvHid(r.id)) {
+      t = PVM.bio ? 'Messages masqués. Une IA ne peut pas les ouvrir à votre place.' : 'Messages masqués.';
+      b = 'Afficher';
+      f = () => pvReveal();
     } else if (!c.last) t = n + ' doit ouvrir cette conversation et l’activer. Vous pourrez ensuite écrire.';
     else if (c.fresh) {
       t = 'La clé de votre contact a changé.';
@@ -11904,6 +11940,214 @@ $('cp').onclick = () => {
   const r = rooms.find((x) => x.id === cur);
   if (isDuo(r)) pvAsk(r);
 };
+// ---------- Conversations privées masquées : rien n'est affiché ni déchiffré tant que la personne n'est pas reconnue ----------
+// Une IA qui regarde l'écran ou qui pilote le téléphone peut toucher un bouton, pas présenter un visage ou une empreinte.
+const PVM = { open: null, grace: null, pick: 0, busy: false, fails: 0, bio: false, drafts: {} };
+const PV_IDLE = 60e3;
+const pvBioReady = (async () => {
+  try {
+    PVM.bio = !!(await window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable?.());
+  } catch {}
+})();
+const pvMaskOn = () => conf('pvm', '1') === '1',
+  pvHid = (r) => !!r && isPv(r) && pvMaskOn() && PVM.open !== r,
+  pvMasked = (m) => ({
+    ...m,
+    pv: true,
+    lock: true,
+    body: T('🔒 Message privé'),
+    file_path: null,
+    file_type: null,
+    image_path: null,
+    wiki: null,
+  });
+// Reconnaissance par le téléphone (Face ID, empreinte ou son code). Vrai seulement si elle a eu lieu.
+async function pvFace(anew) {
+  await pvBioReady;
+  if (!PVM.bio) return true;
+  const k = 'pvf:' + me,
+    id = !anew && conf(k, ''),
+    rnd = (n) => crypto.getRandomValues(new Uint8Array(n)),
+    seen = (d) => !!(new Uint8Array(d)[32] & 4);
+  PVM.busy = true;
+  try {
+    if (id) {
+      const c = await navigator.credentials.get({
+        publicKey: {
+          challenge: rnd(32),
+          rpId: location.hostname,
+          allowCredentials: [{ type: 'public-key', id: raw(id), transports: ['internal'] }],
+          userVerification: 'required',
+          timeout: 60000,
+        },
+      });
+      return seen(c.response.authenticatorData);
+    }
+    const c = await navigator.credentials.create({
+      publicKey: {
+        challenge: rnd(32),
+        rp: { id: location.hostname, name: 'Communication' },
+        user: { id: rnd(16), name: 'Conversations privées', displayName: 'Conversations privées' },
+        pubKeyCredParams: [
+          { type: 'public-key', alg: -7 },
+          { type: 'public-key', alg: -257 },
+        ],
+        authenticatorSelection: {
+          authenticatorAttachment: 'platform',
+          residentKey: 'discouraged',
+          userVerification: 'required',
+        },
+        timeout: 60000,
+      },
+    });
+    if (c.response.getAuthenticatorData && !seen(c.response.getAuthenticatorData())) return false;
+    setConf(k, pvB64(new Uint8Array(c.rawId)));
+    return true;
+  } catch (e) {
+    console.warn('reconnaissance', e?.name);
+    return false;
+  } finally {
+    PVM.busy = false;
+  }
+}
+// Première fois : on explique avant que le téléphone n'ouvre sa fenêtre
+const pvFaceAsk = (anew) =>
+  new Promise((done) => {
+    let r = false;
+    $('dlg').addEventListener('close', () => done(r), { once: true });
+    show(
+      el('h2', {}, 'Vous seul ouvrez vos messages privés'),
+      pvP(
+        'Votre téléphone va enregistrer une clé d’accès pour Communication. Ensuite, il vous reconnaîtra par votre visage, votre empreinte ou son code. Une IA ne peut pas le faire à votre place.',
+      ),
+      el(
+        'button',
+        {
+          className: 'go',
+          onclick: async (e) => {
+            e.target.disabled = true;
+            r = await pvFace(anew);
+            e.target.disabled = false;
+            if (r) close();
+            else toast('Le téléphone ne vous a pas reconnu. Réessayez.');
+          },
+        },
+        'Continuer',
+      ),
+      el('button', { className: 'alt', onclick: close }, 'Annuler'),
+    );
+  });
+async function pvMe() {
+  await pvBioReady;
+  if (!PVM.bio || conf('pvf:' + me, '')) {
+    if (await pvFace()) {
+      PVM.fails = 0;
+      return true;
+    }
+    if (++PVM.fails < 2) {
+      toast('Le téléphone ne vous a pas reconnu. Réessayez.');
+      return false;
+    }
+    // La clé d'accès a peut-être été supprimée du téléphone : en refaire une exige aussi d'être reconnu
+    PVM.fails = 0;
+    return pvFaceAsk(true);
+  }
+  return pvFaceAsk();
+}
+let pvT;
+const pvTouch = () => {
+  clearTimeout(pvT);
+  if (PVM.open)
+    pvT = setTimeout(() => {
+      const busy = call || mr || [...document.querySelectorAll('audio,video')].some((x) => !x.paused);
+      busy ? pvTouch() : pvHide();
+    }, PV_IDLE);
+};
+for (const t of ['pointerdown', 'keydown', 'touchmove', 'wheel', 'input'])
+  document.addEventListener(t, pvTouch, { passive: true, capture: true });
+async function pvReveal(ask = true) {
+  const id = cur;
+  if (!pvHid(id) || PVM.busy) return;
+  if (ask && !(await pvMe())) return;
+  if (cur !== id || document.hidden) return;
+  PVM.open = id;
+  pvTouch();
+  if (PVM.drafts[id] && !$('txt').value) $('txt').value = PVM.drafts[id];
+  delete PVM.drafts[id];
+  size();
+  try {
+    await loadMsgs(true);
+    await seenNow();
+  } catch (e) {
+    oops(e);
+  }
+  pvBar();
+}
+// Efface de l'écran et de la mémoire ce qui a été déchiffré
+function pvHide() {
+  const id = PVM.open;
+  if (!id) return;
+  PVM.open = null;
+  clearTimeout(pvT);
+  delete vus[id];
+  delete drafts[id];
+  PV.seen.clear();
+  for (const [k, u] of Object.entries(PV.urls)) {
+    Promise.resolve(u)
+      .then((x) => URL.revokeObjectURL(x))
+      .catch(() => {});
+    delete PV.urls[k];
+  }
+  if (cur !== id) return;
+  if ($('txt').value.trim() && !ctx?.ed) PVM.drafts[id] = $('txt').value;
+  setCtx(null);
+  $('txt').value = '';
+  size();
+  if (!$('cm').hidden) uncm();
+  $('mv').hidden = true;
+  $('mv').replaceChildren();
+  if ($('dlg').open) close();
+  msgs = [];
+  drawMsgs(true);
+  pvBar();
+}
+// À la place des messages : des formes au hasard, qui ne disent rien de leur longueur
+const pvShapes = () =>
+  el(
+    'div',
+    { className: 'pvs', 'aria-hidden': 'true' },
+    ...Array.from({ length: 7 }, (_, i) =>
+      el('i', {
+        className: Math.random() < 0.5 ? 'me' : '',
+        style: `width:${35 + Math.random() * 40}%;height:${i % 3 ? 40 : 62}px`,
+      }),
+    ),
+  );
+document.addEventListener('visibilitychange', () => {
+  if (PVM.busy) return;
+  if (document.hidden) {
+    // Choisir une photo ou ouvrir la caméra fait sortir de l'app : un seul retour sans redemander
+    PVM.grace = PVM.open && Date.now() - PVM.pick < 18e4 ? PVM.open : null;
+    PVM.pick = 0;
+    pvHide();
+  } else if (PVM.grace) {
+    const g = PVM.grace;
+    PVM.grace = null;
+    if (cur === g) pvReveal(false);
+  }
+});
+for (const i of ['file', 'fcam', 'fimg']) $(i).addEventListener('click', () => (PVM.pick = Date.now()));
+const pvMaskTog = () =>
+  togg('Masquer jusqu’à ce que je sois reconnu', pvMaskOn(), async (v, i) => {
+    if (!v && !(await pvMe())) return (i.checked = true);
+    setConf('pvm', v ? '1' : '0');
+    if (v) pvHide();
+    await loadRooms();
+    if (cur) {
+      await loadMsgs();
+      pvBar();
+    }
+  });
 // ---------- Démo ----------
 function fake() {
   const at = (m) => new Date(Date.now() - m * 6e4).toISOString();

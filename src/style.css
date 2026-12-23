@@ -774,16 +774,11 @@ dialog::backdrop {
     position: absolute;
     inset: 0;
     border: 0;
-    transition:
-      transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
-      visibility 0.28s;
   }
   #chat {
-    transform: translateX(100%);
     visibility: hidden;
   }
   .open #chat {
-    transform: none;
     visibility: visible;
   }
   .open #list {
@@ -2957,4 +2952,17 @@ body:has(#auth:not([hidden])) #tabs {
     width: 34px;
     height: 34px;
   }
+}
+.pvs {
+  display: grid;
+  gap: 10px;
+  padding: 10px 0;
+}
+.pvs i {
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--ink) 11%, transparent);
+}
+.pvs i.me {
+  justify-self: end;
+  background: color-mix(in srgb, var(--mine) 45%, transparent);
 }
