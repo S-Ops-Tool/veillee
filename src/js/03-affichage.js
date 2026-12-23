@@ -443,7 +443,8 @@ function pollView(m) {
   const p = m.polls,
     V = m.poll_votes || [],
     mine = V.filter((v) => v.user_id === me).map((v) => v.choice),
-    n = new Set(V.map((v) => v.user_id)).size;
+    G = p.event_guests || [],
+    n = new Set(V.map((v) => v.user_id)).size + G.length;
   const E = p.starts_at && new Date(p.starts_at);
   return el(
     'div',
@@ -469,7 +470,7 @@ function pollView(m) {
       : el('b', {}, brut(p.question)),
     !E && el('small', {}, p.multi ? 'Plusieurs réponses possibles' : 'Une seule réponse'),
     ...p.options.map((o, i) => {
-      const c = V.filter((v) => v.choice === i).length,
+      const c = V.filter((v) => v.choice === i).length + G.filter((g) => g.choice === i).length,
         y = mine.includes(i);
       return el(
         'button',
@@ -513,9 +514,14 @@ function pollView(m) {
                 el('h2', {}, 'Votes'),
                 el('p', { style: 'margin:0' }, p.question),
                 ...p.options.flatMap((o, i) => {
-                  const w = V.filter((v) => v.choice === i);
+                  const w = V.filter((v) => v.choice === i),
+                    x = G.filter((g) => g.choice === i);
                   return [
-                    el('div', { className: 'sec', style: 'margin:4px 0 0' }, o + ' · ' + w.length),
+                    el(
+                      'div',
+                      { className: 'sec', style: 'margin:4px 0 0' },
+                      o + ' · ' + (w.length + x.length),
+                    ),
                     ...w.map((v) =>
                       el(
                         'div',
@@ -524,6 +530,7 @@ function pollView(m) {
                         nm(v.user_id),
                       ),
                     ),
+                    ...x.map((g) => guestLine(g, m)),
                   ];
                 }),
               );
@@ -551,6 +558,120 @@ function pollView(m) {
         ico(I.ca, 18),
         'Agenda',
       ),
+    E &&
+      m.sender === me &&
+      api.eventLink &&
+      E > Date.now() - 864e5 &&
+      el(
+        'button',
+        {
+          className: 'tb vt',
+          onclick: (e) => {
+            e.stopPropagation();
+            eventLinkUI(m);
+          },
+        },
+        ico('M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1', 18),
+        'Inviter par lien',
+      ),
+  );
+}
+// Invité par lien : un prénom, sans compte. La personne qui invite peut le retirer.
+const guestLine = (g, m) =>
+  el(
+    'div',
+    { className: 'ln', style: 'min-height:48px' },
+    av(g.name),
+    el('span', { style: 'flex:1' }, brut(g.name), el('small', { style: 'display:block' }, 'invité par lien')),
+    m.sender === me &&
+      el(
+        'button',
+        {
+          className: 'ic',
+          ariaLabel: 'Retirer cet invité',
+          onclick: async (e) => {
+            const l = e.currentTarget.parentNode;
+            try {
+              await api.guestDrop(g.id);
+              l.remove();
+              loadMsgs();
+            } catch (x) {
+              oops(x);
+            }
+          },
+        },
+        ico('M6 6l12 12M18 6L6 18', 18),
+      ),
+  );
+async function eventLinkUI(m) {
+  let t;
+  try {
+    t = await api.eventLink(m.id);
+  } catch (e) {
+    return oops(e);
+  }
+  const url = HERE + 'e/#' + t,
+    text =
+      m.polls.question +
+      '\n' +
+      evWhen(new Date(m.polls.starts_at)) +
+      '\n' +
+      T('Répondez ici, sans compte :') +
+      ' ' +
+      url;
+  show(
+    el('h2', {}, 'Inviter par lien'),
+    el(
+      'p',
+      { style: 'margin:0' },
+      'Envoyez ce lien à qui vous voulez, par WhatsApp ou SMS. La personne donne son prénom et répond, sans compte ni installation.',
+    ),
+    el(
+      'small',
+      {},
+      'Elle voit le titre, l’heure, le lieu et votre prénom, jamais la conversation. Le lien s’arrête le lendemain.',
+    ),
+    navigator.share &&
+      el(
+        'button',
+        {
+          className: 'go',
+          onclick: () =>
+            navigator
+              .share({ text })
+              .then(close)
+              .catch(() => {}),
+        },
+        'Envoyer le lien',
+      ),
+    el(
+      'button',
+      {
+        className: navigator.share ? 'alt' : 'go',
+        onclick: () =>
+          navigator.clipboard
+            .writeText(text)
+            .then(() => toast('Copié'))
+            .catch(() => toast('Copie impossible')),
+      },
+      'Copier',
+    ),
+    el(
+      'button',
+      {
+        className: 'alt err',
+        onclick: async () => {
+          try {
+            await api.eventLink(m.id, true);
+            close();
+            toast('Lien désactivé');
+          } catch (e) {
+            oops(e);
+          }
+        },
+      },
+      'Désactiver le lien',
+    ),
   );
 }
 const evWhen = (E) =>

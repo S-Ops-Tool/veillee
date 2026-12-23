@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<script>if(location.protocol==='http:'&&/(^|\.)mycommunication\.ch$/.test(location.hostname))location.replace(location.href.replace(/^http:/,'https:'))</script>
+<title>Invitation</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; connect-src https://smyxuhstcweeupmajjif.supabase.co; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="Vous êtes invité"><meta property="og:description" content="Ouvrez pour voir l’invitation et répondre, sans compte."><meta property="og:image" content="https://mycommunication.ch/icon-512.png"><meta property="og:type" content="website">
+<meta name="theme-color" content="#6b2159"><link rel="icon" href="../icon-180.png"><link rel="apple-touch-icon" href="../icon-180.png">
+<style>
+:root{color-scheme:light dark;--mine:#6b2159;--bg:light-dark(#fff,#1d1620);--soft:light-dark(#f6f1f5,#2b2230);--ink:light-dark(#201823,#f5eff4);--dim:light-dark(#6d5b69,#bfaebb)}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom));background:var(--mine);color:var(--ink);font:17px/1.45 system-ui,-apple-system,sans-serif}
+main{width:min(420px,100%);background:var(--bg);border-radius:28px;padding:26px 22px;display:grid;gap:16px}[hidden]{display:none!important}
+.h{color:var(--dim);margin:0}h1{font-size:28px;line-height:1.15;margin:0;overflow-wrap:anywhere}.w{display:grid;gap:4px;background:var(--soft);border-radius:18px;padding:14px 16px}.w b{font-weight:650}.w b::first-letter{text-transform:uppercase}.w a{color:inherit;overflow-wrap:anywhere}
+label{display:grid;gap:6px;font-size:15px;color:var(--dim)}input,button{font:inherit;border:0;border-radius:18px;min-height:52px;padding:12px 16px;color:var(--ink);background:var(--soft);width:100%}
+button{font-weight:600;cursor:pointer}button[aria-pressed=true]{background:var(--mine);color:#fff}button:disabled{opacity:.6}.c{display:grid;gap:8px}:focus-visible{outline:3px solid #ffb224;outline-offset:2px}
+p{margin:0}.s{font-size:14px;color:var(--dim)}.k{font-weight:600}.e{color:light-dark(#a1122a,#ff9aa8)}
+</style></head><body><main>
+<p class="h" id="h">…</p><h1 id="t"></h1>
+<div id="o" hidden style="display:grid;gap:16px"><div class="w"><b id="d"></b><a id="p" target="_blank" rel="noopener noreferrer"></a></div>
+<label><span id="ln"></span><input id="n" maxlength="40" autocomplete="given-name"></label>
+<div class="c" id="c"></div><p id="m" role="status" aria-live="polite" class="k" hidden></p>
+<button id="g" hidden></button><p class="s" id="s"></p></div>
+</main><script>
+(() => {
+const URL_ = 'https://smyxuhstcweeupmajjif.supabase.co', KEY = 'sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M';
+const L = {
+ fr: ['{1} vous invite', 'Votre prénom', ['Je viens', 'Peut-être', 'Je ne viens pas'], 'Réponse envoyée à {1}. Vous pouvez la changer ici.', 'Ajouter à mon agenda', '{1} et les membres de sa conversation verront votre prénom et votre réponse. Aucun compte n’est nécessaire.', 'Cette invitation n’est plus disponible.', 'Indiquez votre prénom.', 'La réponse n’est pas partie. Vérifiez votre connexion et réessayez.', 'La liste des invités est complète.', 'Demandez un nouveau lien à la personne qui vous a invité.'],
+ en: ['{1} invites you', 'Your first name', ['I’m coming', 'Maybe', 'I can’t come'], 'Answer sent to {1}. You can change it here.', 'Add to my calendar', '{1} and the members of their chat will see your first name and your answer. No account needed.', 'This invitation is no longer available.', 'Enter your first name.', 'Your answer was not sent. Check your connection and try again.', 'The guest list is full.', 'Ask the person who invited you for a new link.'],
+ de: ['{1} lädt dich ein', 'Dein Vorname', ['Ich komme', 'Vielleicht', 'Ich komme nicht'], 'Antwort an {1} gesendet. Du kannst sie hier ändern.', 'Zum Kalender hinzufügen', '{1} und die Mitglieder des Chats sehen deinen Vornamen und deine Antwort. Kein Konto nötig.', 'Diese Einladung ist nicht mehr verfügbar.', 'Gib deinen Vornamen ein.', 'Die Antwort wurde nicht gesendet. Prüfe deine Verbindung und versuche es erneut.', 'Die Gästeliste ist voll.', 'Bitte die Person, die dich eingeladen hat, um einen neuen Link.'],
+ it: ['{1} ti invita', 'Il tuo nome', ['Vengo', 'Forse', 'Non vengo'], 'Risposta inviata a {1}. Puoi cambiarla qui.', 'Aggiungi al calendario', '{1} e i membri della sua chat vedranno il tuo nome e la tua risposta. Non serve un account.', 'Questo invito non è più disponibile.', 'Inserisci il tuo nome.', 'La risposta non è partita. Controlla la connessione e riprova.', 'La lista degli invitati è completa.', 'Chiedi un nuovo link a chi ti ha invitato.'],
+ es: ['{1} te invita', 'Tu nombre', ['Voy', 'Quizás', 'No voy'], 'Respuesta enviada a {1}. Puedes cambiarla aquí.', 'Añadir a mi calendario', '{1} y los miembros de su chat verán tu nombre y tu respuesta. No hace falta cuenta.', 'Esta invitación ya no está disponible.', 'Escribe tu nombre.', 'La respuesta no se ha enviado. Comprueba tu conexión e inténtalo de nuevo.', 'La lista de invitados está completa.', 'Pide un nuevo enlace a quien te invitó.'],
+ pt: ['{1} convida você', 'Seu nome', ['Eu vou', 'Talvez', 'Não vou'], 'Resposta enviada a {1}. Você pode mudá-la aqui.', 'Adicionar à minha agenda', '{1} e os membros da conversa verão seu nome e sua resposta. Não é preciso ter conta.', 'Este convite não está mais disponível.', 'Digite seu nome.', 'A resposta não foi enviada. Verifique sua conexão e tente de novo.', 'A lista de convidados está completa.', 'Peça um novo link a quem convidou você.'],
+};
+const lg = (navigator.languages || [navigator.language]).map((x) => String(x).slice(0, 2)).find((x) => L[x]) || 'en', W = L[lg], $ = (i) => document.getElementById(i), t = location.hash.slice(1);
+document.documentElement.lang = lg;
+const rpc = async (f, b) => { const r = await fetch(URL_ + '/rest/v1/rpc/' + f, { method: 'POST', headers: { apikey: KEY, 'content-type': 'application/json' }, body: JSON.stringify(b) }), j = await r.json().catch(() => null); if (!r.ok) throw Error(j?.message || 'net'); return j; };
+let me = {}; try { me = JSON.parse(localStorage['e:' + t] || '{}'); } catch {}
+const say = (x, bad) => { $('m').hidden = false; $('m').className = 'k' + (bad ? ' e' : ''); $('m').textContent = x; }, w = (i, a) => W[i].replace('{1}', a);
+const closed = () => { $('o').hidden = true; $('o').style.display = 'none'; $('h').textContent = W[10]; $('t').textContent = W[6]; };
+(async () => {
+  let e; try { e = /^[0-9a-f]{32}$/.test(t) ? await rpc('event_open', { t }) : null; } catch { $('h').textContent = ''; $('t').textContent = W[8]; return; }
+  if (!e) return closed();
+  const D = new Date(e.at); document.title = e.title; $('h').textContent = w(0, e.host); $('t').textContent = e.title;
+  $('d').textContent = D.toLocaleString(lg === 'en' ? 'en-GB' : lg, { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  if (e.place) { $('p').textContent = e.place; $('p').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.place); } else $('p').hidden = true;
+  $('ln').textContent = W[1]; $('n').value = me.n || ''; $('s').textContent = w(5, e.host); $('g').textContent = W[4]; $('o').hidden = false;
+  const B = W[2].map((x, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = x; b.setAttribute('aria-pressed', String(me.c === i)); b.onclick = async () => {
+    const n = $('n').value.trim(); if (!n) { say(W[7], 1); return $('n').focus(); }
+    B.forEach((y) => (y.disabled = true));
+    try { const k = await rpc('event_answer', { t, n, c: i, k: me.k || null }); me = { n, c: i, k }; try { localStorage['e:' + t] = JSON.stringify(me); } catch {} done(); }
+    catch (x) { /closed/.test(x.message) ? closed() : say(/full/.test(x.message) ? W[9] : W[8], 1); }
+    B.forEach((y, j) => { y.disabled = false; y.setAttribute('aria-pressed', String(me.c === j)); }); }; return b; });
+  const done = () => { say(w(3, e.host)); $('g').hidden = me.c === 2; }; $('c').replaceChildren(...B); if (me.k) done();
+  $('g').onclick = () => { const z = (d) => d.toISOString().replace(/[-:]|\.\d+/g, ''), q = (x) => String(x).replace(/[\\;,]/g, '\\$&').replace(/\r?\n/g, ' '), a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Communication//FR', 'BEGIN:VEVENT', 'UID:' + t, 'DTSTAMP:' + z(new Date()), 'DTSTART:' + z(D), 'DTEND:' + z(new Date(+D + 72e5)), 'SUMMARY:' + q(e.title), e.place && 'LOCATION:' + q(e.place), 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n')], { type: 'text/calendar' })); a.download = 'invitation.ics'; a.click(); };
+})();
+})();
+</script></body></html>

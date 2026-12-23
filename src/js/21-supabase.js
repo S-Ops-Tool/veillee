@@ -44,7 +44,7 @@ function real(sb) {
       let q = sb
         .from('messages')
         .select(
-          '*,reactions(user_id,emoji),stars(user_id),polls(question,options,multi,starts_at,place,kind,poll_votes(user_id,choice)),expenses(*),keeps(kept_by),translations(lang,text,src)',
+          '*,reactions(user_id,emoji),stars(user_id),polls(question,options,multi,starts_at,place,kind,poll_votes(user_id,choice),event_guests(id,name,choice)),expenses(*),keeps(kept_by),translations(lang,text,src)',
         )
         .eq('room_id', r)
         .order('id', { ascending: false })
@@ -122,6 +122,8 @@ function real(sb) {
     ...(TOOLS ? { outils: async (b) => ok(await sb.functions.invoke('outils', { body: b })) } : {}),
     event: async (r, title, at, lieu, label) =>
       ok(await sb.rpc('create_event', { r, title, at, lieu, label })),
+    eventLink: async (m, stop) => ok(await sb.rpc('event_link', { m, stop: !!stop })),
+    guestDrop: async (g) => ok(await sb.rpc('event_guest_drop', { g })),
     vote: async (m, choices) => ok(await sb.rpc('vote', { m, choices })),
     calls: async () =>
       ok(
@@ -259,6 +261,7 @@ function real(sb) {
         'statuses',
         'polls',
         'poll_votes',
+        'event_guests',
         'expenses',
         'keeps',
         'translations',

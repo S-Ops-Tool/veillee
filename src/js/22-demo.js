@@ -233,6 +233,11 @@ function fake() {
         created_at: at(0),
       });
     },
+    eventLink: async (m, stop) => (stop ? null : 'a'.repeat(32)),
+    guestDrop: async (g) => {
+      for (const m of M)
+        if (m.polls?.event_guests) m.polls.event_guests = m.polls.event_guests.filter((x) => x.id !== g);
+    },
     vote: async (i, c) => {
       const m = M.find((x) => x.id === i);
       m.poll_votes = [
