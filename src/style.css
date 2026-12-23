@@ -753,8 +753,8 @@ dialog::backdrop {
   left: 50%;
   translate: -50%;
   bottom: calc(100px + env(safe-area-inset-bottom));
-  background: var(--ink);
-  color: var(--bg);
+  background: #241d29;
+  color: #fff;
   border-radius: 16px;
   padding: 11px 18px;
   font-size: 15px;

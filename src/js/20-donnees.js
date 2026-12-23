@@ -1,7 +1,6 @@
 // ---------- Données ----------
-// App ouverte : un son, et un bandeau si le message arrive dans une autre conversation
-let lastIn = null,
-  bnT;
+// App ouverte : un son ; le message lui-même se voit dans la liste, comme sur WhatsApp
+let lastIn = null;
 function pop() {
   if (conf('son', '1') !== '1') return;
   navigator.vibrate?.(60);
@@ -25,38 +24,6 @@ function pop() {
     }
   } catch {}
 }
-function banner(r) {
-  $('bn')?.remove();
-  clearTimeout(bnT);
-  const out = () => {
-      clearTimeout(bnT);
-      b.remove();
-    },
-    b = el(
-      'button',
-      {
-        id: 'bn',
-        className: 'gl',
-        ariaLabel: 'Nouveau message de ' + rn(r),
-        onclick: () => {
-          out();
-          if ($('dlg').open) close();
-          unalbum();
-          open(r.id);
-        },
-      },
-      av(rn(r), r.is_group, !r.is_group && other(r)),
-      el(
-        'span',
-        {},
-        el('b', {}, rn(r)),
-        el('span', {}, (r.is_group ? nm(r.last.sender) + ' : ' : '') + sum(r.last).slice(0, 120)),
-      ),
-    );
-  b.setAttribute('role', 'status');
-  ($('dlg').open ? $('dlg') : document.body).append(b);
-  bnT = setTimeout(out, 6000);
-}
 function arrivals() {
   const now = Object.fromEntries(rooms.map((r) => [r.id, r.last?.id || 0])),
     old = lastIn;
@@ -67,8 +34,6 @@ function arrivals() {
     .sort((a, b) => b.last.id - a.last.id);
   if (!n.length) return;
   pop();
-  const x = n.find((r) => r.id !== cur);
-  if (x) banner(x);
 }
 async function loadRooms() {
   rooms = await api.rooms();
@@ -244,12 +209,6 @@ async function open(id) {
   } catch (e) {
     oops(e);
   }
-  try {
-    if (!localStorage.tip && !isPv(id)) {
-      localStorage.tip = 1;
-      toast('Appui long : options. Glissez à droite : répondre. Double appui : ❤️');
-    }
-  } catch {}
 }
 const shut = () => {
   pvHide();

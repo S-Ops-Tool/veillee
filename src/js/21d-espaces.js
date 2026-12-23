@@ -67,7 +67,8 @@ function twoOnce() {
 }
 // Rappel de la règle au début de chaque conversation
 const espCard = (r) =>
-  !api.mkPriv || (!r.private && !r.is_group && !isDuo(r))
+  // Une fois la règle comprise, l'étiquette sous le nom suffit
+  !api.mkPriv || flag('deux') || (!r.private && !r.is_group && !isDuo(r))
     ? null
     : el(
         'button',
