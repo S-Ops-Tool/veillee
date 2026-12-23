@@ -89,6 +89,7 @@ function callUI() {
 async function dial(video) {
   if (call || !cur) return;
   const room = cur;
+  if (rooms.find((x) => x.id === room)?.is_group) return gAsk(video);
   let local;
   try {
     local = await mediaFor(video);
@@ -115,6 +116,7 @@ async function incoming() {
   if (call || !api?.ringing || !me) return;
   try {
     const c = await api.ringing();
+    if (!c && !call) return gIncoming();
     if (!c || call) return;
     if (!rooms.some((r) => r.id === c.room_id)) await loadRooms();
     if (call || rooms.find((r) => r.id === c.room_id)?.muted) return;
@@ -210,13 +212,14 @@ async function pull() {
   pulling = true;
   const c = call;
   try {
-    const [state, l] = await api.pull(c.id, c.last);
+    if (c.grp) await gPull(c);
+    const [state, l] = c.grp ? ['active', []] : await api.pull(c.id, c.last);
     for (const m of l) {
       if (call !== c) break;
       c.last = m.id;
       if (m.sender !== me) await sig(c, m.data);
     }
-    if (call === c) {
+    if (call === c && !c.grp) {
       if (state === 'ended') finish(c.out && !c.on ? 'Appel refusé' : '');
       else if (state === 'active' && !c.out && !c.on && !c.local) finish();
     }
@@ -253,6 +256,10 @@ async function sig(c, d) {
 function hang(msg) {
   const c = call;
   if (!c) return;
+  if (c.grp) {
+    gNo.add(c.id);
+    return gEnd(msg);
+  }
   api.hang(c.id).catch((e) => console.error(e));
   finish(msg);
 }

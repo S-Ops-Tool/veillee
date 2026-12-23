@@ -8,7 +8,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "29"; // même valeur que version.txt
+const APPV = "30"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -1319,7 +1319,18 @@ dialog::backdrop {
   background: #fff;
   color: #22121c;
 }
-#sum {
+#glv {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1f9d57;
+  color: #fff;
+}
+#glv[hidden] {
+  display: none;
+}
+#sum,
+#glv {
   position: absolute;
   z-index: 2;
   top: calc(74px + env(safe-area-inset-top));
@@ -1332,7 +1343,8 @@ dialog::backdrop {
   white-space: nowrap;
 }
 @media (display-mode: standalone) {
-  #sum {
+  #sum,
+  #glv {
     top: calc(82px + env(safe-area-inset-top));
   }
 }
@@ -1455,7 +1467,11 @@ dialog::backdrop {
   min-height: 52px;
   cursor: pointer;
 }
+#title {
+  min-width: 0;
+}
 #calls {
+  flex: none;
   margin-left: auto;
   display: flex;
   border-radius: 26px;
@@ -2766,6 +2782,89 @@ body:has(#auth:not([hidden])) #tabs {
     transition: none !important;
   }
 }
+.gh2 {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: calc(14px + env(safe-area-inset-top)) 16px 10px;
+}
+.gh2 b {
+  font-size: 19px;
+}
+.gh2 span {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+  font-size: 15px;
+}
+#gtl {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 8px;
+  padding: 0 10px;
+  grid-auto-rows: minmax(0, 1fr);
+}
+#gtl[data-n='3'],
+#gtl[data-n='4'] {
+  grid-template-columns: 1fr 1fr;
+}
+#gtl[data-n='3'] .moi {
+  grid-column: span 2;
+}
+@media (orientation: landscape) {
+  #gtl[data-n='2'] {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.gv {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #ffffff14;
+  display: grid;
+  place-items: center;
+}
+.gv video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gv.moi video {
+  scale: -1 1;
+}
+.gv .av {
+  width: 76px;
+  height: 76px;
+  font-size: 32px;
+}
+.vid .gv.ok .av {
+  display: none;
+}
+.gv > span:last-child {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  font-size: 14px;
+  text-shadow: 0 1px 5px #000;
+}
+.rep {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 20px;
+  background: light-dark(#0000000a, #ffffff14);
+}
+.rep p {
+  margin: 0;
+}
+.rep.fait {
+  opacity: 0.55;
+}
 </style><script>try{const t=JSON.parse(localStorage.look||'{}'),h=document.documentElement;if(/^#[0-9a-f]{6}$/i.test(t.c))h.style.setProperty('--mine',t.c);if(t.m==='light'||t.m==='dark')h.dataset.m=t.m;if(+t.f>=15&&+t.f<=21)h.style.setProperty('--fs',t.f+'px')}catch{}</script></head><body>
 <div id="auth" hidden><div class="hi"><img src="icon-180.png" alt=""><b>Communication</b>Vos proches, et Wikipédia en plus.</div><div class="in" id="inst" hidden style="background:var(--bg);border-radius:28px;width:min(400px,100%)"></div><form class="in"><h2 id="ah">Connexion</h2><p id="hint" style="margin:0" hidden></p><button type="button" class="go" id="gg" hidden>Continuer avec Google</button><div class="or" id="gor" hidden>ou avec un e-mail</div>
 <label class="su" hidden>Votre prénom<input id="aname" maxlength="40" autocomplete="given-name"></label>
@@ -2778,7 +2877,7 @@ body:has(#auth:not([hidden])) #tabs {
 <div id="pane" hidden></div><nav id="tabs" class="gl" role="tablist"><button role="tab" data-t="chat" aria-selected="true"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg><span>Discussions</span><span class="n" id="tn" hidden></span></button><button role="tab" data-t="calls" aria-selected="false"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span>Appels</span></button><button role="tab" data-t="people" aria-selected="false"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8M4 21c0-5 4-7 8-7s8 2 8 7"/></svg><span>Contacts</span></button><button role="tab" data-t="me" aria-selected="false"><span id="meb"></span><span>Réglages</span></button></nav></section>
 <section id="chat"><div id="empty">Choisissez une conversation.</div>
 <header class="c" hidden><button id="back" class="ic gl" aria-label="Retour"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="title" class="gl" role="button" tabindex="0"></h2><div id="calls" class="gl" hidden><button id="ca" class="ic" aria-label="Appel audio"><svg width="23" height="23" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></button><button id="cv" class="ic" aria-label="Appel vidéo"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M3 6h12v12H3zM15 10.500l6-3.500v10l-6-3.500"/></svg></button></div></header>
-<div id="msgs" class="c" hidden></div><button id="sum" class="gl" hidden></button>
+<div id="msgs" class="c" hidden></div><button id="sum" class="gl" hidden></button><button id="glv" class="gl" hidden></button>
 <button id="down" class="ic gl" aria-label="Aller au dernier message" hidden><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
 <div id="foot"><div id="typing" class="c" hidden aria-live="polite"></div><div id="ctx" class="gl" hidden></div><div id="rec" class="gl" hidden><button class="ic" id="recno" aria-label="Annuler le vocal"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button><span>0:00</span><button id="rectx" aria-label="Écrire ce que je dis au lieu d’envoyer le vocal"><b>Aa</b> Texte</button><button class="ic" id="recok" aria-label="Envoyer le vocal"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
 <form id="comp" class="c" hidden><button type="button" id="wk" class="ic gl" aria-label="Plus d’options" aria-haspopup="menu"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><div class="pill gl"><textarea id="txt" rows="1" maxlength="4000" placeholder="Message" aria-label="Message"></textarea><button type="button" id="wr" class="ic" aria-label="Aide à l’écriture avec Claude" hidden><svg width="23" height="23" viewBox="0 0 24 24"><path d="M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l.8 2.200 2.200.8-2.200.8L19 21l-.8-2.200L16 18l2.200-.8z"/></svg></button><button type="button" id="dic" class="ic" aria-label="Dicter le message" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button><button type="button" id="ph" hidden class="ic" aria-label="Joindre une photo, une vidéo ou un fichier"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 01-7-7l8.500-8.500a3.300 3.300 0 014.700 4.700L9.700 17.200a1.600 1.600 0 01-2.300-2.300l7.600-7.600"/></svg></button></div><input type="file" id="file" multiple hidden><input type="file" id="fcam" accept="image/*" capture="environment" hidden><input type="file" id="fimg" accept="image/*,video/*" multiple hidden><button type="button" id="mic" class="ic gl" aria-label="Enregistrer un message vocal"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><button id="send" class="ic" aria-label="Envoyer" hidden><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form></div></section></div>
@@ -6914,6 +7013,7 @@ function callUI() {
 async function dial(video) {
   if (call || !cur) return;
   const room = cur;
+  if (rooms.find((x) => x.id === room)?.is_group) return gAsk(video);
   let local;
   try {
     local = await mediaFor(video);
@@ -6940,6 +7040,7 @@ async function incoming() {
   if (call || !api?.ringing || !me) return;
   try {
     const c = await api.ringing();
+    if (!c && !call) return gIncoming();
     if (!c || call) return;
     if (!rooms.some((r) => r.id === c.room_id)) await loadRooms();
     if (call || rooms.find((r) => r.id === c.room_id)?.muted) return;
@@ -7035,13 +7136,14 @@ async function pull() {
   pulling = true;
   const c = call;
   try {
-    const [state, l] = await api.pull(c.id, c.last);
+    if (c.grp) await gPull(c);
+    const [state, l] = c.grp ? ['active', []] : await api.pull(c.id, c.last);
     for (const m of l) {
       if (call !== c) break;
       c.last = m.id;
       if (m.sender !== me) await sig(c, m.data);
     }
-    if (call === c) {
+    if (call === c && !c.grp) {
       if (state === 'ended') finish(c.out && !c.on ? 'Appel refusé' : '');
       else if (state === 'active' && !c.out && !c.on && !c.local) finish();
     }
@@ -7078,6 +7180,10 @@ async function sig(c, d) {
 function hang(msg) {
   const c = call;
   if (!c) return;
+  if (c.grp) {
+    gNo.add(c.id);
+    return gEnd(msg);
+  }
   api.hang(c.id).catch((e) => console.error(e));
   finish(msg);
 }
@@ -7103,6 +7209,325 @@ function finish(msg) {
 addEventListener('pagehide', () => {
   if (call) hang();
 });
+// ---------- Appels de groupe : quatre personnes au plus, chacune reliée directement aux autres ----------
+// Le serveur dit qui est là et transporte les signaux ; le son et l'image vont d'un téléphone à l'autre.
+// Chaque entrée dans l'appel a son numéro (sid). Pour chaque paire, le plus petit numéro propose la connexion.
+const gNo = new Set();
+const gSid = () => crypto.randomUUID().replace(/-/g, '').slice(0, 16);
+const gMedia = (v) =>
+  navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: true, noiseSuppression: true },
+    video: v
+      ? { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 24 } }
+      : false,
+  });
+const gStop = (l) => l?.getTracks().forEach((t) => t.stop());
+const gFull = 'L’appel est complet (4 personnes).';
+function gAsk(video) {
+  const room = cur;
+  if (call || !room) return;
+  show(
+    el('h2', {}, video ? 'Appel vidéo de groupe' : 'Appel audio de groupe'),
+    el('p', { style: 'margin:0' }, 'Tous les membres seront appelés. Quatre personnes au plus dans l’appel.'),
+    el('button', { className: 'go', onclick: () => (close(), gDial(room, video)) }, 'Appeler le groupe'),
+    el('button', { className: 'alt', onclick: close }, 'Annuler'),
+  );
+}
+async function gDial(room, video, id) {
+  if (call) return;
+  let local;
+  try {
+    local = await gMedia(video);
+  } catch {
+    return toast(
+      video ? 'Autorisez la caméra et le micro pour appeler.' : 'Autorisez le micro pour appeler.',
+    );
+  }
+  if (call) return gStop(local);
+  try {
+    const sid = gSid(),
+      r = id ? { id, video, state: await api.gJoin(id, sid) } : await api.gStart(room, video, sid);
+    if (r.state !== 'ok') {
+      gStop(local);
+      gLive(true);
+      return toast(r.state === 'full' ? gFull : 'L’appel est terminé.');
+    }
+    // Un appel était déjà en cours : on le rejoint tel qu'il est
+    if (r.video !== video) local.getVideoTracks().forEach((t) => (t.stop(), local.removeTrack(t)));
+    call = {
+      grp: true,
+      on: true,
+      id: r.id,
+      room,
+      video: r.video,
+      local,
+      sid,
+      last: 0,
+      seen: Date.now(),
+      P: new Map(),
+    };
+    gUI();
+    watch();
+    gLive(true);
+  } catch (e) {
+    gStop(local);
+    oops(e);
+  }
+}
+async function gIncoming() {
+  if (call || !api?.gRing || !me) return;
+  try {
+    const c = await api.gRing();
+    if (!c || call || gNo.has(c.id)) return;
+    if (!rooms.some((r) => r.id === c.room_id)) await loadRooms();
+    if (call) return;
+    const k = (call = { grp: true, ring: true, id: c.id, room: c.room_id, video: c.video, caller: c.caller });
+    close();
+    gUI();
+    tone(true);
+    k.to = setTimeout(() => call === k && gEnd(), 46e3);
+    k.tk = setInterval(async () => {
+      const n = await api.gRing().catch(() => c);
+      if (call === k && k.ring && n?.id !== k.id) gEnd();
+    }, 3000);
+  } catch (e) {
+    console.error(e);
+  }
+}
+async function gAccept() {
+  const c = call;
+  if (!c?.ring) return;
+  gNo.add(c.id);
+  gEnd();
+  await gDial(c.room, c.video, c.id);
+}
+function gUI() {
+  const c = call,
+    r = rooms.find((x) => x.id === c.room),
+    B = (d, l, k, f) => el('button', { className: k, ariaLabel: l, onclick: f }, ico(d, 28)),
+    C = $('call');
+  C.className = 'ov grp' + (c.video ? ' vid' : '') + (c.ring ? '' : ' live');
+  C.hidden = false;
+  if (c.ring)
+    return C.replaceChildren(
+      el(
+        'div',
+        { className: 'who' },
+        av(r ? rn(r) : '?', true),
+        el('b', {}, brut(r ? rn(r) : '')),
+        el('span', {}, brut(nm(c.caller))),
+        el('span', { id: 'cst' }, c.video ? 'Appel vidéo de groupe' : 'Appel audio de groupe'),
+      ),
+      el(
+        'nav',
+        {},
+        B(X, 'Refuser', 'no', () => hang()),
+        B(TEL, 'Répondre', 'ok', gAccept),
+      ),
+    );
+  const mute = (kind) => (e) => {
+    const t = c.local.getTracks().find((t) => t.kind === kind);
+    if (!t) return;
+    t.enabled = !t.enabled;
+    e.currentTarget.classList.toggle('off', !t.enabled);
+  };
+  C.replaceChildren(
+    el(
+      'div',
+      { className: 'gh2' },
+      el('b', {}, brut(r ? rn(r) : '')),
+      el('span', { id: 'cst' }, 'Appel en cours…'),
+    ),
+    el('div', { id: 'gtl' }),
+    el(
+      'nav',
+      {},
+      B(
+        'M12 3a3 3 0 00-3 3v5a3 3 0 006 0V6a3 3 0 00-3-3M5 11a7 7 0 0014 0M12 18v3',
+        'Couper le micro',
+        '',
+        mute('audio'),
+      ),
+      c.video ? B('M3 6h12v12H3zM15 10.500l6-3.500v10l-6-3.500', 'Couper la caméra', '', mute('video')) : '',
+      B(X, 'Raccrocher', 'no', () => hang()),
+    ),
+  );
+  gTiles();
+}
+function gTiles() {
+  const c = call,
+    G = $('gtl');
+  if (!c?.grp || !G) return;
+  const L = [[me, { s: 'moi', st: c.local }], ...c.P];
+  G.dataset.n = L.length;
+  for (const t of [...G.children]) if (!L.some(([u, p]) => t.dataset.k === u + p.s)) t.remove();
+  for (const [u, p] of L) {
+    let t = [...G.children].find((t) => t.dataset.k === u + p.s);
+    if (!t) {
+      const v = el(c.video ? 'video' : 'audio', { autoplay: true, playsInline: true, muted: u === me });
+      v.srcObject = p.st;
+      v.play?.().catch(() => {});
+      t = el(
+        'div',
+        { className: 'gv' + (u === me ? ' moi' : '') },
+        v,
+        av(nm(u), false, u),
+        el('span', {}, el('b', {}, brut(nm(u))), el('small')),
+      );
+      t.dataset.k = u + p.s;
+      G.append(t);
+    }
+    t.classList.toggle('ok', u === me || !!p.ok);
+    t.querySelector('small').textContent =
+      u === me || p.ok ? '' : p.bad ? 'Connexion impossible' : 'Connexion…';
+  }
+  if (!c.P.size) st(c.t0 ? 'Vous êtes seul dans l’appel' : 'Appel en cours…');
+}
+function gPeer(c, u, s) {
+  const pc = new RTCPeerConnection(ICE),
+    p = { u, s, pc, q: [], st: new MediaStream(), n: 0, offer: c.sid < s };
+  c.P.set(u, p);
+  c.local.getTracks().forEach((t) => pc.addTrack(t, c.local));
+  pc.ontrack = (e) => {
+    p.st.addTrack(e.track);
+    const t = [...($('gtl')?.children || [])].find((t) => t.dataset.k === u + s);
+    t?.firstChild.play?.().catch(() => {});
+  };
+  pc.onicecandidate = (e) => e.candidate && gSend(c, p, { ice: e.candidate.toJSON() });
+  pc.onconnectionstatechange = () => {
+    if (call !== c || c.P.get(u) !== p) return;
+    const k = pc.connectionState;
+    p.ok = k === 'connected';
+    if (p.ok) {
+      p.n = 0;
+      p.bad = false;
+      clearTimeout(p.to);
+      for (const x of pc.getSenders())
+        if (x.track?.kind === 'video') {
+          const a = x.getParameters();
+          if (a.encodings?.length) {
+            a.encodings[0].maxBitrate = 500e3;
+            x.setParameters(a).catch(() => {});
+          }
+        }
+    } else if (k === 'failed') gRetry(c, p);
+    gTiles();
+  };
+  gWatch(c, p);
+  if (p.offer) gOffer(c, p).catch((e) => console.error(e));
+  return p;
+}
+const gSend = (c, p, d) =>
+  call === c && api.gSig(c.id, p.u, { ...d, to: p.s, from: c.sid }).catch((e) => console.error(e));
+async function gOffer(c, p, iceRestart) {
+  await p.pc.setLocalDescription(await p.pc.createOffer({ iceRestart: !!iceRestart }));
+  await gSend(c, p, { sdp: p.pc.localDescription.toJSON() });
+}
+function gWatch(c, p) {
+  clearTimeout(p.to);
+  p.to = setTimeout(() => call === c && c.P.get(p.u) === p && !p.ok && gRetry(c, p), 15e3);
+}
+function gRetry(c, p) {
+  if (++p.n > 3) {
+    p.bad = true;
+    return gTiles();
+  }
+  gWatch(c, p);
+  if (p.offer && p.pc.signalingState !== 'closed') gOffer(c, p, true).catch((e) => console.error(e));
+}
+async function gGot(c, p, d) {
+  if (d.sdp) {
+    await p.pc.setRemoteDescription(d.sdp);
+    for (const i of p.q.splice(0)) await p.pc.addIceCandidate(i).catch(() => {});
+    if (d.sdp.type === 'offer') {
+      await p.pc.setLocalDescription(await p.pc.createAnswer());
+      await gSend(c, p, { sdp: p.pc.localDescription.toJSON() });
+    }
+  } else if (d.ice) {
+    if (p.pc.remoteDescription) await p.pc.addIceCandidate(d.ice).catch(() => {});
+    else p.q.push(d.ice);
+  }
+}
+function gDrop(c, p) {
+  clearTimeout(p.to);
+  p.pc.close();
+  if (c.P.get(p.u) === p) c.P.delete(p.u);
+}
+async function gPull(c) {
+  if (c.ring) return;
+  const late = Date.now() - c.seen > 18e3,
+    d = await api.gPull(c.id, c.sid, c.last);
+  if (call !== c) return;
+  c.seen = Date.now();
+  if (d.state === 'ended') return gEnd('L’appel est terminé.');
+  if (d.state === 'out' || late) {
+    // Le téléphone était en veille : les autres nous ont retiré, on entre à nouveau
+    for (const p of [...c.P.values()]) gDrop(c, p);
+    const s = gSid(),
+      e = await api.gJoin(c.id, s);
+    if (call !== c) return void (e === 'ok' && api.gLeave(c.id, s).catch(() => {}));
+    if (e !== 'ok') return gEnd(e === 'full' ? gFull : 'L’appel est terminé.');
+    c.sid = s;
+    return gTiles();
+  }
+  const W = d.who || [];
+  for (const p of [...c.P.values()]) if (!W.some((w) => w.u === p.u && w.s === p.s)) gDrop(c, p);
+  for (const w of W) if (!c.P.has(w.u)) gPeer(c, w.u, w.s);
+  if (W.length && !c.t0) {
+    c.t0 = Date.now();
+    c.tk = setInterval(() => c.P.size && st(dur(c)), 1000);
+    st('0:00');
+  }
+  gTiles();
+  for (const m of d.sig || []) {
+    c.last = Math.max(c.last, m.id);
+    const p = c.P.get(m.u);
+    if (call === c && p && m.d.to === c.sid && m.d.from === p.s)
+      await gGot(c, p, m.d).catch((e) => console.error(e));
+  }
+}
+function gEnd(msg) {
+  const c = call;
+  if (!c?.grp) return;
+  call = null;
+  tone(false);
+  [c.poll, c.tk].forEach(clearInterval);
+  clearTimeout(c.to);
+  if (!c.ring)
+    api
+      .gLeave(c.id, c.sid)
+      .then(() => gLive(true))
+      .catch((e) => console.error(e));
+  for (const p of [...(c.P?.values() || [])]) gDrop(c, p);
+  gStop(c.local);
+  $('call').hidden = true;
+  $('call').replaceChildren();
+  if (msg) toast(msg);
+}
+// Bandeau « Rejoindre » dans la conversation du groupe
+let gAt = 0,
+  gRoom = null;
+async function gLive(force) {
+  const b = $('glv'),
+    id = cur,
+    r = rooms.find((x) => x.id === id);
+  if (!r?.is_group || !api.gLive || !window.RTCPeerConnection) return void (b.hidden = true);
+  if (gRoom !== id) b.hidden = true;
+  else if (!force && Date.now() - gAt < 5000) return;
+  gRoom = id;
+  gAt = Date.now();
+  const c = await api.gLive(id).catch(() => null);
+  if (cur !== id) return;
+  b.hidden = !c || !!call;
+  if (!c) return;
+  $('sum').hidden = true;
+  b.replaceChildren(
+    ico(c.video ? 'M3 6h12v12H3zM15 10.500l6-3.500v10l-6-3.500' : TEL, 20),
+    el('span', {}, 'Rejoindre l’appel'),
+    String(c.who?.length || 1),
+  );
+  b.onclick = () => gDial(id, c.video, c.id);
+}
 // ---------- Administration de Claude ----------
 const usd = (v) => {
   v = +v;
@@ -7496,7 +7921,7 @@ async function drawCalls() {
       ...m,
       p: String(m.body).match(/^(📞|📹) Appel (audio|vidéo)(?: · (\d+:\d\d)| manqué)$/u),
     }))
-    .filter((m) => m.p && rooms.some((r) => r.id === m.room_id && !r.is_group));
+    .filter((m) => m.p && rooms.some((r) => r.id === m.room_id));
   P.replaceChildren(
     ...(l.length
       ? l.map((m) => {
@@ -7507,7 +7932,7 @@ async function drawCalls() {
           return el(
             'div',
             { className: 'row' },
-            av(rn(r), false, other(r)),
+            av(rn(r), r.is_group, !r.is_group && other(r)),
             el(
               'span',
               { className: 'x' },
@@ -7907,6 +8332,7 @@ function settings() {
         ? G(
             'Administration',
             set(I.ai, 'Claude : usage et coût', adminUI),
+            api.reports && set('M5 21V4h12l-2 4 2 4H5', 'Problèmes signalés', reportsUI),
             api.account &&
               set(
                 'M15 8a4 4 0 11-4 4M11.500 11.500L4 19v2h3v-2h2v-2h2l2-2',
@@ -7918,6 +8344,7 @@ function settings() {
         : []),
       ...G(
         '',
+        api.report && set('M5 21V4h12l-2 4 2 4H5', 'Signaler un problème', reportUI),
         out && set('M14 4h5v16h-5M4 12h11M11 8l4 4-4 4', 'Se déconnecter', () => out.click(), { red: true }),
         api.account && !admin && set(I.rm, 'Supprimer mon compte', deleteUI, { red: true }),
       ),
@@ -8546,6 +8973,140 @@ function infos(m) {
     ...(m.sender === me
       ? lu.map(([u]) => el('div', { className: 'ln' }, av(people[u] || '?', false, u), nm(u)))
       : []),
+  );
+}
+// ---------- Signaler un problème ----------
+// Les dernières erreurs techniques, sans aucun message ni prénom, pour comprendre ce qui a coincé
+const errs = [];
+const errAdd = (t) => {
+  errs.push(new Date().toTimeString().slice(0, 8) + ' ' + String(t).slice(0, 160));
+  if (errs.length > 6) errs.shift();
+};
+addEventListener('error', (e) => errAdd((e.message || 'erreur') + ' (ligne ' + (e.lineno || '?') + ')'));
+addEventListener('unhandledrejection', (e) => errAdd(e.reason?.code || e.reason?.name || 'promesse refusée'));
+function phone() {
+  const u = navigator.userAgent,
+    os = u.match(/(?:iPhone )?OS (\d+[_.]\d+)/) || u.match(/Android ([\d.]+)/);
+  return {
+    version: APPV,
+    telephone:
+      (/iPhone|iPad/.exec(u)?.[0] || (/Android/.test(u) ? 'Android' : 'Ordinateur')) +
+      (os ? ' ' + os[1].replace('_', '.') : ''),
+    navigateur:
+      u
+        .match(/(SamsungBrowser|Firefox|FxiOS|CriOS|EdgA?|Chrome|Version)\/[\d]+/)?.[0]
+        ?.replace('Version', 'Safari') || '?',
+    modele: u.match(/Android [\d.]+; ([^;)]+)/)?.[1] || '',
+    installee: !!APP,
+    notifications: window.Notification?.permission || 'absentes',
+    ecran: innerWidth + '×' + innerHeight,
+    langue: ul,
+    reseau: navigator.onLine ? navigator.connection?.effectiveType || 'en ligne' : 'hors ligne',
+    erreurs: errs.slice(),
+  };
+}
+function reportUI() {
+  const i = phone(),
+    x = el('textarea', {
+      className: 'ta',
+      rows: 5,
+      maxLength: 2000,
+      placeholder: 'Qu’avez-vous fait, et que s’est-il passé ?',
+      ariaLabel: 'Description du problème',
+    });
+  show(
+    el('h2', {}, 'Signaler un problème'),
+    x,
+    el(
+      'small',
+      {},
+      'Envoyé à la personne qui gère l’app, avec votre prénom et ces informations techniques :',
+    ),
+    el(
+      'small',
+      {},
+      brut(
+        ['version ' + i.version, i.telephone, i.modele, i.navigateur, i.reseau].filter(Boolean).join(' · '),
+      ),
+    ),
+    el('small', {}, 'Vos messages et vos photos ne sont pas joints.'),
+    el(
+      'button',
+      {
+        className: 'go',
+        onclick: async (e) => {
+          const t = x.value.trim();
+          if (!t) return toast('Décrivez le problème en quelques mots.');
+          e.target.disabled = true;
+          try {
+            await api.report(t, i);
+            close();
+            toast('Merci, c’est envoyé.');
+          } catch (z) {
+            e.target.disabled = false;
+            z?.message === 'too_many'
+              ? toast('Trop de signalements aujourd’hui. Réessayez demain.')
+              : oops(z);
+          }
+        },
+      },
+      'Envoyer',
+    ),
+  );
+}
+async function reportsUI() {
+  let l;
+  try {
+    l = await api.reports();
+  } catch (e) {
+    return oops(e);
+  }
+  show(
+    el('h2', {}, 'Problèmes signalés'),
+    ...(l.length
+      ? l.map((q) => {
+          const r = rooms.find((r) => !r.is_group && r.reads[q.u]),
+            i = q.info || {};
+          return el(
+            'div',
+            { className: 'rep' + (q.done ? ' fait' : '') },
+            el('b', {}, brut(q.name + ' · ' + when(q.at))),
+            el('p', { className: 'sx' }, q.text),
+            el(
+              'small',
+              {},
+              brut(
+                [
+                  'v' + i.version,
+                  i.telephone,
+                  i.modele,
+                  i.navigateur,
+                  i.installee ? 'app installée' : 'dans le navigateur',
+                  'notifications ' + i.notifications,
+                  i.reseau,
+                  i.langue,
+                ]
+                  .filter(Boolean)
+                  .join(' · '),
+              ),
+            ),
+            ...(i.erreurs || []).map((t) => el('small', { style: 'display:block' }, brut(t))),
+            el(
+              'div',
+              { className: 'flex' },
+              el(
+                'button',
+                {
+                  className: 'alt',
+                  onclick: () => api.reportDone(q.id, !q.done).then(reportsUI).catch(oops),
+                },
+                q.done ? 'Rouvrir' : 'Marquer réglé',
+              ),
+              r && el('button', { className: 'alt', onclick: () => (close(), open(r.id)) }, 'Répondre'),
+            ),
+          );
+        })
+      : [el('p', { style: 'margin:0' }, 'Aucun problème signalé.')]),
   );
 }
 // ---------- Texte des vocaux, écrit par le téléphone lui-même ----------
@@ -9501,7 +10062,8 @@ async function loadRooms() {
   rooms = await api.rooms();
   arrivals();
   if (tab === 'people' || tab === 'calls') setTimeout(drawTab, 0);
-  if (call && !call.on && !call.out && !document.querySelector('#call .who b')?.textContent) callUI();
+  if (call && !call.grp && !call.on && !call.out && !document.querySelector('#call .who b')?.textContent)
+    callUI();
   const u = rooms.reduce((a, r) => a + (r.muted ? 0 : r.unread), 0);
   if (u) navigator.setAppBadge?.(u)?.catch?.(() => {});
   else navigator.clearAppBadge?.()?.catch?.(() => {});
@@ -9571,7 +10133,14 @@ function head() {
           ),
       ),
     );
-  if (r) $('calls').hidden = r.is_group || bots.has(other(r)) || !api.dial || !window.RTCPeerConnection;
+  if (r)
+    $('calls').hidden =
+      !api.dial ||
+      !window.RTCPeerConnection ||
+      (r.is_group
+        ? !api.gStart || Object.keys(r.reads).filter((u) => !bots.has(u)).length < 2
+        : bots.has(other(r)));
+  gLive();
 }
 async function open(id) {
   if (mr) {
@@ -10205,6 +10774,16 @@ function real(sb) {
       )[0],
     dial: async (room_id, video) => ok(await sb.from('calls').insert({ room_id, video }).select().single()),
     answer: async (c) => ok(await sb.rpc('answer_call', { c })),
+    gStart: async (r, video_, s) => ok(await sb.rpc('group_call_start', { r, video_, s })),
+    gJoin: async (c, s) => ok(await sb.rpc('group_call_join', { c, s })),
+    gPull: async (c, s, after_) => ok(await sb.rpc('group_call_pull', { c, s, after_ })),
+    gSig: async (c, to_, d) => ok(await sb.rpc('group_call_signal', { c, to_, d })),
+    gLeave: async (c, s) => ok(await sb.rpc('group_call_leave', { c, s })),
+    gLive: async (r) => ok(await sb.rpc('group_call_live', { r })),
+    gRing: async () => ok(await sb.rpc('group_call_ringing')),
+    report: async (t, info_) => ok(await sb.rpc('report_problem', { t, info_ })),
+    reports: async () => ok(await sb.rpc('admin_reports')),
+    reportDone: async (i, v) => ok(await sb.rpc('admin_report_done', { i, v })),
     hang: async (c) => ok(await sb.rpc('end_call', { c })),
     signal: async (call_id, data) => ok(await sb.from('call_signals').insert({ call_id, data })),
     pull: async (c, i) => {
@@ -10262,6 +10841,7 @@ function real(sb) {
           if (table.startsWith('call')) {
             if (call) pull();
             else if (table === 'calls' && p.eventType === 'INSERT') incoming();
+            if (table === 'calls') gLive(true);
             return;
           }
           if (table === 'messages' && p.eventType === 'DELETE') msgs = msgs.filter((m) => m.id !== p.old.id);

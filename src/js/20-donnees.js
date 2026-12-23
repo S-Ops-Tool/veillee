@@ -74,7 +74,8 @@ async function loadRooms() {
   rooms = await api.rooms();
   arrivals();
   if (tab === 'people' || tab === 'calls') setTimeout(drawTab, 0);
-  if (call && !call.on && !call.out && !document.querySelector('#call .who b')?.textContent) callUI();
+  if (call && !call.grp && !call.on && !call.out && !document.querySelector('#call .who b')?.textContent)
+    callUI();
   const u = rooms.reduce((a, r) => a + (r.muted ? 0 : r.unread), 0);
   if (u) navigator.setAppBadge?.(u)?.catch?.(() => {});
   else navigator.clearAppBadge?.()?.catch?.(() => {});
@@ -144,7 +145,14 @@ function head() {
           ),
       ),
     );
-  if (r) $('calls').hidden = r.is_group || bots.has(other(r)) || !api.dial || !window.RTCPeerConnection;
+  if (r)
+    $('calls').hidden =
+      !api.dial ||
+      !window.RTCPeerConnection ||
+      (r.is_group
+        ? !api.gStart || Object.keys(r.reads).filter((u) => !bots.has(u)).length < 2
+        : bots.has(other(r)));
+  gLive();
 }
 async function open(id) {
   if (mr) {

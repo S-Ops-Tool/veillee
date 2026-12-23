@@ -193,6 +193,16 @@ function real(sb) {
       )[0],
     dial: async (room_id, video) => ok(await sb.from('calls').insert({ room_id, video }).select().single()),
     answer: async (c) => ok(await sb.rpc('answer_call', { c })),
+    gStart: async (r, video_, s) => ok(await sb.rpc('group_call_start', { r, video_, s })),
+    gJoin: async (c, s) => ok(await sb.rpc('group_call_join', { c, s })),
+    gPull: async (c, s, after_) => ok(await sb.rpc('group_call_pull', { c, s, after_ })),
+    gSig: async (c, to_, d) => ok(await sb.rpc('group_call_signal', { c, to_, d })),
+    gLeave: async (c, s) => ok(await sb.rpc('group_call_leave', { c, s })),
+    gLive: async (r) => ok(await sb.rpc('group_call_live', { r })),
+    gRing: async () => ok(await sb.rpc('group_call_ringing')),
+    report: async (t, info_) => ok(await sb.rpc('report_problem', { t, info_ })),
+    reports: async () => ok(await sb.rpc('admin_reports')),
+    reportDone: async (i, v) => ok(await sb.rpc('admin_report_done', { i, v })),
     hang: async (c) => ok(await sb.rpc('end_call', { c })),
     signal: async (call_id, data) => ok(await sb.from('call_signals').insert({ call_id, data })),
     pull: async (c, i) => {
@@ -250,6 +260,7 @@ function real(sb) {
           if (table.startsWith('call')) {
             if (call) pull();
             else if (table === 'calls' && p.eventType === 'INSERT') incoming();
+            if (table === 'calls') gLive(true);
             return;
           }
           if (table === 'messages' && p.eventType === 'DELETE') msgs = msgs.filter((m) => m.id !== p.old.id);

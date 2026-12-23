@@ -114,7 +114,7 @@ async function drawCalls() {
       ...m,
       p: String(m.body).match(/^(📞|📹) Appel (audio|vidéo)(?: · (\d+:\d\d)| manqué)$/u),
     }))
-    .filter((m) => m.p && rooms.some((r) => r.id === m.room_id && !r.is_group));
+    .filter((m) => m.p && rooms.some((r) => r.id === m.room_id));
   P.replaceChildren(
     ...(l.length
       ? l.map((m) => {
@@ -125,7 +125,7 @@ async function drawCalls() {
           return el(
             'div',
             { className: 'row' },
-            av(rn(r), false, other(r)),
+            av(rn(r), r.is_group, !r.is_group && other(r)),
             el(
               'span',
               { className: 'x' },
@@ -525,6 +525,7 @@ function settings() {
         ? G(
             'Administration',
             set(I.ai, 'Claude : usage et coût', adminUI),
+            api.reports && set('M5 21V4h12l-2 4 2 4H5', 'Problèmes signalés', reportsUI),
             api.account &&
               set(
                 'M15 8a4 4 0 11-4 4M11.500 11.500L4 19v2h3v-2h2v-2h2l2-2',
@@ -536,6 +537,7 @@ function settings() {
         : []),
       ...G(
         '',
+        api.report && set('M5 21V4h12l-2 4 2 4H5', 'Signaler un problème', reportUI),
         out && set('M14 4h5v16h-5M4 12h11M11 8l4 4-4 4', 'Se déconnecter', () => out.click(), { red: true }),
         api.account && !admin && set(I.rm, 'Supprimer mon compte', deleteUI, { red: true }),
       ),
