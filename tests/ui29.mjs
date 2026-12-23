@@ -1,0 +1,11 @@
+import {chromium,devices} from 'playwright';import fs from 'fs';import http from 'http';
+const src=fs.readFileSync('../index.html','utf8').replace(/SUPABASE_URL = ".*?"/,'SUPABASE_URL = ""');
+const srv=http.createServer((q,r)=>{r.setHeader('content-type','text/html');r.end(q.url==='/'?src:'')}).listen(8144);
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']}),c=await b.newContext({locale:"fr-CH",...devices['iPhone 13'],defaultBrowserType:undefined,deviceScaleFactor:1,permissions:['microphone','geolocation','clipboard-read'],geolocation:{latitude:46.5571,longitude:6.6323,accuracy:12},colorScheme:process.argv[2]||'light',timezoneId:'Europe/Zurich'}),p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()==='error'&&!/load|script/.test(m.text())&&console.log('CONSOLE',m.text()));
+await p.addInitScript('localStorage.tip=1');await p.goto('http://localhost:8144/');const W=t=>p.waitForTimeout(t),shot=n=>p.screenshot({path:'/tmp/y'+(process.argv[2]||'')+n+'.png'});await W(500);
+const row=t=>p.locator('.row').filter({hasText:t});await W(500);await p.evaluate(()=>{});
+await row('Noël').tap();await W(500);const inject=(room,b)=>p.evaluate(([room,b])=>{const q=rooms.find(r=>r.id===room);window.__m=b},[room,b]).catch(()=>{});
+// une réponse simulée arrive dans l'autre conversation après l'envoi
+await p.tap('#back');await W(400);await row('Louis').tap();await W(400);await p.fill('#txt','Coucou');await p.tap('#send');await W(300);await p.tap('#back');await W(500);await row('Noël').tap();
+let ok=false;for(let i=0;i<40&&!ok;i++){await W(200);ok=await p.locator('#bn').count()>0}console.log('bandeau',ok,ok?(await p.locator('#bn').innerText()).replace(/\n+/g,' | '):'');await shot('n1');if(ok){await p.locator('#bn').tap();await W(600);console.log('ouvre',(await p.locator('#title').innerText()).replace(/\n+/g,' '),'bandeau fermé',await p.locator('#bn').count()===0)}
+await b.close();srv.close();

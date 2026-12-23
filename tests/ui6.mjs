@@ -1,0 +1,10 @@
+import {chromium,devices} from 'playwright';import fs from 'fs';
+fs.writeFileSync('../_d.html',fs.readFileSync('../index.html','utf8').replace(/SUPABASE_URL = ".*?"/,'SUPABASE_URL = ""'));
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'}),c=await b.newContext({locale:"fr-CH",...devices['iPhone 13'],defaultBrowserType:undefined,deviceScaleFactor:1,timezoneId:'Europe/Zurich'}),p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()==='error'&&!/load/.test(m.text())&&console.log('CONSOLE',m.text()));
+await p.addInitScript('localStorage.tip=1');await p.goto('file://'+process.cwd()+'/../_d.html');await p.waitForTimeout(500);const W=t=>p.waitForTimeout(t),shot=n=>p.screenshot({path:'/tmp/n'+n+'.png'}),B=()=>p.locator('#box').innerText().then(t=>t.replace(/\n+/g,' | '));
+await p.getByText('Noël en famille').tap();await W(500);await shot(1);await p.tap('#sum');await W(700);console.log('résumé:',await B());await shot(2);await p.tap('#dx');await W(200);
+const hold=async i=>{await p.locator('#msgs .m').nth(i).dispatchEvent('pointerdown',{button:0,clientX:50,clientY:50});await W(700)};
+await hold(0);await p.locator('#cm').getByText('Plus…').tap();await W(200);await shot(3);await p.locator('#cm').getByText('Traduire').tap();await W(700);console.log('traduction:',await B());await p.tap('#dx');await W(200);
+await hold(0);await p.locator('#cm').getByText('Plus…').tap();await W(200);await p.locator('#cm').getByText('Extraire les dates').tap();await W(700);console.log('dates:',await B(),await p.locator('#box a').getAttribute('href'));await shot(4);await p.tap('#dx');await W(200);
+await p.fill('#txt','bonjour a tous je m ocupe du vin');await p.tap('#wr');await W(300);await shot(5);await p.getByText('Corriger les fautes').tap();await W(700);await p.getByText('Utiliser',{exact:true}).tap();await W(200);console.log('champ:',await p.inputValue('#txt'),'| placeholder',await p.getAttribute('#txt','placeholder'));
+await p.tap('#title');await W(300);console.log('infos:',await B());await b.close();

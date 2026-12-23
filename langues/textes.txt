@@ -1,0 +1,637 @@
+Vous|You|Du|Tu|Tú|Você
+Quelqu’un|Someone|Jemand|Qualcuno|Alguien|Alguém
+🎵 Lien Spotify|🎵 Spotify link|🎵 Spotify-Link|🎵 Link Spotify|🎵 Enlace de Spotify|🎵 Link do Spotify
+▶️ Vidéo YouTube|▶️ YouTube video|▶️ YouTube-Video|▶️ Video YouTube|▶️ Vídeo de YouTube|▶️ Vídeo do YouTube
+📍 Carte|📍 Map|📍 Karte|📍 Mappa|📍 Mapa|📍 Mapa
+Nouvelle conversation|New chat|Neuer Chat|Nuova chat|Nuevo chat|Nova conversa
+📷 Photo|📷 Photo|📷 Foto|📷 Foto|📷 Foto|📷 Foto
+🎬 Vidéo|🎬 Video|🎬 Video|🎬 Video|🎬 Vídeo|🎬 Vídeo
+Vocal|Voice message|Sprachnachricht|Vocale|Nota de voz|Mensagem de voz
+🎤 Vocal {1}|🎤 Voice message {1}|🎤 Sprachnachricht {1}|🎤 Vocale {1}|🎤 Nota de voz {1}|🎤 Mensagem de voz {1}
+Fichier|File|Datei|File|Archivo|Arquivo
+Action impossible. Vérifiez votre connexion, puis réessayez.|That didn’t work. Check your connection and try again.|Das hat nicht geklappt. Prüfe deine Verbindung und versuche es erneut.|Operazione non riuscita. Controlla la connessione e riprova.|No se ha podido. Comprueba tu conexión e inténtalo de nuevo.|Não foi possível. Verifique sua conexão e tente de novo.
+Sujet, lieu, personne…|Topic, place, person…|Thema, Ort, Person…|Argomento, luogo, persona…|Tema, lugar, persona…|Assunto, lugar, pessoa…
+Sujet|Topic|Thema|Argomento|Tema|Assunto
+Langue|Language|Sprache|Lingua|Idioma|Idioma
+Recherche…|Searching…|Suche…|Ricerca…|Buscando…|Buscando…
+Wikipédia ne répond pas. Réessayez.|Wikipedia isn’t responding. Try again.|Wikipedia antwortet nicht. Versuche es erneut.|Wikipedia non risponde. Riprova.|Wikipedia no responde. Inténtalo de nuevo.|A Wikipédia não responde. Tente de novo.
+Aucun article trouvé.|No article found.|Kein Artikel gefunden.|Nessun articolo trovato.|No se encontró ningún artículo.|Nenhum artigo encontrado.
+Wikipédia|Wikipedia|Wikipedia|Wikipedia|Wikipedia|Wikipédia
+Pas de résumé disponible.|No summary available.|Keine Zusammenfassung verfügbar.|Nessun riassunto disponibile.|No hay resumen disponible.|Sem resumo disponível.
+Envoyer|Send|Senden|Invia|Enviar|Enviar
+Article complet|Full article|Ganzer Artikel|Articolo completo|Artículo completo|Artigo completo
+Source : Wikipédia, CC BY-SA 4.0|Source: Wikipedia, CC BY-SA 4.0|Quelle: Wikipedia, CC BY-SA 4.0|Fonte: Wikipedia, CC BY-SA 4.0|Fuente: Wikipedia, CC BY-SA 4.0|Fonte: Wikipédia, CC BY-SA 4.0
+Archivées|Archived|Archiviert|Archiviate|Archivados|Arquivadas
+Toutes vos conversations sont archivées.|All your chats are archived.|Alle deine Chats sind archiviert.|Tutte le tue chat sono archiviate.|Todos tus chats están archivados.|Todas as suas conversas estão arquivadas.
+Aucune conversation. Touchez + en haut pour écrire à un proche déjà inscrit.|No chats yet. Tap + at the top to write to someone who has joined.|Noch keine Chats. Tippe oben auf +, um jemandem zu schreiben.|Nessuna chat. Tocca + in alto per scrivere a qualcuno già iscritto.|Aún no hay chats. Toca + arriba para escribir a alguien registrado.|Nenhuma conversa. Toque em + no alto para escrever a alguém já inscrito.
+Titre|Title|Titel|Titolo|Título|Título
+Épisode|Episode|Folge|Episodio|Episodio|Episódio
+Artiste|Artist|Künstler|Artista|Artista|Artista
+Vidéo YouTube|YouTube video|YouTube-Video|Video YouTube|Vídeo de YouTube|Vídeo do YouTube
+{1} · Spotify|{1} · Spotify|{1} · Spotify|{1} · Spotify|{1} · Spotify|{1} · Spotify
+Fermer|Close|Schließen|Chiudi|Cerrar|Fechar
+Ouvrir YouTube|Open YouTube|YouTube öffnen|Apri YouTube|Abrir YouTube|Abrir YouTube
+Ouvrir Spotify|Open Spotify|Spotify öffnen|Apri Spotify|Abrir Spotify|Abrir Spotify
+Point sur la carte|Point on the map|Punkt auf der Karte|Punto sulla mappa|Punto en el mapa|Ponto no mapa
+🚗 En voiture|🚗 By car|🚗 Mit dem Auto|🚗 In auto|🚗 En coche|🚗 De carro
+🚆 En transports|🚆 By public transport|🚆 Mit dem ÖV|🚆 Con i mezzi|🚆 En transporte público|🚆 De transporte público
+🚶 À pied|🚶 On foot|🚶 Zu Fuß|🚶 A piedi|🚶 A pie|🚶 A pé
+🚲 À vélo|🚲 By bike|🚲 Mit dem Velo|🚲 In bici|🚲 En bici|🚲 De bicicleta
+🚗 En voiture · {1}|🚗 By car · {1}|🚗 Mit dem Auto · {1}|🚗 In auto · {1}|🚗 En coche · {1}|🚗 De carro · {1}
+🚆 En transports · {1}|🚆 By public transport · {1}|🚆 Mit dem ÖV · {1}|🚆 Con i mezzi · {1}|🚆 En transporte público · {1}|🚆 De transporte público · {1}
+🚶 À pied · {1}|🚶 On foot · {1}|🚶 Zu Fuß · {1}|🚶 A piedi · {1}|🚶 A pie · {1}|🚶 A pé · {1}
+🚲 À vélo · {1}|🚲 By bike · {1}|🚲 Mit dem Velo · {1}|🚲 In bici · {1}|🚲 En bici · {1}|🚲 De bicicleta · {1}
+🚗 Itinéraire vers {1}|🚗 Directions to {1}|🚗 Route nach {1}|🚗 Itinerario per {1}|🚗 Ruta a {1}|🚗 Rota até {1}
+🚆 Itinéraire vers {1}|🚆 Directions to {1}|🚆 Route nach {1}|🚆 Itinerario per {1}|🚆 Ruta a {1}|🚆 Rota até {1}
+🚶 Itinéraire vers {1}|🚶 Directions to {1}|🚶 Route nach {1}|🚶 Itinerario per {1}|🚶 Ruta a {1}|🚶 Rota até {1}
+🚲 Itinéraire vers {1}|🚲 Directions to {1}|🚲 Route nach {1}|🚲 Itinerario per {1}|🚲 Ruta a {1}|🚲 Rota até {1}
+📍 Ma position|📍 My location|📍 Mein Standort|📍 La mia posizione|📍 Mi ubicación|📍 Minha localização
+Itinéraire|Directions|Route|Itinerario|Ruta|Rota
+Voir sur la carte|View on map|Auf der Karte ansehen|Vedi sulla mappa|Ver en el mapa|Ver no mapa
+Lieu ou itinéraire|Place or directions|Ort oder Route|Luogo o itinerario|Lugar o ruta|Lugar ou rota
+Depuis votre position|From your location|Ab deinem Standort|Dalla tua posizione|Desde tu ubicación|A partir da sua localização
+Depuis {1}|From {1}|Ab {1}|Da {1}|Desde {1}|A partir de {1}
+Plans|Apple Maps|Apple Karten|Apple Mappe|Apple Mapas|Apple Mapas
+Envoyer à|Send to|Senden an|Invia a|Enviar a|Enviar para
+Plusieurs réponses possibles|Multiple answers allowed|Mehrere Antworten möglich|Più risposte possibili|Se permiten varias respuestas|Várias respostas possíveis
+Une seule réponse|One answer only|Nur eine Antwort|Una sola risposta|Una sola respuesta|Só uma resposta
+Votes|Votes|Stimmen|Voti|Votos|Votos
+{1} réponses · voir qui vient|{1} replies · see who’s coming|{1} Antworten · wer kommt?|{1} risposte · vedi chi viene|{1} respuestas · ver quién viene|{1} respostas · ver quem vem
+{1} réponse · voir qui vient|{1} reply · see who’s coming|{1} Antwort · wer kommt?|{1} risposta · vedi chi viene|{1} respuesta · ver quién viene|{1} resposta · ver quem vem
+{1} votants · voir les votes|{1} voters · see votes|{1} Stimmen · ansehen|{1} votanti · vedi i voti|{1} votantes · ver los votos|{1} votantes · ver os votos
+{1} votant · voir les votes|{1} voter · see votes|{1} Stimme · ansehen|{1} votante · vedi i voti|{1} votante · ver los votos|{1} votante · ver os votos
+Aucune réponse pour le moment|No replies yet|Noch keine Antworten|Ancora nessuna risposta|Aún no hay respuestas|Nenhuma resposta ainda
+Aucun vote pour le moment|No votes yet|Noch keine Stimmen|Ancora nessun voto|Aún no hay votos|Nenhum voto ainda
+Ajouter à l’agenda|Add to calendar|Zum Kalender hinzufügen|Aggiungi al calendario|Añadir al calendario|Adicionar à agenda
+Un rappel est prévu une heure avant.|You’ll be reminded one hour before.|Erinnerung eine Stunde vorher.|Promemoria un’ora prima.|Recordatorio una hora antes.|Lembrete uma hora antes.
+Agenda|Calendar|Kalender|Calendario|Calendario|Agenda
+Raclette en famille|Family dinner|Familienessen|Cena in famiglia|Cena en familia|Jantar em família
+Jour|Day|Tag|Giorno|Día|Dia
+Heure|Time|Uhrzeit|Ora|Hora|Hora
+Facultatif|Optional|Optional|Facoltativo|Opcional|Opcional
+Lieu|Place|Ort|Luogo|Lugar|Lugar
+Nouvel événement|New event|Neuer Termin|Nuovo evento|Nuevo evento|Novo evento
+Donnez un titre.|Add a title.|Gib einen Titel ein.|Inserisci un titolo.|Pon un título.|Dê um título.
+Choisissez un jour et une heure.|Choose a day and time.|Wähle Tag und Uhrzeit.|Scegli giorno e ora.|Elige día y hora.|Escolha dia e hora.
+Cette date est déjà passée.|That date has passed.|Dieses Datum ist schon vorbei.|Questa data è già passata.|Esa fecha ya pasó.|Essa data já passou.
+Envoyer l’événement|Send event|Termin senden|Invia evento|Enviar evento|Enviar evento
+Chacun répond : je viens, peut-être ou je ne viens pas.|Everyone replies: coming, maybe or not coming.|Alle antworten: komme, vielleicht oder komme nicht.|Ognuno risponde: vengo, forse o non vengo.|Cada uno responde: voy, quizás o no voy.|Cada um responde: vou, talvez ou não vou.
+Je viens|I’m coming|Ich komme|Vengo|Voy|Eu vou
+Peut-être|Maybe|Vielleicht|Forse|Quizás|Talvez
+Je ne viens pas|I can’t come|Ich komme nicht|Non vengo|No voy|Não vou
+🤝 Remboursement|🤝 Repayment|🤝 Rückzahlung|🤝 Rimborso|🤝 Reembolso|🤝 Reembolso
+Voir les comptes|See balances|Abrechnung ansehen|Vedi i conti|Ver las cuentas|Ver as contas
+Payé par {1} · partagé entre {2}|Paid by {1} · split between {2}|Bezahlt von {1} · geteilt durch {2}|Pagato da {1} · diviso tra {2}|Pagado por {1} · entre {2}|Pago por {1} · dividido entre {2}
+Votre part : {1}|Your share: {1}|Dein Anteil: {1}|La tua parte: {1}|Tu parte: {1}|Sua parte: {1}
+Remboursement fait ?|Repaid?|Zurückgezahlt?|Rimborso fatto?|¿Reembolso hecho?|Reembolso feito?
+{1} a remboursé {2} à {3}. L’app note le remboursement, elle n’envoie pas d’argent.|{1} repaid {2} to {3}. The app only records it, it doesn’t send money.|{1} hat {2} an {3} zurückgezahlt. Die App notiert das nur, sie überweist kein Geld.|{1} ha rimborsato {2} a {3}. L’app lo annota soltanto, non invia denaro.|{1} ha devuelto {2} a {3}. La app solo lo anota, no envía dinero.|{1} reembolsou {2} a {3}. O app só registra, não envia dinheiro.
+Oui, noter|Yes, record it|Ja, notieren|Sì, annota|Sí, anotar|Sim, registrar
+Retour|Back|Zurück|Indietro|Volver|Voltar
+Frais partagés|Shared expenses|Gemeinsame Kosten|Spese condivise|Gastos compartidos|Despesas divididas
+Scanner un ticket|Scan a receipt|Beleg scannen|Scansiona scontrino|Escanear un tique|Escanear recibo
+Saisir|Enter|Eingeben|Inserisci|Introducir|Digitar
+Qui doit à qui|Who owes whom|Wer schuldet wem|Chi deve a chi|Quién debe a quién|Quem deve a quem
+Remboursé|Repaid|Bezahlt|Rimborsato|Pagado|Pago
+Tout est réglé 🎉|All settled 🎉|Alles beglichen 🎉|Tutto saldato 🎉|Todo saldado 🎉|Tudo acertado 🎉
+Aucune dépense. Prenez un ticket en photo pour commencer.|No expenses. Take a photo of a receipt to start.|Keine Ausgaben. Fotografiere einen Beleg, um zu beginnen.|Nessuna spesa. Fotografa uno scontrino per iniziare.|Sin gastos. Haz una foto de un tique para empezar.|Nenhuma despesa. Fotografe um recibo para começar.
+Dépenses · total {1}|Expenses · total {1}|Ausgaben · total {1}|Spese · totale {1}|Gastos · total {1}|Despesas · total {1}
+Pour corriger une dépense, supprimez son message puis saisissez-la à nouveau.|To correct an expense, delete its message and enter it again.|Zum Korrigieren die Nachricht löschen und die Ausgabe neu eingeben.|Per correggere una spesa, elimina il messaggio e inseriscila di nuovo.|Para corregir un gasto, elimina su mensaje y vuelve a introducirlo.|Para corrigir uma despesa, apague a mensagem e digite de novo.
+Lecture du ticket|Reading the receipt|Beleg wird gelesen|Lettura dello scontrino|Leyendo el tique|Lendo o recibo
+Claude cherche le total, la monnaie et la date…|Claude is finding the total, currency and date…|Claude sucht Betrag, Währung und Datum…|Claude cerca totale, valuta e data…|Claude busca el total, la moneda y la fecha…|Claude procura o total, a moeda e a data…
+Aucun total lisible. Saisissez-le à la main.|No readable total. Enter it by hand.|Kein lesbarer Betrag. Gib ihn von Hand ein.|Nessun totale leggibile. Inseriscilo a mano.|No se lee el total. Introdúcelo a mano.|Total ilegível. Digite manualmente.
+Lecture impossible. Saisissez le montant à la main.|Couldn’t read it. Enter the amount by hand.|Nicht lesbar. Gib den Betrag von Hand ein.|Lettura impossibile. Inserisci l’importo a mano.|No se pudo leer. Introduce el importe a mano.|Não foi possível ler. Digite o valor.
+Courses, restaurant, essence…|Groceries, restaurant, petrol…|Einkauf, Restaurant, Benzin…|Spesa, ristorante, benzina…|Compra, restaurante, gasolina…|Compras, restaurante, gasolina…
+Dépense|Expense|Ausgabe|Spesa|Gasto|Despesa
+Montant|Amount|Betrag|Importo|Importe|Valor
+Monnaie|Currency|Währung|Valuta|Moneda|Moeda
+Payé par|Paid by|Bezahlt von|Pagato da|Pagado por|Pago por
+Date|Date|Datum|Data|Fecha|Data
+Vérifiez le ticket|Check the receipt|Beleg prüfen|Controlla lo scontrino|Comprueba el tique|Confira o recibo
+Nouvelle dépense|New expense|Neue Ausgabe|Nuova spesa|Nuevo gasto|Nova despesa
+Le total n’est pas certain : comparez avec le ticket.|The total is uncertain: compare it with the receipt.|Der Betrag ist unsicher: Vergleiche ihn mit dem Beleg.|Il totale è incerto: confrontalo con lo scontrino.|El total no es seguro: compáralo con el tique.|O total é incerto: compare com o recibo.
+Claude a lu le ticket. Comparez le total avant d’enregistrer.|Claude read the receipt. Check the total before saving.|Claude hat den Beleg gelesen. Prüfe den Betrag vor dem Speichern.|Claude ha letto lo scontrino. Controlla il totale prima di salvare.|Claude ha leído el tique. Comprueba el total antes de guardar.|Claude leu o recibo. Confira o total antes de salvar.
+Partagé entre|Split between|Geteilt zwischen|Diviso tra|Repartido entre|Dividido entre
+Joindre la photo du ticket|Attach the receipt photo|Belegfoto anhängen|Allega la foto dello scontrino|Adjuntar la foto del tique|Anexar a foto do recibo
+Environ {1} par personne|About {1} each|Etwa {1} pro Person|Circa {1} a persona|Unos {1} por persona|Cerca de {1} por pessoa
+Donnez un nom à la dépense.|Name the expense.|Gib der Ausgabe einen Namen.|Dai un nome alla spesa.|Pon nombre al gasto.|Dê um nome à despesa.
+Vérifiez le montant.|Check the amount.|Prüfe den Betrag.|Controlla l’importo.|Comprueba el importe.|Confira o valor.
+Choisissez au moins une personne.|Choose at least one person.|Wähle mindestens eine Person.|Scegli almeno una persona.|Elige al menos una persona.|Escolha ao menos uma pessoa.
+Enregistrer|Save|Speichern|Salva|Guardar|Salvar
+Courses pour Noël|Shopping for Saturday|Einkauf für Samstag|Spesa per sabato|Compra del sábado|Compras de sábado
+Un élément par ligne|One item per line|Ein Eintrag pro Zeile|Un elemento per riga|Un elemento por línea|Um item por linha
+Éléments|Items|Einträge|Elementi|Elementos|Itens
+Nouvelle liste|New list|Neue Liste|Nuova lista|Nueva lista|Nova lista
+Ajoutez au moins un élément.|Add at least one item.|Füge mindestens einen Eintrag hinzu.|Aggiungi almeno un elemento.|Añade al menos un elemento.|Adicione ao menos um item.
+Envoyer la liste|Send list|Liste senden|Invia lista|Enviar lista|Enviar lista
+Chacun peut cocher et ajouter des éléments.|Everyone can tick and add items.|Alle können abhaken und ergänzen.|Tutti possono spuntare e aggiungere elementi.|Todos pueden marcar y añadir elementos.|Todos podem marcar e adicionar itens.
+{1} sur {2}|{1} of {2}|{1} von {2}|{1} di {2}|{1} de {2}|{1} de {2}
+Élément|Item|Eintrag|Elemento|Elemento|Item
+Ajouter à la liste|Add to list|Zur Liste hinzufügen|Aggiungi alla lista|Añadir a la lista|Adicionar à lista
+Ajouter|Add|Hinzufügen|Aggiungi|Añadir|Adicionar
++ Ajouter|+ Add|+ Hinzufügen|+ Aggiungi|+ Añadir|+ Adicionar
+Il faut au moins trois personnes dans le groupe.|The group needs at least three people.|Die Gruppe braucht mindestens drei Personen.|Servono almeno tre persone nel gruppo.|El grupo necesita al menos tres personas.|O grupo precisa de ao menos três pessoas.
+Tirage au sort|Secret draw|Wichteln|Sorteggio|Sorteo|Sorteio
+Chacun tire une autre personne. Personne ne voit le résultat des autres, pas même vous.|Everyone draws another person. No one sees other results, not even you.|Alle ziehen eine andere Person. Niemand sieht die Ergebnisse der anderen, auch du nicht.|Ognuno estrae un’altra persona. Nessuno vede i risultati altrui, nemmeno tu.|Cada uno saca a otra persona. Nadie ve los resultados ajenos, ni siquiera tú.|Cada um tira outra pessoa. Ninguém vê o resultado dos outros, nem você.
+Choisissez au moins trois personnes.|Choose at least three people.|Wähle mindestens drei Personen.|Scegli almeno tre persone.|Elige al menos tres personas.|Escolha ao menos três pessoas.
+Lancer le tirage|Start the draw|Ziehung starten|Avvia il sorteggio|Hacer el sorteo|Fazer o sorteio
+Entre {1}|Between {1}|Zwischen {1}|Tra {1}|Entre {1}|Entre {1}
+Vous avez tiré|You drew|Du hast gezogen|Hai estratto|Te ha tocado|Você tirou
+Vous ne participez pas à ce tirage.|You’re not in this draw.|Du nimmst nicht an der Ziehung teil.|Non partecipi a questo sorteggio.|No participas en este sorteo.|Você não participa deste sorteio.
+Gardez-le pour vous 🤫|Keep it to yourself 🤫|Behalte es für dich 🤫|Tienilo per te 🤫|Guárdatelo para ti 🤫|Guarde só para você 🤫
+Voir qui j’ai tiré|See who I drew|Zeigen, wen ich gezogen habe|Vedi chi ho estratto|Ver quién me ha tocado|Ver quem eu tirei
+Tout|All|Alle|Tutto|Todo|Tudo
+Photos|Photos|Fotos|Foto|Fotos|Fotos
+Musique|Music|Musik|Musica|Música|Música
+Textes|Texts|Texte|Testi|Textos|Textos
+Photo|Photo|Foto|Foto|Foto|Foto
+Photo de {1}|Photo by {1}|Foto von {1}|Foto di {1}|Foto de {1}|Foto de {1}
+Carte|Map|Karte|Mappa|Mapa|Mapa
+Voir le message dans la conversation|See the message in the chat|Nachricht im Chat ansehen|Vedi il messaggio nella chat|Ver el mensaje en el chat|Ver a mensagem na conversa
+Rien dans cette catégorie|Nothing in this category|Nichts in dieser Kategorie|Niente in questa categoria|Nada en esta categoría|Nada nesta categoria
+L’album est vide|The album is empty|Das Album ist leer|L’album è vuoto|El álbum está vacío|O álbum está vazio
+Dans une conversation, appui long sur une photo, une chanson ou le bord d’un message, puis « Garder dans l’album ».|In a chat, long-press a photo, a song or the edge of a message, then “Keep in album”.|Im Chat ein Foto, ein Lied oder den Rand einer Nachricht lange drücken, dann „Im Album behalten“.|In una chat, tieni premuto una foto, una canzone o il bordo di un messaggio, poi «Conserva nell’album».|En un chat, mantén pulsada una foto, una canción o el borde de un mensaje y elige «Guardar en el álbum».|Numa conversa, toque e segure uma foto, uma música ou a borda de uma mensagem e escolha “Guardar no álbum”.
+Fermer l’album|Close album|Album schließen|Chiudi album|Cerrar álbum|Fechar álbum
+Toutes les conversations · {1} souvenirs|All chats · {1} memories|Alle Chats · {1} Erinnerungen|Tutte le chat · {1} ricordi|Todos los chats · {1} recuerdos|Todas as conversas · {1} lembranças
+Toutes les conversations · {1} souvenir|All chats · {1} memory|Alle Chats · {1} Erinnerung|Tutte le chat · {1} ricordo|Todos los chats · {1} recuerdo|Todas as conversas · {1} lembrança
+{1} · {2} souvenirs|{1} · {2} memories|{1} · {2} Erinnerungen|{1} · {2} ricordi|{1} · {2} recuerdos|{1} · {2} lembranças
+{1} · {2} souvenir|{1} · {2} memory|{1} · {2} Erinnerung|{1} · {2} ricordo|{1} · {2} recuerdo|{1} · {2} lembrança
+Traduction indisponible pour le moment.|Translation isn’t available right now.|Übersetzung momentan nicht verfügbar.|Traduzione non disponibile al momento.|Traducción no disponible por ahora.|Tradução indisponível no momento.
+Adresse, ville, restaurant…|Address, city, restaurant…|Adresse, Stadt, Restaurant…|Indirizzo, città, ristorante…|Dirección, ciudad, restaurante…|Endereço, cidade, restaurante…
+Lieu ou arrivée|Place or destination|Ort oder Ziel|Luogo o arrivo|Lugar o llegada|Lugar ou chegada
+Position de chacun|Each person’s location|Standort jeder Person|Posizione di ciascuno|Ubicación de cada uno|Localização de cada um
+Départ|Start|Start|Partenza|Salida|Partida
+Trajet|Travel by|Reiseart|Tragitto|Trayecto|Trajeto
+Indiquez un lieu.|Enter a place.|Gib einen Ort ein.|Indica un luogo.|Indica un lugar.|Indique um lugar.
+Lieu et itinéraire|Place and directions|Ort und Route|Luogo e itinerario|Lugar y ruta|Lugar e rota
+📍 Envoyer ma position actuelle|📍 Send my current location|📍 Aktuellen Standort senden|📍 Invia la mia posizione attuale|📍 Enviar mi ubicación actual|📍 Enviar minha localização atual
+Envoyer le lieu|Send place|Ort senden|Invia luogo|Enviar lugar|Enviar lugar
+Ou un itinéraire vers ce lieu|Or directions to this place|Oder eine Route zu diesem Ort|O un itinerario verso questo luogo|O una ruta a este lugar|Ou uma rota até este lugar
+Envoyer l’itinéraire|Send directions|Route senden|Invia itinerario|Enviar ruta|Enviar rota
+Recherche de votre position…|Finding your location…|Standort wird gesucht…|Ricerca della posizione…|Buscando tu ubicación…|Procurando sua localização…
+Envoyer ma position ?|Send my location?|Meinen Standort senden?|Inviare la mia posizione?|¿Enviar mi ubicación?|Enviar minha localização?
+Position actuelle, à {1} m près. Elle est envoyée une seule fois et ne vous suit pas.|Current location, within {1} m. It’s sent once and doesn’t track you.|Aktueller Standort, auf {1} m genau. Er wird einmal gesendet, ohne dich zu verfolgen.|Posizione attuale, precisione {1} m. Inviata una sola volta, non ti segue.|Ubicación actual, con {1} m de margen. Se envía una sola vez y no te sigue.|Localização atual, precisão de {1} m. É enviada uma vez e não segue você.
+Vérifier sur la carte|Check on map|Auf der Karte prüfen|Verifica sulla mappa|Comprobar en el mapa|Conferir no mapa
+Position refusée. Autorisez-la dans les réglages du téléphone.|Location denied. Allow it in your phone settings.|Standort abgelehnt. Erlaube ihn in den Telefoneinstellungen.|Posizione negata. Autorizzala nelle impostazioni del telefono.|Ubicación denegada. Permítela en los ajustes del teléfono.|Localização negada. Autorize nos ajustes do telefone.
+Position introuvable. Réessayez près d’une fenêtre.|Location not found. Try near a window.|Standort nicht gefunden. Versuche es am Fenster.|Posizione non trovata. Riprova vicino a una finestra.|Ubicación no encontrada. Prueba junto a una ventana.|Localização não encontrada. Tente perto de uma janela.
+Quand se voit-on ?|When shall we meet?|Wann treffen wir uns?|Quando ci vediamo?|¿Cuándo nos vemos?|Quando nos vemos?
+Question|Question|Frage|Domanda|Pregunta|Pergunta
+Ajouter un choix|Add an option|Option hinzufügen|Aggiungi un’opzione|Añadir opción|Adicionar opção
+Choix {1}|Option {1}|Option {1}|Opzione {1}|Opción {1}|Opção {1}
+Nouveau sondage|New poll|Neue Umfrage|Nuovo sondaggio|Nueva encuesta|Nova enquete
+Choix|Options|Optionen|Opzioni|Opciones|Opções
+Écrivez une question.|Write a question.|Schreibe eine Frage.|Scrivi una domanda.|Escribe una pregunta.|Escreva uma pergunta.
+Ajoutez au moins deux choix.|Add at least two options.|Füge mindestens zwei Optionen hinzu.|Aggiungi almeno due opzioni.|Añade al menos dos opciones.|Adicione ao menos duas opções.
+Deux choix sont identiques.|Two options are the same.|Zwei Optionen sind gleich.|Due opzioni sono uguali.|Dos opciones son iguales.|Duas opções são iguais.
+Envoyer le sondage|Send poll|Umfrage senden|Invia sondaggio|Enviar encuesta|Enviar enquete
+Les votes sont visibles par tous les membres.|Votes are visible to all members.|Alle Mitglieder sehen die Stimmen.|I voti sono visibili a tutti i membri.|Todos los miembros ven los votos.|Os votos são visíveis a todos.
+Messages précédents|Earlier messages|Frühere Nachrichten|Messaggi precedenti|Mensajes anteriores|Mensagens anteriores
+↪ Transféré|↪ Forwarded|↪ Weitergeleitet|↪ Inoltrato|↪ Reenviado|↪ Encaminhada
+Créer le lien d’invitation|Create invitation link|Einladungslink erstellen|Crea link d’invito|Crear enlace de invitación|Criar link de convite
+album · {1}|album · {1}|Album · {1}|album · {1}|álbum · {1}|álbum · {1}
+modifié · {1}|edited · {1}|bearbeitet · {1}|modificato · {1}|editado · {1}|editada · {1}
+Vu|Seen|Gesehen|Visto|Visto|Visto
+Envoyé|Sent|Gesendet|Inviato|Enviado|Enviado
+Aujourd’hui|Today|Heute|Oggi|Hoy|Hoje
+Hier|Yesterday|Gestern|Ieri|Ayer|Ontem
+Vidéos|Videos|Videos|Video|Vídeos|Vídeos
+Vidéo|Video|Video|Video|Vídeo|Vídeo
+Vocaux|Voice|Sprache|Vocali|Notas de voz|Áudios
+Fichiers|Files|Dateien|File|Archivos|Arquivos
+Liens|Links|Links|Link|Enlaces|Links
+Sondages|Polls|Umfragen|Sondaggi|Encuestas|Enquetes
+Claude ne répond pas : recherche simple.|Claude isn’t responding: simple search.|Claude antwortet nicht: einfache Suche.|Claude non risponde: ricerca semplice.|Claude no responde: búsqueda simple.|Claude não responde: busca simples.
+Claude réfléchit…|Claude is thinking…|Claude überlegt…|Claude sta pensando…|Claude está pensando…|Claude está pensando…
+Claude a compris|Claude understood|Claude hat verstanden|Claude ha capito|Claude ha entendido|Claude entendeu
+Demander à Claude|Ask Claude|Claude fragen|Chiedi a Claude|Preguntar a Claude|Perguntar a Claude
+Il lit la question, pas vos messages|It reads your question, not your messages|Claude liest die Frage, nicht deine Nachrichten|Legge la domanda, non i tuoi messaggi|Lee la pregunta, no tus mensajes|Lê a pergunta, não suas mensagens
+Posez une vraie question|Ask a real question|Stelle eine echte Frage|Fai una vera domanda|Haz una pregunta de verdad|Faça uma pergunta de verdade
+Le dernier lien qu’on m’a envoyé|The last link someone sent me|Der letzte Link, den ich bekommen habe|L’ultimo link che mi hanno mandato|El último enlace que me enviaron|O último link que me enviaram
+Les photos de cette semaine|This week’s photos|Die Fotos dieser Woche|Le foto di questa settimana|Las fotos de esta semana|As fotos desta semana
+Quand est-ce qu’on se voit ?|When are we meeting?|Wann sehen wir uns?|Quando ci vediamo?|¿Cuándo nos vemos?|Quando nos vemos?
+Un nom, un mot, ou un filtre ci-dessus.|A name, a word, or a filter above.|Ein Name, ein Wort oder ein Filter oben.|Un nome, una parola o un filtro qui sopra.|Un nombre, una palabra o un filtro de arriba.|Um nome, uma palavra ou um filtro acima.
+Conversations|Chats|Chats|Chat|Chats|Conversas
+Messages|Messages|Nachrichten|Messaggi|Mensajes|Mensagens
+Rien trouvé avec ces critères. Reformulez, ou essayez un seul mot.|Nothing found. Rephrase, or try a single word.|Nichts gefunden. Formuliere um oder versuche ein einzelnes Wort.|Nessun risultato. Riformula o prova una sola parola.|No se encontró nada. Reformula o prueba una sola palabra.|Nada encontrado. Reformule ou tente uma só palavra.
+Rien trouvé avec ces mots. Claude peut essayer avec des synonymes.|Nothing found. Claude can try synonyms.|Nichts gefunden. Claude kann Synonyme probieren.|Nessun risultato. Claude può provare con sinonimi.|No se encontró nada. Claude puede probar sinónimos.|Nada encontrado. Claude pode tentar sinônimos.
+Rien trouvé.|Nothing found.|Nichts gefunden.|Nessun risultato.|No se encontró nada.|Nada encontrado.
+Ce message n’est plus disponible.|This message is no longer available.|Diese Nachricht ist nicht mehr verfügbar.|Questo messaggio non è più disponibile.|Este mensaje ya no está disponible.|Esta mensagem não está mais disponível.
+Modifier le message|Edit message|Nachricht bearbeiten|Modifica messaggio|Editar mensaje|Editar mensagem
+Répondre à {1}|Reply to {1}|Antwort an {1}|Rispondi a {1}|Responder a {1}|Responder a {1}
+Annuler|Cancel|Abbrechen|Annulla|Cancelar|Cancelar
+Transférer à|Forward to|Weiterleiten an|Inoltra a|Reenviar a|Encaminhar para
+Envoi…|Sending…|Wird gesendet…|Invio…|Enviando…|Enviando…
+Transféré à {1}|Forwarded to {1}|Weitergeleitet an {1}|Inoltrato a {1}|Reenviado a {1}|Encaminhado para {1}
+Photo en grand|Full-size photo|Großes Foto|Foto ingrandita|Foto ampliada|Foto ampliada
+Ouvrir ou enregistrer|Open or save|Öffnen oder speichern|Apri o salva|Abrir o guardar|Abrir ou salvar
+Écouter le message vocal|Play voice message|Sprachnachricht abspielen|Ascolta il vocale|Escuchar nota de voz|Ouvir mensagem de voz
+Ce vocal ne peut pas être lu sur cet appareil.|This voice message can’t be played on this device.|Diese Sprachnachricht kann hier nicht abgespielt werden.|Questo vocale non può essere riprodotto su questo dispositivo.|Esta nota de voz no se puede reproducir aquí.|Este áudio não pode ser tocado neste aparelho.
+Autorisez le micro pour envoyer un vocal.|Allow the microphone to send a voice message.|Erlaube das Mikrofon für Sprachnachrichten.|Autorizza il microfono per inviare un vocale.|Permite el micrófono para enviar una nota de voz.|Autorize o microfone para enviar um áudio.
+Vocal trop court.|Voice message too short.|Sprachnachricht zu kurz.|Vocale troppo breve.|Nota de voz demasiado corta.|Áudio curto demais.
+Notifications|Notifications|Mitteilungen|Notifiche|Notificaciones|Notificações
+Messages éphémères (nouveaux messages)|Disappearing messages (new ones)|Selbstlöschende Nachrichten (neue)|Messaggi effimeri (nuovi)|Mensajes temporales (nuevos)|Mensagens temporárias (novas)
+Réglage enregistré|Setting saved|Einstellung gespeichert|Impostazione salvata|Ajuste guardado|Ajuste salvo
+Désactivés|Off|Aus|Disattivati|Desactivados|Desativadas
+24 heures|24 hours|24 Stunden|24 ore|24 horas|24 horas
+7 jours|7 days|7 Tage|7 giorni|7 días|7 dias
+90 jours|90 days|90 Tage|90 giorni|90 días|90 dias
+Traduire les messages reçus|Translate received messages|Empfangene Nachrichten übersetzen|Traduci i messaggi ricevuti|Traducir los mensajes recibidos|Traduzir as mensagens recebidas
+Traduction activée. Les messages reçus passent par Claude.|Translation on. Received messages go through Claude.|Übersetzung aktiv. Empfangene Nachrichten laufen über Claude.|Traduzione attiva. I messaggi ricevuti passano da Claude.|Traducción activada. Los mensajes recibidos pasan por Claude.|Tradução ativada. As mensagens recebidas passam por Claude.
+Traduction arrêtée|Translation off|Übersetzung aus|Traduzione disattivata|Traducción desactivada|Tradução desativada
+Non|No|Nein|No|No|Não
+En {1}|To {1}|Auf {1}|In {1}|Al {1}|Para {1}
+Traduction automatique activée par {1}. Vos messages passent donc par Claude.|Automatic translation turned on by {1}. Your messages therefore go through Claude.|Automatische Übersetzung aktiviert von {1}. Deine Nachrichten laufen daher über Claude.|Traduzione automatica attivata da {1}. I tuoi messaggi passano quindi da Claude.|Traducción automática activada por {1}. Tus mensajes pasan por Claude.|Tradução automática ativada por {1}. Suas mensagens passam por Claude.
+Fond d’écran|Wallpaper|Hintergrund|Sfondo|Fondo|Papel de parede
+Confirmer : bloquer {1}|Confirm: block {1}|Bestätigen: {1} blockieren|Conferma: blocca {1}|Confirmar: bloquear a {1}|Confirmar: bloquear {1}
+Contact débloqué|Contact unblocked|Kontakt entsperrt|Contatto sbloccato|Contacto desbloqueado|Contato desbloqueado
+Contact bloqué : il ne peut plus vous écrire, vous appeler ni voir vos statuts.|Contact blocked: they can’t write, call or see your status.|Kontakt blockiert: kann nicht mehr schreiben, anrufen oder deinen Status sehen.|Contatto bloccato: non può più scriverti, chiamarti o vedere i tuoi stati.|Contacto bloqueado: no puede escribirte, llamarte ni ver tus estados.|Contato bloqueado: não pode escrever, ligar nem ver seus status.
+Débloquer|Unblock|Entsperren|Sblocca|Desbloquear|Desbloquear
+Bloquer ce contact|Block this contact|Kontakt blockieren|Blocca questo contatto|Bloquear este contacto|Bloquear este contato
+Nom du groupe|Group name|Gruppenname|Nome del gruppo|Nombre del grupo|Nome do grupo
+Infos du groupe|Group info|Gruppeninfo|Info del gruppo|Info del grupo|Informações do grupo
+{1} membres|{1} members|{1} Mitglieder|{1} membri|{1} miembros|{1} membros
+Cette personne est bloquée.|This person is blocked.|Diese Person ist blockiert.|Questa persona è bloccata.|Esta persona está bloqueada.|Esta pessoa está bloqueada.
+Claude dans ce groupe|Claude in this group|Claude in dieser Gruppe|Claude in questo gruppo|Claude en este grupo|Claude neste grupo
+Claude a rejoint le groupe. Tout le monde le voit.|Claude joined the group. Everyone can see it.|Claude ist der Gruppe beigetreten. Alle sehen das.|Claude è entrato nel gruppo. Tutti lo vedono.|Claude se ha unido al grupo. Todos lo ven.|Claude entrou no grupo. Todos veem.
+Claude a quitté le groupe|Claude left the group|Claude hat die Gruppe verlassen|Claude ha lasciato il gruppo|Claude ha salido del grupo|Claude saiu do grupo
+Résumé|Summary|Überblick|Riassunto|Resumen|Resumo
+Résumer les derniers messages|Summarise recent messages|Letzte Nachrichten zusammenfassen|Riassumi gli ultimi messaggi|Resumir los últimos mensajes|Resumir as últimas mensagens
+Ajouter au groupe|Add to group|Zur Gruppe hinzufügen|Aggiungi al gruppo|Añadir al grupo|Adicionar ao grupo
+Ajouter des membres|Add members|Mitglieder hinzufügen|Aggiungi membri|Añadir miembros|Adicionar membros
+Confirmer : quitter le groupe|Confirm: leave group|Bestätigen: Gruppe verlassen|Conferma: lascia il gruppo|Confirmar: salir del grupo|Confirmar: sair do grupo
+Quitter le groupe|Leave group|Gruppe verlassen|Lascia il gruppo|Salir del grupo|Sair do grupo
+Inviter|Invite|Einladen|Invita|Invitar|Convidar
+Un lien pour plusieurs personnes|One link for several people|Ein Link für mehrere Personen|Un link per più persone|Un enlace para varias personas|Um link para várias pessoas
+À envoyer dans un groupe WhatsApp : chacun s’inscrit avec son e-mail.|Send it to a WhatsApp group: everyone signs up with their email.|In eine WhatsApp-Gruppe senden: Alle melden sich mit ihrer E-Mail an.|Da inviare in un gruppo WhatsApp: ognuno si iscrive con la propria e-mail.|Para enviar a un grupo de WhatsApp: cada uno se registra con su correo.|Para enviar num grupo do WhatsApp: cada um se inscreve com seu e-mail.
+Un lien pour une seule personne|A link for one person|Ein Link für eine Person|Un link per una sola persona|Un enlace para una sola persona|Um link para uma só pessoa
+Lien pour la famille|Link for the family|Link für die Familie|Link per la famiglia|Enlace para la familia|Link para a família
+Envoyer le lien|Send link|Link senden|Invia link|Enviar enlace|Enviar link
+Invitation copiée|Invitation copied|Einladung kopiert|Invito copiato|Invitación copiada|Convite copiado
+Copie impossible|Couldn’t copy|Kopieren nicht möglich|Copia impossibile|No se pudo copiar|Não foi possível copiar
+Copier l’invitation|Copy invitation|Einladung kopieren|Copia invito|Copiar invitación|Copiar convite
+Lien désactivé. Les inscrits gardent leur compte.|Link disabled. Existing members keep their account.|Link deaktiviert. Angemeldete behalten ihr Konto.|Link disattivato. Gli iscritti mantengono l’account.|Enlace desactivado. Los inscritos conservan su cuenta.|Link desativado. Os inscritos mantêm a conta.
+Désactiver ce lien|Disable this link|Diesen Link deaktivieren|Disattiva questo link|Desactivar este enlace|Desativar este link
+Trop d’invitations en attente.|Too many pending invitations.|Zu viele offene Einladungen.|Troppi inviti in attesa.|Demasiadas invitaciones pendientes.|Convites pendentes demais.
+Rejoins-moi sur Communication, ma messagerie privée. Invitation personnelle, valable 14 jours :|Join me on Communication, my private messaging app. Personal invitation, valid for 14 days:|Komm zu Communication, meinem privaten Messenger. Persönliche Einladung, 14 Tage gültig:|Raggiungimi su Communication, la mia app di messaggi privata. Invito personale, valido 14 giorni:|Únete a Communication, mi app de mensajes privada. Invitación personal, válida 14 días:|Junte-se a mim no Communication, meu mensageiro privado. Convite pessoal, válido por 14 dias:
+Inviter un proche|Invite someone|Jemanden einladen|Invita qualcuno|Invitar a alguien|Convidar alguém
+Ce lien sert à une seule personne. Dès son inscription, votre conversation apparaît.|This link works for one person. Your chat appears as soon as they sign up.|Dieser Link gilt für eine Person. Nach der Anmeldung erscheint euer Chat.|Questo link vale per una sola persona. Dopo l’iscrizione appare la vostra chat.|Este enlace sirve para una persona. Al registrarse, aparece vuestro chat.|Este link serve para uma pessoa. Após a inscrição, a conversa aparece.
+Choisir un contact|Choose a contact|Kontakt wählen|Scegli un contatto|Elegir un contacto|Escolher um contato
+Notifications refusées. Vous pouvez les autoriser dans les réglages du téléphone.|Notifications denied. You can allow them in your phone settings.|Mitteilungen abgelehnt. Du kannst sie in den Telefoneinstellungen erlauben.|Notifiche negate. Puoi autorizzarle nelle impostazioni del telefono.|Notificaciones denegadas. Puedes permitirlas en los ajustes del teléfono.|Notificações negadas. Você pode autorizá-las nos ajustes do telefone.
+Notifications activées|Notifications on|Mitteilungen aktiviert|Notifiche attivate|Notificaciones activadas|Notificações ativadas
+Sur iPhone : Réglages > Notifications > Communication. Autorisez les notifications, l’écran verrouillé, les bannières et les sons.|On iPhone: Settings > Notifications > Communication. Allow notifications, lock screen, banners and sounds.|Auf dem iPhone: Einstellungen > Mitteilungen > Communication. Mitteilungen, Sperrbildschirm, Banner und Töne erlauben.|Su iPhone: Impostazioni > Notifiche > Communication. Consenti notifiche, schermata di blocco, banner e suoni.|En iPhone: Ajustes > Notificaciones > Communication. Permite notificaciones, pantalla bloqueada, tiras y sonidos.|No iPhone: Ajustes > Notificações > Communication. Permita notificações, tela bloqueada, faixas e sons.
+Appui long sur l’icône Communication > Infos sur l’appli > Notifications : tout autoriser, avec le son et l’affichage à l’écran.|Long-press the Communication icon > App info > Notifications: allow everything, with sound and pop on screen.|Communication-Symbol lange drücken > App-Info > Benachrichtigungen: alles erlauben, mit Ton und Einblendung.|Tieni premuta l’icona Communication > Info app > Notifiche: consenti tutto, con suono e popup.|Mantén pulsado el icono Communication > Información de la app > Notificaciones: permitir todo, con sonido y aviso en pantalla.|Segure o ícone Communication > Informações do app > Notificações: permita tudo, com som e exibição na tela.
+Au même endroit > Batterie : « Non restreinte ».|Same place > Battery: “Unrestricted”.|Gleicher Ort > Akku: „Nicht eingeschränkt“.|Stesso posto > Batteria: «Senza limitazioni».|En el mismo sitio > Batería: «Sin restricciones».|No mesmo lugar > Bateria: “Sem restrições”.
+Faites la même chose pour l’appli Chrome (Paramètres > Applications > Chrome).|Do the same for Chrome (Settings > Apps > Chrome).|Dasselbe für Chrome (Einstellungen > Apps > Chrome).|Fai lo stesso per Chrome (Impostazioni > App > Chrome).|Haz lo mismo con Chrome (Ajustes > Aplicaciones > Chrome).|Faça o mesmo com o Chrome (Configurações > Apps > Chrome).
+Vérifiez que le mode Ne pas déranger est coupé.|Check that Do Not Disturb is off.|Prüfe, ob „Nicht stören“ aus ist.|Controlla che Non disturbare sia disattivato.|Comprueba que No molestar esté desactivado.|Verifique se o Não perturbe está desligado.
+Test des notifications|Notification test|Mitteilungstest|Test delle notifiche|Prueba de notificaciones|Teste de notificações
+Ce téléphone n’est pas inscrit. Coupez puis réactivez « Notifications » dans les Réglages.|This phone isn’t registered. Turn “Notifications” off and on again in Settings.|Dieses Telefon ist nicht registriert. Schalte „Mitteilungen“ in den Einstellungen aus und wieder ein.|Questo telefono non è registrato. Disattiva e riattiva «Notifiche» nelle Impostazioni.|Este teléfono no está registrado. Desactiva y activa «Notificaciones» en Ajustes.|Este telefone não está registrado. Desative e reative “Notificações” em Ajustes.
+Verrouillez votre téléphone maintenant. La notification arrive dans 8 secondes, puis revenez ici.|Lock your phone now. The notification arrives in 8 seconds, then come back here.|Sperre jetzt dein Telefon. Die Mitteilung kommt in 8 Sekunden, komm dann hierher zurück.|Blocca ora il telefono. La notifica arriva tra 8 secondi, poi torna qui.|Bloquea el teléfono ahora. La notificación llega en 8 segundos; luego vuelve aquí.|Bloqueie o telefone agora. A notificação chega em 8 segundos; depois volte aqui.
+✅ Votre téléphone a reçu la notification.|✅ Your phone received the notification.|✅ Dein Telefon hat die Mitteilung erhalten.|✅ Il telefono ha ricevuto la notifica.|✅ Tu teléfono ha recibido la notificación.|✅ Seu telefone recebeu a notificação.
+✅ Votre téléphone a reçu la notification, mais il a refusé de l’afficher.|✅ Your phone received it but refused to show it.|✅ Dein Telefon hat sie erhalten, aber nicht angezeigt.|✅ Il telefono l’ha ricevuta ma non l’ha mostrata.|✅ Tu teléfono la recibió, pero no la mostró.|✅ Seu telefone recebeu, mas não exibiu.
+Vous ne l’avez ni vue ni entendue ? Le réglage est dans le téléphone :|Didn’t see or hear it? The setting is in your phone:|Nicht gesehen oder gehört? Die Einstellung liegt im Telefon:|Non l’hai vista né sentita? L’impostazione è nel telefono:|¿No la viste ni la oíste? El ajuste está en el teléfono:|Não viu nem ouviu? O ajuste está no telefone:
+⚠️ Notification envoyée, mais pas reçue par ce téléphone.|⚠️ Sent, but not received by this phone.|⚠️ Gesendet, aber von diesem Telefon nicht empfangen.|⚠️ Inviata, ma non ricevuta da questo telefono.|⚠️ Enviada, pero no recibida en este teléfono.|⚠️ Enviada, mas não recebida neste telefone.
+Installer l’app|Install the app|App installieren|Installa l’app|Instalar la app|Instalar o app
+Touchez Partager, le carré avec une flèche vers le haut, en bas de Safari.|Tap Share, the square with an up arrow, at the bottom of Safari.|Tippe unten in Safari auf Teilen, das Quadrat mit Pfeil nach oben.|Tocca Condividi, il quadrato con la freccia in su, in basso in Safari.|Toca Compartir, el cuadrado con una flecha hacia arriba, abajo en Safari.|Toque em Compartilhar, o quadrado com seta para cima, embaixo no Safari.
+Faites défiler et choisissez « Sur l’écran d’accueil », puis « Ajouter ».|Scroll and choose “Add to Home Screen”, then “Add”.|Scrolle und wähle „Zum Home-Bildschirm“, dann „Hinzufügen“.|Scorri e scegli «Aggiungi alla schermata Home», poi «Aggiungi».|Desplázate y elige «Añadir a pantalla de inicio» y luego «Añadir».|Role e escolha “Adicionar à Tela de Início”, depois “Adicionar”.
+Ouvrez Communication depuis sa nouvelle icône et reconnectez-vous une fois, avec le même compte.|Open Communication from its new icon and sign in once with the same account.|Öffne Communication über das neue Symbol und melde dich einmal mit demselben Konto an.|Apri Communication dalla nuova icona e accedi una volta con lo stesso account.|Abre Communication desde su nuevo icono e inicia sesión una vez con la misma cuenta.|Abra o Communication pelo novo ícone e entre uma vez com a mesma conta.
+Ensuite, l’app se souvient de vous.|After that, the app remembers you.|Danach merkt sich die App dich.|Poi l’app si ricorda di te.|Después, la app te recuerda.|Depois, o app se lembra de você.
+Compris|Got it|Verstanden|Capito|Entendido|Entendi
+Voir|View|Ansehen|Vedi|Ver|Ver
+Une nouvelle version de l’app est disponible.|A new version of the app is available.|Eine neue Version der App ist verfügbar.|È disponibile una nuova versione dell’app.|Hay una nueva versión de la app.|Há uma nova versão do app.
+Actualiser|Refresh|Aktualisieren|Aggiorna|Actualizar|Atualizar
+Installez l’app sur votre écran d’accueil pour recevoir les notifications.|Install the app on your home screen to get notifications.|Installiere die App auf dem Startbildschirm, um Mitteilungen zu erhalten.|Installa l’app nella schermata Home per ricevere le notifiche.|Instala la app en tu pantalla de inicio para recibir notificaciones.|Instale o app na tela inicial para receber notificações.
+Installer|Install|Installieren|Installa|Instalar|Instalar
+Plus tard|Later|Später|Più tardi|Más tarde|Mais tarde
+Soyez prévenu quand un proche vous écrit.|Know when someone writes to you.|Erfahre, wenn dir jemand schreibt.|Ricevi un avviso quando ti scrivono.|Entérate cuando alguien te escribe.|Saiba quando alguém escrever para você.
+Activer|Turn on|Aktivieren|Attiva|Activar|Ativar
+Mon statut|My status|Mein Status|Il mio stato|Mi estado|Meu status
+Quoi de neuf ?|What’s new?|Was gibt’s Neues?|Novità?|¿Qué hay de nuevo?|Novidades?
+Texte du statut|Status text|Statustext|Testo dello stato|Texto del estado|Texto do status
+Publication…|Posting…|Wird veröffentlicht…|Pubblicazione…|Publicando…|Publicando…
+Statut publié pour 24 heures|Status posted for 24 hours|Status für 24 Stunden veröffentlicht|Stato pubblicato per 24 ore|Estado publicado durante 24 horas|Status publicado por 24 horas
+Couleur {1}|Colour {1}|Farbe {1}|Colore {1}|Color {1}|Cor {1}
+Couleur|Colour|Farbe|Colore|Color|Cor
+Nouveau statut|New status|Neuer Status|Nuovo stato|Nuevo estado|Novo status
+Publier|Post|Veröffentlichen|Pubblica|Publicar|Publicar
+Publier une photo|Post a photo|Foto veröffentlichen|Pubblica una foto|Publicar una foto|Publicar uma foto
+Visible 24 heures par les personnes avec qui vous avez une conversation.|Visible for 24 hours to people you chat with.|24 Stunden sichtbar für alle, mit denen du chattest.|Visibile per 24 ore a chi ha una chat con te.|Visible 24 horas para las personas con las que chateas.|Visível por 24 horas para quem conversa com você.
+Réponse|Reply|Antwort|Risposta|Respuesta|Resposta
+Vu par {1}|Seen by {1}|Gesehen von {1}|Visto da {1}|Visto por {1}|Visto por {1}
+Vu par|Seen by|Gesehen von|Visto da|Visto por|Visto por
+Pas encore vu|Not seen yet|Noch nicht gesehen|Non ancora visto|Aún no visto|Ainda não visto
+Ajouter un statut|Add a status|Status hinzufügen|Aggiungi uno stato|Añadir un estado|Adicionar status
+Supprimer ce statut|Delete this status|Status löschen|Elimina questo stato|Eliminar este estado|Apagar este status
+Statut supprimé|Status deleted|Status gelöscht|Stato eliminato|Estado eliminado|Status apagado
+Réponse envoyée|Reply sent|Antwort gesendet|Risposta inviata|Respuesta enviada|Resposta enviada
+Appel en cours…|Calling…|Anruf läuft…|Chiamata in corso…|Llamando…|Chamando…
+Appel vidéo entrant|Incoming video call|Eingehender Videoanruf|Videochiamata in arrivo|Videollamada entrante|Chamada de vídeo recebida
+Appel entrant|Incoming call|Eingehender Anruf|Chiamata in arrivo|Llamada entrante|Chamada recebida
+Couper le micro|Mute microphone|Mikrofon stumm|Disattiva microfono|Silenciar micrófono|Silenciar microfone
+Couper la caméra|Turn camera off|Kamera aus|Disattiva fotocamera|Apagar cámara|Desligar câmera
+Raccrocher|Hang up|Auflegen|Riaggancia|Colgar|Desligar
+Refuser|Decline|Ablehnen|Rifiuta|Rechazar|Recusar
+Répondre|Reply|Antworten|Rispondi|Responder|Responder
+Autorisez la caméra et le micro pour appeler.|Allow camera and microphone to call.|Erlaube Kamera und Mikrofon zum Anrufen.|Autorizza fotocamera e microfono per chiamare.|Permite la cámara y el micrófono para llamar.|Autorize câmera e microfone para ligar.
+Autorisez le micro pour appeler.|Allow the microphone to call.|Erlaube das Mikrofon zum Anrufen.|Autorizza il microfono per chiamare.|Permite el micrófono para llamar.|Autorize o microfone para ligar.
+Autorisez la caméra et le micro pour répondre.|Allow camera and microphone to answer.|Erlaube Kamera und Mikrofon zum Annehmen.|Autorizza fotocamera e microfono per rispondere.|Permite la cámara y el micrófono para responder.|Autorize câmera e microfone para atender.
+Autorisez le micro pour répondre.|Allow the microphone to answer.|Erlaube das Mikrofon zum Annehmen.|Autorizza il microfono per rispondere.|Permite el micrófono para responder.|Autorize o microfone para atender.
+Pas de réponse|No answer|Keine Antwort|Nessuna risposta|Sin respuesta|Sem resposta
+Connexion…|Connecting…|Verbinden…|Connessione…|Conectando…|Conectando…
+Reconnexion…|Reconnecting…|Neu verbinden…|Riconnessione…|Reconectando…|Reconectando…
+L’appel est terminé.|The call has ended.|Der Anruf ist beendet.|La chiamata è terminata.|La llamada ha terminado.|A chamada terminou.
+Connexion impossible entre ces deux réseaux. Essayez en Wi-Fi.|These two networks can’t connect. Try Wi-Fi.|Diese beiden Netze lassen sich nicht verbinden. Versuche WLAN.|Impossibile collegare queste due reti. Prova con il Wi-Fi.|Estas dos redes no pueden conectarse. Prueba con wifi.|Essas duas redes não conectam. Tente no Wi-Fi.
+Appel refusé|Call declined|Anruf abgelehnt|Chiamata rifiutata|Llamada rechazada|Chamada recusada
+📹 Appel vidéo|📹 Video call|📹 Videoanruf|📹 Videochiamata|📹 Videollamada|📹 Chamada de vídeo
+📞 Appel audio|📞 Voice call|📞 Sprachanruf|📞 Chiamata vocale|📞 Llamada de voz|📞 Chamada de voz
+📹 Appel vidéo manqué|📹 Missed video call|📹 Verpasster Videoanruf|📹 Videochiamata persa|📹 Videollamada perdida|📹 Chamada de vídeo perdida
+📞 Appel audio manqué|📞 Missed voice call|📞 Verpasster Sprachanruf|📞 Chiamata vocale persa|📞 Llamada de voz perdida|📞 Chamada de voz perdida
+📹 Appel vidéo · {1}|📹 Video call · {1}|📹 Videoanruf · {1}|📹 Videochiamata · {1}|📹 Videollamada · {1}|📹 Chamada de vídeo · {1}
+📞 Appel audio · {1}|📞 Voice call · {1}|📞 Sprachanruf · {1}|📞 Chiamata vocale · {1}|📞 Llamada de voz · {1}|📞 Chamada de voz · {1}
+Appel audio|Voice call|Sprachanruf|Chiamata vocale|Llamada de voz|Chamada de voz
+Appel vidéo|Video call|Videoanruf|Videochiamata|Videollamada|Chamada de vídeo
+Rappeler {1}|Call {1} back|{1} zurückrufen|Richiama {1}|Devolver llamada a {1}|Ligar de volta para {1}
+Vos appels apparaîtront ici. Pour appeler, ouvrez une conversation et touchez le téléphone ou la caméra.|Your calls appear here. To call, open a chat and tap the phone or camera.|Hier erscheinen deine Anrufe. Öffne zum Anrufen einen Chat und tippe auf Telefon oder Kamera.|Le tue chiamate appariranno qui. Per chiamare, apri una chat e tocca il telefono o la fotocamera.|Tus llamadas aparecerán aquí. Para llamar, abre un chat y toca el teléfono o la cámara.|Suas chamadas aparecerão aqui. Para ligar, abra uma conversa e toque no telefone ou na câmera.
+Mot de passe|Password|Passwort|Password|Contraseña|Senha
+Nouveau mot de passe|New password|Neues Passwort|Nuova password|Nueva contraseña|Nova senha
+8 caractères minimum|At least 8 characters|Mindestens 8 Zeichen|Almeno 8 caratteri|Mínimo 8 caracteres|Mínimo de 8 caracteres
+8 caractères minimum.|At least 8 characters.|Mindestens 8 Zeichen.|Almeno 8 caratteri.|Mínimo 8 caracteres.|Mínimo de 8 caracteres.
+8 caractères minimum. Utilisez-le ensuite pour vous connecter dans l’app.|At least 8 characters. Then use it to sign in.|Mindestens 8 Zeichen. Melde dich danach damit an.|Almeno 8 caratteri. Poi usala per accedere.|Mínimo 8 caracteres. Úsala luego para entrar.|Mínimo de 8 caracteres. Depois use-a para entrar.
+Changer mon mot de passe|Change my password|Passwort ändern|Cambia password|Cambiar mi contraseña|Mudar minha senha
+Mot de passe changé|Password changed|Passwort geändert|Password cambiata|Contraseña cambiada|Senha alterada
+Choisissez un mot de passe différent de l’actuel.|Choose a different password.|Wähle ein anderes Passwort.|Scegli una password diversa.|Elige una contraseña distinta.|Escolha uma senha diferente.
+Supprimer mon compte|Delete my account|Konto löschen|Elimina il mio account|Eliminar mi cuenta|Apagar minha conta
+Votre profil, vos statuts et vos messages seront supprimés, ainsi que vos conversations à deux, y compris chez vos contacts. Impossible de revenir en arrière.|Your profile, status posts and messages will be deleted, along with your one-to-one chats, on your contacts’ side too. This can’t be undone.|Dein Profil, deine Status und Nachrichten sowie deine Einzelchats werden gelöscht, auch bei deinen Kontakten. Das lässt sich nicht rückgängig machen.|Profilo, stati, messaggi e chat individuali saranno eliminati, anche per i tuoi contatti. Non si può annullare.|Se eliminarán tu perfil, tus estados, tus mensajes y tus chats individuales, también para tus contactos. No se puede deshacer.|Seu perfil, status, mensagens e conversas individuais serão apagados, inclusive para seus contatos. Não dá para desfazer.
+Pour confirmer, écrivez SUPPRIMER.|To confirm, type SUPPRIMER.|Zum Bestätigen SUPPRIMER eingeben.|Per confermare, scrivi SUPPRIMER.|Para confirmar, escribe SUPPRIMER.|Para confirmar, escreva SUPPRIMER.
+Écrivez SUPPRIMER pour confirmer.|Type SUPPRIMER to confirm.|Gib SUPPRIMER zum Bestätigen ein.|Scrivi SUPPRIMER per confermare.|Escribe SUPPRIMER para confirmar.|Escreva SUPPRIMER para confirmar.
+La suppression a échoué. Réessayez.|Deletion failed. Try again.|Löschen fehlgeschlagen. Versuche es erneut.|Eliminazione non riuscita. Riprova.|No se pudo eliminar. Inténtalo de nuevo.|Falha ao apagar. Tente de novo.
+Supprimer définitivement|Delete permanently|Endgültig löschen|Elimina definitivamente|Eliminar definitivamente|Apagar definitivamente
+Discussions|Chats|Chats|Chat|Chats|Conversas
+Appels|Calls|Anrufe|Chiamate|Llamadas|Chamadas
+Contacts|Contacts|Kontakte|Contatti|Contactos|Contatos
+Réglages|Settings|Einstellungen|Impostazioni|Ajustes|Ajustes
+Invitez d’abord un proche.|Invite someone first.|Lade zuerst jemanden ein.|Invita prima qualcuno.|Invita primero a alguien.|Convide alguém primeiro.
+Nouveau groupe|New group|Neue Gruppe|Nuovo gruppo|Nuevo grupo|Novo grupo
+Créer le groupe|Create group|Gruppe erstellen|Crea gruppo|Crear grupo|Criar grupo
+{1} contacts|{1} contacts|{1} Kontakte|{1} contatti|{1} contactos|{1} contatos
+{1} contact|{1} contact|{1} Kontakt|{1} contatto|{1} contacto|{1} contato
+Assistant IA|AI assistant|KI-Assistent|Assistente IA|Asistente de IA|Assistente de IA
+Sortant|Outgoing|Ausgehend|In uscita|Saliente|Efetuada
+Entrant|Incoming|Eingehend|In entrata|Entrante|Recebida
+Soir|Evening|Abend|Sera|Tarde|Noite
+Mer|Sea|Meer|Mare|Mar|Mar
+Forêt|Forest|Wald|Foresta|Bosque|Floresta
+Sable|Sand|Sand|Sabbia|Arena|Areia
+Neige|Snow|Schnee|Neve|Nieve|Neve
+Pois|Dots|Punkte|Pois|Lunares|Bolinhas
+Ma photo…|My photo…|Mein Foto…|La mia foto…|Mi foto…|Minha foto…
+Visible seulement sur ce téléphone.|Visible on this phone only.|Nur auf diesem Telefon sichtbar.|Visibile solo su questo telefono.|Visible solo en este teléfono.|Visível só neste telefone.
+Mémoire pleine : retirez la photo de fond d’une autre conversation.|Storage full: remove another chat’s wallpaper photo.|Speicher voll: Entferne das Hintergrundfoto eines anderen Chats.|Memoria piena: rimuovi la foto di sfondo di un’altra chat.|Memoria llena: quita la foto de fondo de otro chat.|Memória cheia: remova a foto de fundo de outra conversa.
+Prune|Plum|Pflaume|Prugna|Ciruela|Ameixa
+Océan|Ocean|Ozean|Oceano|Océano|Oceano
+Nuit|Night|Nacht|Notte|Noche|Noite
+Terre|Earth|Erde|Terra|Tierra|Terra
+Graphite|Graphite|Graphit|Grafite|Grafito|Grafite
+Apparence|Appearance|Darstellung|Aspetto|Apariencia|Aparência
+Mode|Mode|Modus|Modalità|Modo|Modo
+Clair|Light|Hell|Chiaro|Claro|Claro
+Sombre|Dark|Dunkel|Scuro|Oscuro|Escuro
+Taille des messages|Message size|Nachrichtengröße|Dimensione dei messaggi|Tamaño de los mensajes|Tamanho das mensagens
+Petite|Small|Klein|Piccola|Pequeño|Pequeno
+Normale|Normal|Normal|Normale|Normal|Normal
+Grande|Large|Groß|Grande|Grande|Grande
+Maxi|Extra large|Sehr groß|Massima|Máximo|Máximo
+On se voit jeudi ?|See you Thursday?|Sehen wir uns Donnerstag?|Ci vediamo giovedì?|¿Nos vemos el jueves?|Nos vemos quinta?
+Oui, avec plaisir !|Yes, with pleasure!|Ja, sehr gerne!|Sì, volentieri!|¡Sí, con mucho gusto!|Sim, com prazer!
+Ces choix ne changent que ce téléphone.|These choices only affect this phone.|Diese Auswahl gilt nur für dieses Telefon.|Queste scelte valgono solo per questo telefono.|Estas opciones solo afectan a este teléfono.|Estas escolhas só mudam este telefone.
+Votre prénom|Your first name|Dein Vorname|Il tuo nome|Tu nombre|Seu nome
+Prénom|First name|Vorname|Nome|Nombre|Nome
+Photo mise à jour|Photo updated|Foto aktualisiert|Foto aggiornata|Foto actualizada|Foto atualizada
+Mon profil|My profile|Mein Profil|Il mio profilo|Mi perfil|Meu perfil
+Changer ma photo|Change my photo|Foto ändern|Cambia foto|Cambiar mi foto|Mudar minha foto
+Profil enregistré|Profile saved|Profil gespeichert|Profilo salvato|Perfil guardado|Perfil salvo
+Photo et prénom|Photo and name|Foto und Name|Foto e nome|Foto y nombre|Foto e nome
+Masquer le contenu|Hide content|Inhalt verbergen|Nascondi contenuto|Ocultar contenido|Ocultar conteúdo
+Les notifications diront seulement « Nouveau message ».|Notifications will only say “New message”.|Mitteilungen zeigen nur „Neue Nachricht“.|Le notifiche diranno solo «Nuovo messaggio».|Las notificaciones solo dirán «Nuevo mensaje».|As notificações dirão só “Nova mensagem”.
+Le nom et le message s’afficheront.|Name and message will be shown.|Name und Nachricht werden angezeigt.|Nome e messaggio saranno visibili.|Se mostrarán el nombre y el mensaje.|O nome e a mensagem serão exibidos.
+Sons dans l’app|In-app sounds|Töne in der App|Suoni nell’app|Sonidos en la app|Sons no app
+Tester les notifications|Test notifications|Mitteilungen testen|Prova le notifiche|Probar notificaciones|Testar notificações
+Messages importants|Starred messages|Wichtige Nachrichten|Messaggi importanti|Mensajes destacados|Mensagens importantes
+Album de famille|Family album|Familienalbum|Album di famiglia|Álbum familiar|Álbum de família
+Langue de la dictée|Dictation language|Diktiersprache|Lingua di dettatura|Idioma del dictado|Idioma do ditado
+Dictée en {1}|Dictation in {1}|Diktat auf {1}|Dettatura in {1}|Dictado en {1}|Ditado em {1}
+Langue de l’app|App language|App-Sprache|Lingua dell’app|Idioma de la app|Idioma do app
+Automatique ({1})|Automatic ({1})|Automatisch ({1})|Automatica ({1})|Automático ({1})|Automático ({1})
+Langues que je comprends|Languages I understand|Sprachen, die ich verstehe|Lingue che capisco|Idiomas que entiendo|Idiomas que entendo
+Les messages dans ces langues ne sont jamais traduits.|Messages in these languages are never translated.|Nachrichten in diesen Sprachen werden nie übersetzt.|I messaggi in queste lingue non vengono mai tradotti.|Los mensajes en estos idiomas nunca se traducen.|Mensagens nesses idiomas nunca são traduzidas.
+Certains messages sont dans une autre langue ?|Are some messages in another language?|Sind einige Nachrichten in einer anderen Sprache?|Alcuni messaggi sono in un’altra lingua?|¿Hay mensajes en otro idioma?|Há mensagens em outro idioma?
+Traduire ici|Translate here|Hier übersetzen|Traduci qui|Traducir aquí|Traduzir aqui
+Non merci|No thanks|Nein danke|No grazie|No, gracias|Não, obrigado
+Administration|Administration|Verwaltung|Amministrazione|Administración|Administração
+Se déconnecter|Sign out|Abmelden|Esci|Cerrar sesión|Sair
+Communication · version {1}|Communication · version {1}|Communication · Version {1}|Communication · versione {1}|Communication · versión {1}|Communication · versão {1}
+Conversation archivée|Chat archived|Chat archiviert|Chat archiviata|Chat archivado|Conversa arquivada
+Conversation remise dans la liste|Chat moved back to the list|Chat wieder in der Liste|Chat rimessa nell’elenco|Chat devuelto a la lista|Conversa de volta à lista
+Elles reviennent dans la liste au prochain message.|They return to the list with the next message.|Sie kommen mit der nächsten Nachricht zurück.|Tornano nell’elenco al prossimo messaggio.|Vuelven a la lista con el próximo mensaje.|Voltam à lista na próxima mensagem.
+Désarchiver|Unarchive|Wiederherstellen|Ripristina|Desarchivar|Desarquivar
+Quitter et supprimer ?|Leave and delete?|Verlassen und löschen?|Uscire ed eliminare?|¿Salir y eliminar?|Sair e apagar?
+Supprimer la conversation ?|Delete chat?|Chat löschen?|Eliminare la chat?|¿Eliminar el chat?|Apagar a conversa?
+Vous quittez « {1} » et ses messages disparaissent chez vous. Les autres membres gardent le groupe.|You leave “{1}” and its messages disappear for you. Other members keep the group.|Du verlässt „{1}“ und die Nachrichten verschwinden bei dir. Die anderen behalten die Gruppe.|Esci da «{1}» e i messaggi spariscono per te. Gli altri mantengono il gruppo.|Sales de «{1}» y sus mensajes desaparecen para ti. Los demás conservan el grupo.|Você sai de “{1}” e as mensagens somem para você. Os outros mantêm o grupo.
+Tous vos échanges avec Claude seront effacés, et il ne s’en souviendra plus. Il reste dans vos contacts.|All your exchanges with Claude will be erased and it won’t remember them. It stays in your contacts.|Alle Gespräche mit Claude werden gelöscht und vergessen. Claude bleibt in deinen Kontakten.|Tutte le conversazioni con Claude saranno cancellate e dimenticate. Resta nei tuoi contatti.|Se borrará todo lo hablado con Claude y no lo recordará. Sigue en tus contactos.|Tudo que você falou com Claude será apagado e esquecido. Ele continua nos seus contatos.
+Tous les messages disparaissent chez vous. {1} garde sa copie et reste dans vos contacts.|All messages disappear for you. {1} keeps a copy and stays in your contacts.|Alle Nachrichten verschwinden bei dir. {1} behält eine Kopie und bleibt in deinen Kontakten.|Tutti i messaggi spariscono per te. {1} conserva la sua copia e resta nei tuoi contatti.|Todos los mensajes desaparecen para ti. {1} conserva su copia y sigue en tus contactos.|Todas as mensagens somem para você. {1} mantém uma cópia e continua nos seus contatos.
+Groupe quitté et supprimé|Group left and deleted|Gruppe verlassen und gelöscht|Gruppo lasciato ed eliminato|Grupo abandonado y eliminado|Grupo abandonado e apagado
+Conversation supprimée|Chat deleted|Chat gelöscht|Chat eliminata|Chat eliminado|Conversa apagada
+Quitter et supprimer|Leave and delete|Verlassen und löschen|Esci ed elimina|Salir y eliminar|Sair e apagar
+Supprimer pour moi|Delete for me|Für mich löschen|Elimina per me|Eliminar para mí|Apagar para mim
+Supprimer pour tous|Delete for everyone|Für alle löschen|Elimina per tutti|Eliminar para todos|Apagar para todos
+Archiver plutôt|Archive instead|Lieber archivieren|Archivia invece|Mejor archivar|Arquivar em vez disso
+Détacher|Unpin|Lösen|Rimuovi dall’alto|Desfijar|Desafixar
+Épingler en haut|Pin to top|Oben anheften|Fissa in alto|Fijar arriba|Fixar no topo
+Réactiver le son|Unmute|Ton einschalten|Riattiva audio|Activar sonido|Ativar som
+Mettre en sourdine|Mute|Stummschalten|Silenzia|Silenciar|Silenciar
+Marquer comme lu|Mark as read|Als gelesen markieren|Segna come letto|Marcar como leído|Marcar como lida
+Infos|Info|Info|Info|Info|Informações
+Archiver|Archive|Archivieren|Archivia|Archivar|Arquivar
+Supprimer|Delete|Löschen|Elimina|Eliminar|Apagar
+Transférer|Forward|Weiterleiten|Inoltra|Reenviar|Encaminhar
+Copier|Copy|Kopieren|Copia|Copiar|Copiar
+Copié|Copied|Kopiert|Copiato|Copiado|Copiado
+Retirer de l’album|Remove from album|Aus dem Album entfernen|Togli dall’album|Quitar del álbum|Tirar do álbum
+Garder dans l’album|Keep in album|Im Album behalten|Conserva nell’album|Guardar en el álbum|Guardar no álbum
+Retiré de l’album|Removed from album|Aus dem Album entfernt|Tolto dall’album|Quitado del álbum|Retirado do álbum
+Gardé dans l’album|Kept in album|Im Album behalten|Conservato nell’album|Guardado en el álbum|Guardado no álbum
+Modifier|Edit|Bearbeiten|Modifica|Editar|Editar
+Retirer des importants|Unstar|Nicht mehr wichtig|Togli dagli importanti|Quitar de destacados|Tirar dos importantes
+Marquer important|Star|Als wichtig markieren|Segna importante|Destacar|Marcar importante
+Traduire|Translate|Übersetzen|Traduci|Traducir|Traduzir
+Lire l’image avec Claude|Read image with Claude|Bild mit Claude lesen|Leggi l’immagine con Claude|Leer la imagen con Claude|Ler a imagem com Claude
+Image|Image|Bild|Immagine|Imagen|Imagem
+Extraire les dates|Extract dates|Termine erkennen|Estrai le date|Extraer fechas|Extrair datas
+Plus…|More…|Mehr…|Altro…|Más…|Mais…
+Réagir {1}|React {1}|Reagieren {1}|Reagisci {1}|Reaccionar {1}|Reagir {1}
+Réagir|React|Reagieren|Reagisci|Reaccionar|Reagir
+Autre emoji|Other emoji|Anderes Emoji|Altra emoji|Otro emoji|Outro emoji
+Claude n’est pas dans vos contacts.|Claude isn’t in your contacts.|Claude ist nicht in deinen Kontakten.|Claude non è nei tuoi contatti.|Claude no está en tus contactos.|Claude não está nos seus contatos.
+Autres actions|More actions|Weitere Aktionen|Altre azioni|Más acciones|Mais ações
+Supprimer ce message ?|Delete this message?|Diese Nachricht löschen?|Eliminare questo messaggio?|¿Eliminar este mensaje?|Apagar esta mensagem?
+Envoyé par {1}|Sent by {1}|Gesendet von {1}|Inviato da {1}|Enviado por {1}|Enviado por {1}
+Disparaît le {1}|Disappears on {1}|Verschwindet am {1}|Scompare il {1}|Desaparece el {1}|Desaparece em {1}
+Écrire ce que vous dites|Write what you say|Schreiben, was du sagst|Scrivi ciò che dici|Escribir lo que dices|Escrever o que você diz
+Langue parlée|Spoken language|Gesprochene Sprache|Lingua parlata|Idioma hablado|Idioma falado
+La première fois, le téléphone télécharge environ 80 Mo, de préférence en Wi-Fi. Votre voix est traitée sur l’appareil.|The first time, the phone downloads about 80 MB, preferably on Wi-Fi. Your voice is processed on the device.|Beim ersten Mal lädt das Telefon etwa 80 MB, am besten im WLAN. Deine Stimme wird auf dem Gerät verarbeitet.|La prima volta il telefono scarica circa 80 MB, meglio in Wi-Fi. La voce è elaborata sul dispositivo.|La primera vez el teléfono descarga unos 80 MB, mejor con wifi. Tu voz se procesa en el dispositivo.|Na primeira vez, o telefone baixa cerca de 80 MB, de preferência no Wi-Fi. Sua voz é processada no aparelho.
+Télécharger et continuer|Download and continue|Laden und fortfahren|Scarica e continua|Descargar y continuar|Baixar e continuar
+Pas maintenant|Not now|Nicht jetzt|Non ora|Ahora no|Agora não
+Aucune parole reconnue.|No speech recognised.|Keine Sprache erkannt.|Nessuna parola riconosciuta.|No se reconoció ninguna palabra.|Nenhuma fala reconhecida.
+Relisez, puis envoyez.|Check it, then send.|Lies es durch und sende es.|Rileggi, poi invia.|Revisa y envía.|Releia e envie.
+Corriger|Correct|Korrigieren|Correggi|Corregir|Corrigir
+Écrire le texte|Write as text|Als Text schreiben|Scrivi il testo|Escribir el texto|Escrever o texto
+Écriture en cours…|Writing…|Wird geschrieben…|Scrittura in corso…|Escribiendo…|Escrevendo…
+Texte|Text|Text|Testo|Texto|Texto
+Dates trouvées|Dates found|Termine gefunden|Date trovate|Fechas encontradas|Datas encontradas
+Date trouvée|Date found|Termin gefunden|Data trovata|Fecha encontrada|Data encontrada
+Aucune date trouvée dans ce message.|No date found in this message.|Kein Termin in dieser Nachricht gefunden.|Nessuna data in questo messaggio.|No hay fechas en este mensaje.|Nenhuma data nesta mensagem.
+Vérifiez la date et l’heure avant d’enregistrer.|Check date and time before saving.|Prüfe Datum und Uhrzeit vor dem Speichern.|Controlla data e ora prima di salvare.|Comprueba fecha y hora antes de guardar.|Confira data e hora antes de salvar.
+Google Agenda|Google Calendar|Google Kalender|Google Calendar|Google Calendar|Google Agenda
+Rien à traiter.|Nothing to process.|Nichts zu verarbeiten.|Niente da elaborare.|Nada que procesar.|Nada a processar.
+Claude n’a pas accès à ce contenu.|Claude has no access to this content.|Claude hat keinen Zugriff darauf.|Claude non ha accesso a questo contenuto.|Claude no tiene acceso a este contenido.|Claude não tem acesso a este conteúdo.
+Photo introuvable.|Photo not found.|Foto nicht gefunden.|Foto non trovata.|Foto no encontrada.|Foto não encontrada.
+Claude ne répond pas. Réessayez dans un instant.|Claude isn’t responding. Try again shortly.|Claude antwortet nicht. Versuche es gleich noch einmal.|Claude non risponde. Riprova tra poco.|Claude no responde. Inténtalo en un momento.|Claude não responde. Tente daqui a pouco.
+Un instant…|One moment…|Einen Moment…|Un attimo…|Un momento…|Um instante…
+Réponse de Claude, visible par vous seul. Elle peut contenir des erreurs.|Claude’s answer, visible only to you. It may contain mistakes.|Claudes Antwort, nur für dich sichtbar. Sie kann Fehler enthalten.|Risposta di Claude, visibile solo a te. Può contenere errori.|Respuesta de Claude, visible solo para ti. Puede contener errores.|Resposta de Claude, visível só para você. Pode conter erros.
+Traduction|Translation|Übersetzung|Traduzione|Traducción|Tradução
+Écrivez votre idée ou votre brouillon|Write your idea or draft|Schreibe deine Idee oder deinen Entwurf|Scrivi la tua idea o bozza|Escribe tu idea o borrador|Escreva sua ideia ou rascunho
+Brouillon|Draft|Entwurf|Bozza|Borrador|Rascunho
+Proposition|Suggestion|Vorschlag|Proposta|Propuesta|Sugestão
+Utiliser|Use|Verwenden|Usa|Usar|Usar
+Autre proposition|Another suggestion|Anderer Vorschlag|Altra proposta|Otra propuesta|Outra sugestão
+Aide à l’écriture|Writing help|Schreibhilfe|Aiuto alla scrittura|Ayuda para escribir|Ajuda para escrever
+Corriger les fautes|Fix mistakes|Fehler korrigieren|Correggi gli errori|Corregir errores|Corrigir erros
+Plus chaleureux|Warmer|Herzlicher|Più caloroso|Más cálido|Mais caloroso
+Plus court|Shorter|Kürzer|Più breve|Más corto|Mais curto
+Plus diplomate|More diplomatic|Diplomatischer|Più diplomatico|Más diplomático|Mais diplomático
+Plus formel|More formal|Förmlicher|Più formale|Más formal|Mais formal
+Rien à coller.|Nothing to paste.|Nichts zum Einfügen.|Niente da incollare.|Nada que pegar.|Nada para colar.
+Appuyez longuement dans le champ, puis « Coller ».|Long-press the field, then “Paste”.|Lange ins Feld drücken, dann „Einsetzen“.|Tieni premuto il campo, poi «Incolla».|Mantén pulsado el campo y elige «Pegar».|Segure o campo e escolha “Colar”.
+Caméra|Camera|Kamera|Fotocamera|Cámara|Câmera
+Événement|Event|Termin|Evento|Evento|Evento
+Sondage|Poll|Umfrage|Sondaggio|Encuesta|Enquete
+Lien|Link|Link|Link|Enlace|Link
+Rédiger avec Claude|Write with Claude|Mit Claude schreiben|Scrivi con Claude|Escribir con Claude|Escrever com Claude
+Frais|Expenses|Kosten|Spese|Gastos|Despesas
+Liste|List|Liste|Lista|Lista|Lista
+Tirage|Draw|Wichteln|Sorteggio|Sorteo|Sorteio
+Inviter Claude|Invite Claude|Claude einladen|Invita Claude|Invitar a Claude|Convidar Claude
+Appui long sur un message, puis Plus… > Marquer important.|Long-press a message, then More… > Star.|Nachricht lange drücken, dann Mehr… > Als wichtig markieren.|Tieni premuto un messaggio, poi Altro… > Segna importante.|Mantén pulsado un mensaje y elige Más… > Destacar.|Segure uma mensagem e escolha Mais… > Marcar importante.
+Nouveau message de {1}|New message from {1}|Neue Nachricht von {1}|Nuovo messaggio da {1}|Nuevo mensaje de {1}|Nova mensagem de {1}
+Message ou @Claude|Message or @Claude|Nachricht oder @Claude|Messaggio o @Claude|Mensaje o @Claude|Mensagem ou @Claude
+Message|Message|Nachricht|Messaggio|Mensaje|Mensagem
+en ligne|online|online|online|en línea|online
+en ligne ⏱ éphémères {1}|online ⏱ disappearing {1}|online ⏱ selbstlöschend {1}|online ⏱ effimeri {1}|en línea ⏱ temporales {1}|online ⏱ temporárias {1}
+⏱ éphémères {1}|⏱ disappearing {1}|⏱ selbstlöschend {1}|⏱ effimeri {1}|⏱ temporales {1}|⏱ temporárias {1}
+✦ Résumer les {1} messages non lus|✦ Summarise {1} unread messages|✦ {1} ungelesene Nachrichten zusammenfassen|✦ Riassumi i {1} messaggi non letti|✦ Resumir los {1} mensajes no leídos|✦ Resumir as {1} mensagens não lidas
+Appui long : options. Glissez à droite : répondre. Double appui : ❤️|Long-press: options. Swipe right: reply. Double-tap: ❤️|Lange drücken: Optionen. Nach rechts wischen: antworten. Doppeltippen: ❤️|Tieni premuto: opzioni. Scorri a destra: rispondi. Doppio tocco: ❤️|Mantén pulsado: opciones. Desliza a la derecha: responder. Doble toque: ❤️|Segure: opções. Deslize à direita: responder. Toque duplo: ❤️
+{1} écrit…|{1} is typing…|{1} schreibt…|{1} sta scrivendo…|{1} está escribiendo…|{1} está escrevendo…
+Le crédit de la clé Claude est épuisé.|The Claude credit has run out.|Das Claude-Guthaben ist aufgebraucht.|Il credito di Claude è esaurito.|Se ha agotado el crédito de Claude.|O crédito de Claude acabou.
+Vous avez atteint la limite de messages à Claude pour aujourd’hui.|You’ve reached today’s limit of messages to Claude.|Du hast das heutige Limit für Claude erreicht.|Hai raggiunto il limite giornaliero di messaggi a Claude.|Has alcanzado el límite de mensajes a Claude de hoy.|Você atingiu o limite de mensagens a Claude de hoje.
+Claude est désactivé pour votre compte.|Claude is turned off for your account.|Claude ist für dein Konto deaktiviert.|Claude è disattivato per il tuo account.|Claude está desactivado para tu cuenta.|Claude está desativado para sua conta.
+Claude est désactivé pour le moment.|Claude is turned off for now.|Claude ist momentan deaktiviert.|Claude è disattivato al momento.|Claude está desactivado por ahora.|Claude está desativado no momento.
+Le budget Claude du mois est atteint.|This month’s Claude budget has been reached.|Das Claude-Budget dieses Monats ist erreicht.|Il budget mensile di Claude è esaurito.|Se ha alcanzado el presupuesto mensual de Claude.|O orçamento mensal de Claude foi atingido.
+Vous avez bloqué ce contact. Débloquez-le pour lui écrire.|You blocked this contact. Unblock them to write.|Du hast diesen Kontakt blockiert. Entsperre ihn zum Schreiben.|Hai bloccato questo contatto. Sbloccalo per scrivergli.|Has bloqueado este contacto. Desbloquéalo para escribirle.|Você bloqueou este contato. Desbloqueie para escrever.
+Vous ne pouvez pas écrire à cette personne.|You can’t write to this person.|Du kannst dieser Person nicht schreiben.|Non puoi scrivere a questa persona.|No puedes escribir a esta persona.|Você não pode escrever a esta pessoa.
+Un message ne peut être modifié que pendant 15 minutes.|A message can only be edited for 15 minutes.|Nachrichten lassen sich nur 15 Minuten lang bearbeiten.|Un messaggio si può modificare solo per 15 minuti.|Un mensaje solo se puede editar durante 15 minutos.|Uma mensagem só pode ser editada por 15 minutos.
+La dictée ne démarre pas|Dictation won’t start|Diktat startet nicht|La dettatura non parte|El dictado no se inicia|O ditado não inicia
+Vérifiez ce réglage de l’iPhone : Réglages > Général > Clavier > Activer Dictée. Puis réessayez.|Check this iPhone setting: Settings > General > Keyboard > Enable Dictation. Then try again.|Prüfe auf dem iPhone: Einstellungen > Allgemein > Tastatur > Diktierfunktion aktivieren. Dann erneut versuchen.|Controlla su iPhone: Impostazioni > Generali > Tastiera > Abilita dettatura. Poi riprova.|Comprueba en el iPhone: Ajustes > General > Teclado > Activar dictado. Luego inténtalo de nuevo.|Verifique no iPhone: Ajustes > Geral > Teclado > Ativar Ditado. Depois tente de novo.
+Autorisez le micro pour cette page, puis réessayez.|Allow the microphone for this page, then try again.|Erlaube das Mikrofon für diese Seite und versuche es erneut.|Autorizza il microfono per questa pagina, poi riprova.|Permite el micrófono en esta página e inténtalo de nuevo.|Autorize o microfone nesta página e tente de novo.
+Autre moyen, qui marche toujours : ouvrez le clavier et touchez le petit micro en bas à droite. Le texte s’écrit aussi dans le champ.|Another way that always works: open the keyboard and tap the small microphone at the bottom right.|Geht immer: Tastatur öffnen und unten rechts auf das kleine Mikrofon tippen.|Un altro modo che funziona sempre: apri la tastiera e tocca il piccolo microfono in basso a destra.|Otra forma que siempre funciona: abre el teclado y toca el pequeño micrófono abajo a la derecha.|Outro jeito que sempre funciona: abra o teclado e toque no pequeno microfone embaixo à direita.
+Ouvrir le clavier|Open keyboard|Tastatur öffnen|Apri la tastiera|Abrir teclado|Abrir teclado
+Parlez…|Speak…|Sprich…|Parla…|Habla…|Fale…
+Je n’ai rien entendu.|I didn’t hear anything.|Ich habe nichts gehört.|Non ho sentito nulla.|No he oído nada.|Não ouvi nada.
+La dictée a besoin d’Internet.|Dictation needs the internet.|Das Diktat braucht Internet.|La dettatura richiede Internet.|El dictado necesita Internet.|O ditado precisa de internet.
+Claude ne peut pas écouter un vocal. Touchez les barres dans le champ pour dicter.|Claude can’t listen to voice messages. Tap the bars in the field to dictate.|Claude kann keine Sprachnachrichten hören. Tippe im Feld auf die Balken zum Diktieren.|Claude non può ascoltare i vocali. Tocca le barre nel campo per dettare.|Claude no puede escuchar notas de voz. Toca las barras del campo para dictar.|Claude não ouve áudios. Toque nas barras do campo para ditar.
+« {1} » dépasse 20 Mo.|“{1}” is over 20 MB.|„{1}“ ist größer als 20 MB.|«{1}» supera 20 MB.|«{1}» supera los 20 MB.|“{1}” passa de 20 MB.
+Mes contacts|My contacts|Meine Kontakte|I miei contatti|Mis contactos|Meus contatos
+Vos proches, et Wikipédia en plus.|Your people, plus Wikipedia.|Deine Liebsten, und Wikipedia dazu.|I tuoi cari, e in più Wikipedia.|Los tuyos, y además Wikipedia.|Os seus, e ainda a Wikipédia.
+Continuer avec Google|Continue with Google|Mit Google fortfahren|Continua con Google|Continuar con Google|Continuar com Google
+ou avec un e-mail|or with an email|oder mit einer E-Mail|o con un’e-mail|o con un correo|ou com um e-mail
+E-mail|Email|E-Mail|E-mail|Correo electrónico|E-mail
+Mot de passe (8 caractères minimum)|Password (at least 8 characters)|Passwort (mindestens 8 Zeichen)|Password (almeno 8 caratteri)|Contraseña (mínimo 8 caracteres)|Senha (mínimo de 8 caracteres)
+Code d'invitation|Invitation code|Einladungscode|Codice d’invito|Código de invitación|Código de convite
+Code d’invitation|Invitation code|Einladungscode|Codice d’invito|Código de invitación|Código de convite
+Mot de passe oublié ?|Forgot password?|Passwort vergessen?|Password dimenticata?|¿Has olvidado la contraseña?|Esqueceu a senha?
+Mot de passe oublié|Forgotten password|Passwort vergessen|Password dimenticata|Contraseña olvidada|Senha esquecida
+Choisissez une conversation.|Choose a chat.|Wähle einen Chat.|Scegli una chat.|Elige un chat.|Escolha uma conversa.
+Rechercher ou demander|Search or ask|Suchen oder fragen|Cerca o chiedi|Buscar o preguntar|Buscar ou perguntar
+Rechercher ou poser une question|Search or ask a question|Suchen oder eine Frage stellen|Cerca o fai una domanda|Buscar o hacer una pregunta|Buscar ou fazer uma pergunta
+Aller au dernier message|Go to latest message|Zur letzten Nachricht|Vai all’ultimo messaggio|Ir al último mensaje|Ir à última mensagem
+Annuler le vocal|Cancel voice message|Sprachnachricht verwerfen|Annulla il vocale|Cancelar nota de voz|Cancelar áudio
+Envoyer le vocal|Send voice message|Sprachnachricht senden|Invia il vocale|Enviar nota de voz|Enviar áudio
+Écrire ce que je dis au lieu d’envoyer le vocal|Write what I say instead of sending audio|Schreiben, was ich sage, statt Audio zu senden|Scrivi ciò che dico invece di inviare il vocale|Escribir lo que digo en vez de enviar el audio|Escrever o que digo em vez de enviar o áudio
+Plus d’options|More options|Weitere Optionen|Altre opzioni|Más opciones|Mais opções
+Aide à l’écriture avec Claude|Writing help with Claude|Schreibhilfe mit Claude|Aiuto alla scrittura con Claude|Ayuda para escribir con Claude|Ajuda para escrever com Claude
+Dicter le message|Dictate message|Nachricht diktieren|Detta il messaggio|Dictar el mensaje|Ditar a mensagem
+Enregistrer un message vocal|Record voice message|Sprachnachricht aufnehmen|Registra un vocale|Grabar nota de voz|Gravar áudio
+Texte sélectionné|Selected text|Ausgewählter Text|Testo selezionato|Texto seleccionado|Texto selecionado
+Options du message|Message options|Nachrichtenoptionen|Opzioni del messaggio|Opciones del mensaje|Opções da mensagem
+Votre invitation|Your invitation|Deine Einladung|Il tuo invito|Tu invitación|Seu convite
+Rouvrez le lien reçu, ou saisissez le code qui se trouve à la fin du lien.|Open the link again, or enter the code at the end of the link.|Öffne den Link erneut oder gib den Code am Ende des Links ein.|Riapri il link ricevuto o inserisci il codice alla fine del link.|Vuelve a abrir el enlace o introduce el código del final.|Abra o link de novo ou digite o código no fim do link.
+Code incorrect, expiré ou déjà utilisé.|Code incorrect, expired or already used.|Code falsch, abgelaufen oder schon benutzt.|Codice errato, scaduto o già usato.|Código incorrecto, caducado o ya usado.|Código incorreto, expirado ou já usado.
+Code d’invitation incorrect, expiré ou déjà utilisé.|Invitation code incorrect, expired or already used.|Einladungscode falsch, abgelaufen oder schon benutzt.|Codice d’invito errato, scaduto o già usato.|Código de invitación incorrecto, caducado o ya usado.|Código de convite incorreto, expirado ou já usado.
+Continuer|Continue|Weiter|Continua|Continuar|Continuar
+Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.|This link has expired or been used. Ask for a new one.|Dieser Link ist abgelaufen oder wurde benutzt. Bitte um einen neuen.|Questo link è scaduto o già usato. Chiedine uno nuovo.|Este enlace ha caducado o ya se usó. Pide uno nuevo.|Este link expirou ou já foi usado. Peça um novo.
+Choisissez un mot de passe différent de l’ancien.|Choose a password different from the old one.|Wähle ein anderes Passwort als das alte.|Scegli una password diversa dalla vecchia.|Elige una contraseña distinta de la anterior.|Escolha uma senha diferente da antiga.
+Mot de passe refusé. Essayez-en un autre.|Password rejected. Try another.|Passwort abgelehnt. Versuche ein anderes.|Password rifiutata. Provane un’altra.|Contraseña rechazada. Prueba otra.|Senha recusada. Tente outra.
+Demandez un nouveau lien à la personne qui gère l’app. Elle peut vous l’envoyer en quelques secondes, par SMS par exemple. Vous choisirez alors un nouveau mot de passe.|Ask the person who runs the app for a new link. They can send it in seconds, by text for example. You then choose a new password.|Bitte die Person, die die App verwaltet, um einen neuen Link, z. B. per SMS. Danach wählst du ein neues Passwort.|Chiedi un nuovo link a chi gestisce l’app. Può inviartelo in pochi secondi, per esempio via SMS. Poi sceglierai una nuova password.|Pide un enlace nuevo a quien gestiona la app. Puede enviártelo en segundos, por SMS por ejemplo. Luego elegirás otra contraseña.|Peça um novo link a quem administra o app. Pode ser enviado em segundos, por SMS por exemplo. Depois você escolhe uma nova senha.
+Un proche vous invite. Créez votre compte pour lui écrire.|Someone you know invites you. Create your account to write to them.|Du wurdest eingeladen. Erstelle dein Konto, um zu schreiben.|Sei stato invitato. Crea il tuo account per scrivere.|Te han invitado. Crea tu cuenta para escribir.|Você foi convidado. Crie sua conta para escrever.
+Utilisez le même compte que lors de votre inscription.|Use the same account you signed up with.|Benutze dasselbe Konto wie bei der Anmeldung.|Usa lo stesso account dell’iscrizione.|Usa la misma cuenta con la que te registraste.|Use a mesma conta da inscrição.
+Créer mon compte|Create my account|Konto erstellen|Crea il mio account|Crear mi cuenta|Criar minha conta
+Connexion|Sign in|Anmelden|Accedi|Iniciar sesión|Entrar
+J’ai déjà un compte|I already have an account|Ich habe schon ein Konto|Ho già un account|Ya tengo cuenta|Já tenho conta
+E-mail ou mot de passe incorrect.|Incorrect email or password.|E-Mail oder Passwort falsch.|E-mail o password errata.|Correo o contraseña incorrectos.|E-mail ou senha incorretos.
+Ce compte existe déjà : connectez-vous.|This account already exists: sign in.|Dieses Konto gibt es schon: Melde dich an.|Questo account esiste già: accedi.|Esta cuenta ya existe: inicia sesión.|Esta conta já existe: entre.
+Dis-m’en plus sur « {1} »|Tell me more about “{1}”|Erzähl mir mehr über „{1}“|Dimmi di più su «{1}»|Cuéntame más sobre «{1}»|Conte mais sobre “{1}”
+Bonjour {1}, je suis Claude, une IA. Posez-moi une question, ou demandez-moi comment marche l’app.{2}À savoir : ce que vous écrivez ici est envoyé à Anthropic pour préparer ma réponse. L’administrateur de l’app voit combien de fois vous m’utilisez et le coût. Évitez les informations sensibles.|Hello {1}, I’m Claude, an AI. Ask me anything, or ask how the app works.{2}Good to know: what you write here is sent to Anthropic to prepare my answer. The app’s administrator sees how often you use me and the cost. Avoid sensitive information.|Hallo {1}, ich bin Claude, eine KI. Stell mir eine Frage oder frag mich, wie die App funktioniert.{2}Gut zu wissen: Was du hier schreibst, wird für meine Antwort an Anthropic gesendet. Der Administrator der App sieht, wie oft du mich nutzt und was es kostet. Vermeide sensible Informationen.|Ciao {1}, sono Claude, un’IA. Fammi una domanda o chiedimi come funziona l’app.{2}Da sapere: ciò che scrivi qui viene inviato ad Anthropic per preparare la risposta. L’amministratore dell’app vede quante volte mi usi e il costo. Evita informazioni sensibili.|Hola {1}, soy Claude, una IA. Hazme una pregunta o pregúntame cómo funciona la app.{2}Debes saber: lo que escribes aquí se envía a Anthropic para preparar mi respuesta. El administrador de la app ve cuántas veces me usas y el coste. Evita información sensible.|Olá {1}, sou Claude, uma IA. Faça uma pergunta ou pergunte como o app funciona.{2}Saiba que o que você escreve aqui é enviado à Anthropic para preparar minha resposta. O administrador do app vê quantas vezes você me usa e o custo. Evite informações sensíveis.
+Joindre une photo, une vidéo ou un fichier|Attach a photo, video or file|Foto, Video oder Datei anhängen|Allega una foto, un video o un file|Adjuntar foto, vídeo o archivo|Anexar foto, vídeo ou arquivo
+Ajouter le texte à vos vocaux ?|Add text to your voice messages?|Text zu deinen Sprachnachrichten hinzufügen?|Aggiungere il testo ai tuoi vocali?|¿Añadir texto a tus notas de voz?|Adicionar texto aos seus áudios?
+Aucune autre personne inscrite pour le moment.|No one else has signed up yet.|Noch niemand sonst angemeldet.|Nessun’altra persona iscritta per ora.|Aún no hay nadie más registrado.|Ninguém mais inscrito ainda.
+Ce texte n’est visible que par vous. Il peut contenir des erreurs.|Only you can see this text. It may contain mistakes.|Nur du siehst diesen Text. Er kann Fehler enthalten.|Solo tu vedi questo testo. Può contenere errori.|Solo tú ves este texto. Puede contener errores.|Só você vê este texto. Pode conter erros.
+Claude ne peut pas écouter un vocal. Votre téléphone peut l’écrire pour lui, et il vous répondra.|Claude can’t listen to voice messages. Your phone can write it out, and Claude will reply.|Claude kann keine Sprachnachrichten hören. Dein Telefon kann sie aufschreiben, dann antwortet Claude.|Claude non può ascoltare i vocali. Il telefono può scriverli e Claude risponderà.|Claude no puede escuchar notas de voz. Tu teléfono puede escribirla y Claude responderá.|Claude não ouve áudios. Seu telefone pode escrevê-lo e Claude responderá.
+Collez la clé|Paste the key|Schlüssel einfügen|Incolla la chiave|Pega la clave|Cole a chave
+Compte créé, mais la confirmation par e-mail est encore activée dans Supabase.|Account created, but email confirmation is still on. Tell the person who runs the app.|Konto erstellt, aber die E-Mail-Bestätigung ist noch aktiv. Sag der Person Bescheid, die die App verwaltet.|Account creato, ma la conferma via e-mail è ancora attiva. Avvisa chi gestisce l’app.|Cuenta creada, pero la confirmación por correo sigue activa. Avisa a quien gestiona la app.|Conta criada, mas a confirmação por e-mail ainda está ativa. Avise quem administra o app.
+Connexion Google annulée.|Google sign-in cancelled.|Google-Anmeldung abgebrochen.|Accesso con Google annullato.|Inicio con Google cancelado.|Login com Google cancelado.
+Google ne répond pas. Réessayez.|Google isn’t responding. Try again.|Google antwortet nicht. Versuche es erneut.|Google non risponde. Riprova.|Google no responde. Inténtalo de nuevo.|O Google não responde. Tente de novo.
+La connexion Google a échoué. Réessayez.|Google sign-in failed. Try again.|Google-Anmeldung fehlgeschlagen. Versuche es erneut.|Accesso con Google non riuscito. Riprova.|Error al entrar con Google. Inténtalo de nuevo.|Falha no login com Google. Tente de novo.
+Si vous vous êtes inscrit avec Google, utilisez « Continuer avec Google ».|If you signed up with Google, use “Continue with Google”.|Wenn du dich mit Google angemeldet hast, nutze „Mit Google fortfahren“.|Se ti sei iscritto con Google, usa «Continua con Google».|Si te registraste con Google, usa «Continuar con Google».|Se você se inscreveu com o Google, use “Continuar com Google”.
+Copier le lien|Copy link|Link kopieren|Copia link|Copiar enlace|Copiar link
+Lien copié|Link copied|Link kopiert|Link copiato|Enlace copiado|Link copiado
+Enregistrer dans le message|Save to message|In der Nachricht speichern|Salva nel messaggio|Guardar en el mensaje|Salvar na mensagem
+La première fois, le téléphone télécharge environ 80 Mo, de préférence en Wi-Fi. La voix est traitée sur l’appareil et n’est envoyée nulle part.|The first time, the phone downloads about 80 MB, preferably on Wi-Fi. The voice is processed on the device and sent nowhere.|Beim ersten Mal lädt das Telefon etwa 80 MB, am besten im WLAN. Die Stimme bleibt auf dem Gerät.|La prima volta il telefono scarica circa 80 MB, meglio in Wi-Fi. La voce resta sul dispositivo.|La primera vez el teléfono descarga unos 80 MB, mejor con wifi. La voz no sale del dispositivo.|Na primeira vez, o telefone baixa cerca de 80 MB, de preferência no Wi-Fi. A voz não sai do aparelho.
+Le compte administrateur ne peut pas être supprimé ici.|The administrator account can’t be deleted here.|Das Administratorkonto kann hier nicht gelöscht werden.|L’account amministratore non può essere eliminato qui.|La cuenta de administrador no se puede eliminar aquí.|A conta de administrador não pode ser apagada aqui.
+Le texte du vocal n’a pas pu être écrit. Touchez « Aa » pour réessayer.|The voice message couldn’t be written out. Tap “Aa” to try again.|Die Sprachnachricht konnte nicht geschrieben werden. Tippe auf „Aa“.|Impossibile scrivere il testo del vocale. Tocca «Aa» per riprovare.|No se pudo escribir la nota de voz. Toca «Aa» para reintentar.|Não foi possível escrever o áudio. Toque em “Aa” para tentar de novo.
+L’écriture a échoué. Vérifiez votre connexion, puis réessayez.|Writing failed. Check your connection and try again.|Schreiben fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.|Scrittura non riuscita. Controlla la connessione e riprova.|No se pudo escribir. Comprueba tu conexión e inténtalo de nuevo.|Falha ao escrever. Verifique a conexão e tente de novo.
+Préparation…|Preparing…|Vorbereitung…|Preparazione…|Preparando…|Preparando…
+Téléchargement…|Downloading…|Wird geladen…|Download…|Descargando…|Baixando…
+Téléchargement, puis écriture…|Downloading, then writing…|Wird geladen, dann geschrieben…|Download, poi scrittura…|Descargando y luego escribiendo…|Baixando, depois escrevendo…
+Téléchargement : {1} %|Downloading: {1}%|Wird geladen: {1} %|Download: {1}%|Descargando: {1} %|Baixando: {1}%
+Refaire la transcription|Transcribe again|Neu transkribieren|Rifai la trascrizione|Repetir la transcripción|Refazer a transcrição
+Relisez avant d’enregistrer : la transcription peut se tromper, surtout sur les noms, les dates et les heures.|Check before saving: transcription can be wrong, especially names, dates and times.|Vor dem Speichern prüfen: Namen, Daten und Uhrzeiten können falsch sein.|Rileggi prima di salvare: nomi, date e orari possono essere sbagliati.|Revisa antes de guardar: puede haber errores en nombres, fechas y horas.|Releia antes de salvar: pode haver erros em nomes, datas e horários.
+Sous chaque vocal, votre correspondant pourra aussi lire ce que vous dites. Pratique en réunion ou dans le train.|Under each voice message, the other person can also read what you say. Handy in meetings or on the train.|Unter jeder Sprachnachricht kann man auch lesen, was du sagst. Praktisch in Sitzungen oder im Zug.|Sotto ogni vocale si potrà anche leggere ciò che dici. Utile in riunione o in treno.|Bajo cada nota de voz también se podrá leer lo que dices. Útil en reuniones o en el tren.|Abaixo de cada áudio também será possível ler o que você diz. Útil em reuniões ou no trem.
+Texte ajouté au vocal|Text added to voice message|Text zur Sprachnachricht hinzugefügt|Testo aggiunto al vocale|Texto añadido a la nota de voz|Texto adicionado ao áudio
+Texte du vocal|Voice message text|Text der Sprachnachricht|Testo del vocale|Texto de la nota de voz|Texto do áudio
+Transcription auto · refaire|Auto transcript · redo|Automatisch · neu erstellen|Trascrizione auto · rifai|Transcripción auto · repetir|Transcrição auto · refazer
+Transcription en cours…|Transcribing…|Wird transkribiert…|Trascrizione in corso…|Transcribiendo…|Transcrevendo…
+Transcription impossible. Vérifiez votre connexion, puis réessayez.|Couldn’t transcribe. Check your connection and try again.|Transkription nicht möglich. Prüfe die Verbindung und versuche es erneut.|Trascrizione impossibile. Controlla la connessione e riprova.|No se pudo transcribir. Comprueba tu conexión e inténtalo de nuevo.|Não foi possível transcrever. Verifique a conexão e tente de novo.
+Vos prochains vocaux seront accompagnés de leur texte.|Your next voice messages will include their text.|Deine nächsten Sprachnachrichten enthalten auch den Text.|I tuoi prossimi vocali avranno anche il testo.|Tus próximas notas de voz llevarán su texto.|Seus próximos áudios terão o texto.
+Votre message vocal devient un message écrit, que vous relisez avant de l’envoyer.|Your voice message becomes text that you check before sending.|Deine Sprachnachricht wird zu Text, den du vor dem Senden prüfst.|Il vocale diventa un testo che rileggi prima di inviare.|Tu nota de voz se convierte en texto que revisas antes de enviar.|Seu áudio vira um texto que você relê antes de enviar.
+Vous pourrez toujours toucher « Aa Écrire le texte » sous un vocal.|You can always tap “Aa Write as text” under a voice message.|Du kannst jederzeit unter einer Sprachnachricht auf „Aa Als Text schreiben“ tippen.|Potrai sempre toccare «Aa Scrivi il testo» sotto un vocale.|Siempre podrás tocar «Aa Escribir el texto» bajo una nota de voz.|Você sempre pode tocar em “Aa Escrever o texto” abaixo de um áudio.
+Écrire le texte de mes vocaux automatiquement|Write out my voice messages automatically|Meine Sprachnachrichten automatisch verschriftlichen|Scrivi automaticamente il testo dei miei vocali|Escribir automáticamente el texto de mis notas de voz|Escrever automaticamente o texto dos meus áudios
+vidéo|video|Video|video|vídeo|vídeo
+audio|voice|Sprache|voce|voz|voz
+sans réponse|no answer|keine Antwort|nessuna risposta|sin respuesta|sem resposta
+manqué|missed|verpasst|persa|perdida|perdida
+mots|words|Wörter|parole|palabras|palavras
+de|from|von|da|de|de
+« {1} » n’est pas dans vos contacts|“{1}” isn’t in your contacts|„{1}“ ist nicht in deinen Kontakten|«{1}» non è nei tuoi contatti|«{1}» no está en tus contactos|“{1}” não está nos seus contatos
+depuis le {1}|since {1}|seit {1}|dal {1}|desde el {1}|desde {1}
+avant le {1}|before {1}|vor {1}|prima del {1}|antes del {1}|antes de {1}
+Votre photo|Your photo|Dein Foto|La tua foto|Tu foto|Sua foto
+Écrivez SUPPRIMER|Type SUPPRIMER|SUPPRIMER eingeben|Scrivi SUPPRIMER|Escribe SUPPRIMER|Escreva SUPPRIMER
+hier|yesterday|gestern|ieri|ayer|ontem
+Rejoignez-moi sur Communication, notre messagerie privée. Chacun crée son compte avec son e-mail (Gmail ou autre). Lien valable jusqu’au {1} :|Join me on Communication, our private messaging app. Everyone creates an account with their email. Link valid until {1}:|Kommt zu Communication, unserem privaten Messenger. Jeder erstellt ein Konto mit seiner E-Mail. Link gültig bis {1}:|Unitevi a me su Communication, la nostra app di messaggi privata. Ognuno crea il suo account con la propria e-mail. Link valido fino al {1}:|Uníos a Communication, nuestra app de mensajes privada. Cada uno crea su cuenta con su correo. Enlace válido hasta el {1}:|Juntem-se a mim no Communication, nosso mensageiro privado. Cada um cria sua conta com seu e-mail. Link válido até {1}:

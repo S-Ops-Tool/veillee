@@ -7,7 +7,7 @@
 4. Project Settings > API : copiez l'URL du projet et la clé « publishable » (ou « anon »).
 
 ## 2. Configuration
-En haut de `index.html`, collez ces deux valeurs dans `SUPABASE_URL` et `SUPABASE_KEY`.
+En haut de `src/page.html`, collez ces deux valeurs dans `SUPABASE_URL` et `SUPABASE_KEY`, puis lancez `node build.mjs`.
 La clé publishable peut être publique : les données sont protégées par les règles de `schema.sql`.
 Ne mettez jamais la clé « secret » ou « service_role » dans ce fichier.
 
@@ -44,4 +44,20 @@ En minuscules. Les comptes existants ne sont pas touchés.
 `schema.sql` contient la première version de la base. Les évolutions (notifications, invitations, groupes, fichiers, assistant)
 sont dans Supabase > Database > Migrations, et les fonctions `assistant` et `push` dans Edge Functions.
 
-À chaque publication, augmenter `APPV` dans `index.html` et le numéro de `version.txt` : l'app propose alors « Actualiser ».
+## Modifier l'app
+`index.html` et `langues/*.json` sont fabriqués : ne les modifiez jamais à la main.
+
+- `src/page.html` : réglages (clés publiques, numéro de version) et structure de la page
+- `src/style.css` : apparence
+- `src/js/` : un fichier par thème, assemblés dans l'ordre de leur numéro. Ils forment un seul programme : une fonction d'un fichier est utilisable dans tous les autres.
+- `langues/textes.txt` : tous les textes, une ligne par phrase, six langues séparées par `|`
+- `aide.txt` : le mode d'emploi que lit Claude dans l'app
+- `tests/` : un navigateur parcourt l'app en mode démo
+
+```
+node build.mjs
+cd tests && npm install && bash tout.sh
+```
+Le deuxième bloc n'affiche que « fini » si tout va bien.
+
+À chaque publication, augmenter `APPV` dans `src/page.html` et le numéro de `version.txt` : l'app se met alors à jour chez chacun.
