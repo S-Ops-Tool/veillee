@@ -113,9 +113,15 @@ async function start(uid) {
           .catch(() => {});
     })
     .catch((e) => console.error(e));
+  const mcpWait = !!mcpAsk;
+  if (mcpAsk) {
+    const a = mcpAsk;
+    mcpAsk = null;
+    mcpConsent(a);
+  } else loadMcp();
   loadStat();
   incoming();
-  if (IOS && !APP && !DEMO && !flag('guide')) {
+  if (IOS && !APP && !DEMO && !flag('guide') && !$('dlg').open && !mcpWait) {
     mark('guide');
     install();
   }
@@ -134,6 +140,7 @@ document.addEventListener('visibilitychange', () => {
   beat();
   if (!document.hidden && me) {
     refresh();
+    loadMcp();
     aiState();
     checkV(true);
   }
@@ -200,6 +207,7 @@ if (DEMO) {
       'Se déconnecter',
     );
     const qs = new URLSearchParams(location.search);
+    mcpAsk = mcpRead(qs);
     let gerr = '';
     if (qs.has('code') || qs.has('error')) {
       if (qs.get('code')) {
@@ -292,11 +300,13 @@ if (DEMO) {
       $('hint').textContent = t;
     };
     hint(
-      inv
-        ? 'Un proche vous invite. Créez votre compte pour lui écrire.'
-        : APP
-          ? 'Utilisez le même compte que lors de votre inscription.'
-          : '',
+      mcpAsk
+        ? 'Connectez-vous pour brancher Claude sur vos conversations.'
+        : inv
+          ? 'Un proche vous invite. Créez votre compte pour lui écrire.'
+          : APP
+            ? 'Utilisez le même compte que lors de votre inscription.'
+            : '',
     );
     fetch(SUPABASE_URL + '/auth/v1/settings', { headers: { apikey: SUPABASE_KEY } })
       .then((r) => r.json())

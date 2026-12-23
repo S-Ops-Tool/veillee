@@ -233,6 +233,11 @@ function real(sb) {
     setKey: async (kid_, pub_, box_) => ok(await sb.rpc('set_key', { kid_, pub_, box_ })),
     roomKeys: async (r) => ok(await sb.rpc('room_keys', { r })),
     mkPriv: async (o) => ok(await sb.rpc('create_private', { o })),
+    mcpState: async () => ok(await sb.rpc('mcp_state')),
+    mcpCode: async (redirect_, challenge_) => ok(await sb.rpc('mcp_code', { redirect_, challenge_ })),
+    mcpStop: async () => ok(await sb.rpc('mcp_stop')),
+    mcpRoom: async (r, v) => ok(await sb.rpc('mcp_room', { r, v })),
+    mcpDone: async (r) => ok(await sb.rpc('mcp_draft_done', { r })),
     create: async (n, o, g) => ok(await sb.rpc('create_room', { room_name: n, others: o, grp: g })),
     read: async (r) => ok(await sb.rpc('mark_read', { r })),
     join: (r, cb) => {

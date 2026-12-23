@@ -787,7 +787,6 @@ dialog::backdrop {
     visibility: visible;
   }
   .open #list {
-    transform: translateX(-25%);
     visibility: hidden;
   }
   dialog {

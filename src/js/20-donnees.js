@@ -81,13 +81,32 @@ async function loadRooms() {
   else navigator.clearAppBadge?.()?.catch?.(() => {});
   if (rooms.some((r) => Object.keys(r.reads).some((u) => !people[u]))) people = await api.people();
   drawRooms();
+  preload();
   if (cur) head();
   if (!aiSt.on) aiState();
+}
+// Derniers messages gardés en mémoire : une conversation s'ouvre déjà remplie, puis se met à jour
+const vus = {};
+let vusT;
+function preload() {
+  clearTimeout(vusT);
+  vusT = setTimeout(async () => {
+    for (const r of rooms.filter((r) => r.last && !r.gone && !r.archived && !r.private).slice(0, 10)) {
+      if (document.hidden || call) return;
+      if (r.id === cur || vus[r.id]?.at(-1)?.id === r.last.id) continue;
+      try {
+        vus[r.id] = await api.msgs(r.id);
+      } catch {
+        return;
+      }
+    }
+  }, 600);
 }
 async function loadMsgs(stick) {
   const id = cur;
   if (!id) return;
   const l = await api.msgs(id);
+  vus[id] = l.slice();
   if (id !== cur) return;
   if (msgs.length && l.length && msgs[0].id < l[0].id) l.unshift(...msgs.filter((m) => m.id < l[0].id));
   else more = l.length === 60;
@@ -179,6 +198,11 @@ async function open(id) {
   $('typing').textContent = '';
   {
     const q = rooms.find((x) => x.id === id);
+    if (vus[id]?.length && q?.last) {
+      msgs = vus[id].filter((m) => !m.expires_at || new Date(m.expires_at) > new Date());
+      more = msgs.length >= 60;
+      drawMsgs(true);
+    }
     $('sum').hidden = !(q?.is_group && q.reads[ai] && q.unread >= 3 && api.tool);
     if (!$('sum').hidden) {
       const n = q.unread,
@@ -195,6 +219,7 @@ async function open(id) {
     try {
       location.hash = 'chat';
     } catch {}
+  mcpFill(id);
   head();
   who();
   drawRooms();
@@ -376,6 +401,7 @@ $('comp').onsubmit = async (e) => {
     return;
   }
   delete drafts[room];
+  mcpDone(room);
   const w = s.match(/^\/wiki(?:\s+(.+))?$/is);
   t.value = '';
   size();
@@ -400,6 +426,7 @@ const size = () => {
 let lt = 0;
 $('txt').oninput = () => {
   size();
+  if (!$('txt').value.trim() && !ctx?.ed) mcpDone(cur);
   if (Date.now() - lt > 2000) {
     lt = Date.now();
     api.typing(me);

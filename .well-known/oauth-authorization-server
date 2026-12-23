@@ -1,0 +1,12 @@
+{
+  "issuer": "https://mycommunication.ch",
+  "authorization_endpoint": "https://mycommunication.ch/",
+  "token_endpoint": "https://smyxuhstcweeupmajjif.supabase.co/functions/v1/connecteur/token",
+  "registration_endpoint": "https://smyxuhstcweeupmajjif.supabase.co/functions/v1/connecteur/register",
+  "scopes_supported": ["messages"],
+  "response_types_supported": ["code"],
+  "response_modes_supported": ["query"],
+  "grant_types_supported": ["authorization_code", "refresh_token"],
+  "token_endpoint_auth_methods_supported": ["none"],
+  "code_challenge_methods_supported": ["S256"]
+}

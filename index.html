@@ -9,7 +9,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "33"; // même valeur que version.txt
+const APPV = "34"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -805,7 +805,6 @@ dialog::backdrop {
     visibility: visible;
   }
   .open #list {
-    transform: translateX(-25%);
     visibility: hidden;
   }
   dialog {
@@ -3422,7 +3421,10 @@ function drawRooms() {
           el(
             'small',
             {},
-            (r.last && (r.is_group || r.last.sender === me) ? nm(r.last.sender) + ' : ' : '') + sum(r.last),
+            mcp.drafts[r.id] && r.id !== cur
+              ? '✎ Brouillon préparé par Claude'
+              : (r.last && (r.is_group || r.last.sender === me) ? nm(r.last.sender) + ' : ' : '') +
+                  sum(r.last),
           ),
         ),
         el(
@@ -6066,6 +6068,7 @@ $('title').onclick = () => {
       !bots.has(other(r)) &&
       api.mkPriv &&
       el('button', { className: 'alt', onclick: () => pvStart(other(r)) }, '🔒 Conversation privée'),
+    mcpTog(r),
     !r.private &&
       api.roomLang &&
       api.outils &&
@@ -8382,6 +8385,7 @@ function settings() {
         '',
         set(ADD, 'Inviter un proche', invite),
         api.mkPriv && set(LOCK, 'Conversations privées', pvSettings),
+        mcp.allowed && set(PLUG, 'Connecteur Claude', mcpUI, { v: mcp.since ? 'Branché' : '' }),
         !aiSt.on && aiSt.can_ask && set(I.ai, 'Demander l’accès à Claude', askAiUI),
         api.pass && set('M7 11h10v9H7zM9 11V8a3 3 0 016 0v3', 'Changer mon mot de passe', passUI),
       ),
@@ -8490,6 +8494,7 @@ function delRoom(r) {
             if (cur === r.id) $('back').click();
             if (r.is_group) await api.leave(r.id);
             else await api.clear(r.id);
+            delete vus[r.id];
             close();
             await loadRooms();
             toast(r.is_group ? 'Groupe quitté et supprimé' : 'Conversation supprimée');
@@ -10133,13 +10138,32 @@ async function loadRooms() {
   else navigator.clearAppBadge?.()?.catch?.(() => {});
   if (rooms.some((r) => Object.keys(r.reads).some((u) => !people[u]))) people = await api.people();
   drawRooms();
+  preload();
   if (cur) head();
   if (!aiSt.on) aiState();
+}
+// Derniers messages gardés en mémoire : une conversation s'ouvre déjà remplie, puis se met à jour
+const vus = {};
+let vusT;
+function preload() {
+  clearTimeout(vusT);
+  vusT = setTimeout(async () => {
+    for (const r of rooms.filter((r) => r.last && !r.gone && !r.archived && !r.private).slice(0, 10)) {
+      if (document.hidden || call) return;
+      if (r.id === cur || vus[r.id]?.at(-1)?.id === r.last.id) continue;
+      try {
+        vus[r.id] = await api.msgs(r.id);
+      } catch {
+        return;
+      }
+    }
+  }, 600);
 }
 async function loadMsgs(stick) {
   const id = cur;
   if (!id) return;
   const l = await api.msgs(id);
+  vus[id] = l.slice();
   if (id !== cur) return;
   if (msgs.length && l.length && msgs[0].id < l[0].id) l.unshift(...msgs.filter((m) => m.id < l[0].id));
   else more = l.length === 60;
@@ -10231,6 +10255,11 @@ async function open(id) {
   $('typing').textContent = '';
   {
     const q = rooms.find((x) => x.id === id);
+    if (vus[id]?.length && q?.last) {
+      msgs = vus[id].filter((m) => !m.expires_at || new Date(m.expires_at) > new Date());
+      more = msgs.length >= 60;
+      drawMsgs(true);
+    }
     $('sum').hidden = !(q?.is_group && q.reads[ai] && q.unread >= 3 && api.tool);
     if (!$('sum').hidden) {
       const n = q.unread,
@@ -10247,6 +10276,7 @@ async function open(id) {
     try {
       location.hash = 'chat';
     } catch {}
+  mcpFill(id);
   head();
   who();
   drawRooms();
@@ -10428,6 +10458,7 @@ $('comp').onsubmit = async (e) => {
     return;
   }
   delete drafts[room];
+  mcpDone(room);
   const w = s.match(/^\/wiki(?:\s+(.+))?$/is);
   t.value = '';
   size();
@@ -10452,6 +10483,7 @@ const size = () => {
 let lt = 0;
 $('txt').oninput = () => {
   size();
+  if (!$('txt').value.trim() && !ctx?.ed) mcpDone(cur);
   if (Date.now() - lt > 2000) {
     lt = Date.now();
     api.typing(me);
@@ -10887,6 +10919,11 @@ function real(sb) {
     setKey: async (kid_, pub_, box_) => ok(await sb.rpc('set_key', { kid_, pub_, box_ })),
     roomKeys: async (r) => ok(await sb.rpc('room_keys', { r })),
     mkPriv: async (o) => ok(await sb.rpc('create_private', { o })),
+    mcpState: async () => ok(await sb.rpc('mcp_state')),
+    mcpCode: async (redirect_, challenge_) => ok(await sb.rpc('mcp_code', { redirect_, challenge_ })),
+    mcpStop: async () => ok(await sb.rpc('mcp_stop')),
+    mcpRoom: async (r, v) => ok(await sb.rpc('mcp_room', { r, v })),
+    mcpDone: async (r) => ok(await sb.rpc('mcp_draft_done', { r })),
     create: async (n, o, g) => ok(await sb.rpc('create_room', { room_name: n, others: o, grp: g })),
     read: async (r) => ok(await sb.rpc('mark_read', { r })),
     join: (r, cb) => {
@@ -11562,6 +11599,177 @@ async function pvBar() {
     ...(b ? [el('button', { className: 'go', onclick: f }, b)] : []),
   );
 }
+// ---------- Connecteur : une IA extérieure lit les conversations ordinaires et prépare des brouillons ----------
+let mcp = { allowed: false, drafts: {}, off: [] },
+  mcpAsk = null;
+const MCPU = 'https://smyxuhstcweeupmajjif.supabase.co/functions/v1/connecteur',
+  MCPR = ['https://claude.ai/api/mcp/auth_callback', 'https://claude.com/api/mcp/auth_callback'],
+  PLUG = 'M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4',
+  mcpL = (...t) =>
+    el('ul', { style: 'margin:0;padding-left:20px;display:grid;gap:6px' }, ...t.map((x) => el('li', {}, x)));
+// Demande venue de Claude, dans l'adresse de la page
+function mcpRead(q) {
+  if (q.get('response_type') !== 'code' || !q.has('client_id')) return null;
+  const a = {
+    to: q.get('redirect_uri'),
+    state: q.get('state') || '',
+    ch: q.get('code_challenge') || '',
+  };
+  a.ok =
+    q.get('client_id') === 'claude' &&
+    MCPR.includes(a.to) &&
+    q.get('code_challenge_method') === 'S256' &&
+    /^[\w-]{43}$/.test(a.ch) &&
+    (!q.get('resource') || q.get('resource').replace(/\/$/, '') === MCPU) &&
+    top === self;
+  return a;
+}
+const mcpBack = (a, o) => {
+  const u = new URL(a.to);
+  for (const [k, v] of Object.entries({ ...o, ...(a.state ? { state: a.state } : {}) }))
+    u.searchParams.set(k, v);
+  location.assign(u.href);
+};
+async function loadMcp() {
+  if (!api.mcpState) return;
+  try {
+    mcp = (await api.mcpState()) || mcp;
+    if (tab === 'me') drawTab();
+    drawRooms();
+    if (cur) mcpFill(cur);
+  } catch (e) {
+    console.error(e);
+  }
+}
+async function mcpConsent(a) {
+  await loadMcp();
+  try {
+    history.replaceState(null, '', location.pathname);
+  } catch {}
+  if (!a.ok)
+    return show(
+      el('h2', {}, 'Demande refusée'),
+      pvP('Cette demande de connexion est incorrecte. Recommencez depuis Claude.'),
+      el('button', { className: 'go', onclick: close }, 'Fermer'),
+    );
+  if (!mcp.allowed)
+    return show(
+      el('h2', {}, 'Connecteur Claude'),
+      pvP('Le connecteur n’est pas encore ouvert à votre compte.'),
+      el('button', { className: 'go', onclick: () => mcpBack(a, { error: 'access_denied' }) }, 'Fermer'),
+    );
+  show(
+    el('h2', {}, 'Autoriser Claude ?'),
+    pvP('Votre Claude (claude.ai) pourra :'),
+    mcpL(
+      'lire et chercher dans vos conversations ordinaires et vos groupes',
+      'préparer des brouillons, que vous relisez et envoyez vous-même',
+    ),
+    pvP('Il ne pourra pas :'),
+    mcpL('voir vos conversations privées 🔒', 'envoyer, modifier ou supprimer un message'),
+    pvP('Ce qu’il lit est transmis à Anthropic et reste dans votre discussion avec Claude.'),
+    el(
+      'button',
+      {
+        className: 'go',
+        onclick: async (e) => {
+          e.target.disabled = true;
+          try {
+            mcpBack(a, { code: await api.mcpCode(a.to, a.ch) });
+          } catch (x) {
+            e.target.disabled = false;
+            oops(x);
+          }
+        },
+      },
+      'Autoriser',
+    ),
+    el('button', { className: 'alt', onclick: () => mcpBack(a, { error: 'access_denied' }) }, 'Refuser'),
+  );
+}
+function mcpUI() {
+  const n = mcp.off.filter((i) => rooms.some((r) => r.id === i)).length;
+  let sure = false;
+  show(
+    el('h2', {}, 'Connecteur Claude'),
+    pvP(
+      'Interrogez vos conversations depuis Claude : ce que vous avez promis, ce qui reste flou, une réponse à préparer.',
+    ),
+    mcp.since
+      ? pvP('✓ Branché depuis le ' + new Date(mcp.since).toLocaleDateString(LOC))
+      : pvP(
+          'Ouvrez claude.ai/customize/connectors, touchez « + », puis « Ajouter un connecteur personnalisé ». Collez cette adresse :',
+        ),
+    mcp.used &&
+      pvP(
+        'Dernière utilisation : ' +
+          new Date(mcp.used).toLocaleString(LOC, { dateStyle: 'short', timeStyle: 'short' }),
+      ),
+    !mcp.since && el('div', { className: 'code', style: 'font-size:14px;word-break:break-all' }, brut(MCPU)),
+    !mcp.since && copyB(MCPU),
+    pvP(
+      'Les conversations privées 🔒 restent hors de portée. Pour exclure une autre conversation, touchez son nom.',
+    ),
+    n > 0 && pvP('Conversations exclues : ' + n),
+    mcp.since &&
+      el(
+        'button',
+        {
+          className: 'alt err',
+          onclick: async (e) => {
+            if (!sure) {
+              sure = true;
+              e.target.textContent = 'Confirmer : débrancher Claude';
+              return;
+            }
+            try {
+              await api.mcpStop();
+              close();
+              await loadMcp();
+              toast('Claude est débranché');
+            } catch (x) {
+              oops(x);
+            }
+          },
+        },
+        'Débrancher Claude',
+      ),
+  );
+}
+const mcpTog = (r) =>
+  mcp.since &&
+  !r.private &&
+  togg('Accessible à mon Claude', !mcp.off.includes(r.id), async (v, i) => {
+    try {
+      await api.mcpRoom(r.id, v);
+      await loadMcp();
+    } catch (e) {
+      i.checked = !v;
+      oops(e);
+    }
+  });
+// Brouillon déposé par Claude : dans le champ s'il est vide, sinon proposé
+function mcpFill(id) {
+  const t = mcp.drafts[id];
+  if (!t || cur !== id || ctx?.ed || $('txt').value === t) return;
+  const put = () => {
+    if (cur !== id) return;
+    $('txt').value = t;
+    size();
+  };
+  if (!$('txt').value.trim()) {
+    put();
+    toast('Brouillon préparé par Claude. Relisez-le avant de l’envoyer.');
+  } else if (mcp.told !== t) {
+    toast('Claude a préparé un brouillon.', 'Remplacer', put);
+  }
+  mcp.told = t;
+}
+function mcpDone(id) {
+  if (!mcp.drafts[id]) return;
+  delete mcp.drafts[id];
+  api.mcpDone(id).catch((e) => console.error(e));
+}
 // ---------- Démo ----------
 function fake() {
   const at = (m) => new Date(Date.now() - m * 6e4).toISOString();
@@ -12097,9 +12305,15 @@ async function start(uid) {
           .catch(() => {});
     })
     .catch((e) => console.error(e));
+  const mcpWait = !!mcpAsk;
+  if (mcpAsk) {
+    const a = mcpAsk;
+    mcpAsk = null;
+    mcpConsent(a);
+  } else loadMcp();
   loadStat();
   incoming();
-  if (IOS && !APP && !DEMO && !flag('guide')) {
+  if (IOS && !APP && !DEMO && !flag('guide') && !$('dlg').open && !mcpWait) {
     mark('guide');
     install();
   }
@@ -12118,6 +12332,7 @@ document.addEventListener('visibilitychange', () => {
   beat();
   if (!document.hidden && me) {
     refresh();
+    loadMcp();
     aiState();
     checkV(true);
   }
@@ -12184,6 +12399,7 @@ if (DEMO) {
       'Se déconnecter',
     );
     const qs = new URLSearchParams(location.search);
+    mcpAsk = mcpRead(qs);
     let gerr = '';
     if (qs.has('code') || qs.has('error')) {
       if (qs.get('code')) {
@@ -12276,11 +12492,13 @@ if (DEMO) {
       $('hint').textContent = t;
     };
     hint(
-      inv
-        ? 'Un proche vous invite. Créez votre compte pour lui écrire.'
-        : APP
-          ? 'Utilisez le même compte que lors de votre inscription.'
-          : '',
+      mcpAsk
+        ? 'Connectez-vous pour brancher Claude sur vos conversations.'
+        : inv
+          ? 'Un proche vous invite. Créez votre compte pour lui écrire.'
+          : APP
+            ? 'Utilisez le même compte que lors de votre inscription.'
+            : '',
     );
     fetch(SUPABASE_URL + '/auth/v1/settings', { headers: { apikey: SUPABASE_KEY } })
       .then((r) => r.json())

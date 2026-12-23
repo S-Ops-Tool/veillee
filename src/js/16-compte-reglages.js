@@ -520,6 +520,7 @@ function settings() {
         '',
         set(ADD, 'Inviter un proche', invite),
         api.mkPriv && set(LOCK, 'Conversations privées', pvSettings),
+        mcp.allowed && set(PLUG, 'Connecteur Claude', mcpUI, { v: mcp.since ? 'Branché' : '' }),
         !aiSt.on && aiSt.can_ask && set(I.ai, 'Demander l’accès à Claude', askAiUI),
         api.pass && set('M7 11h10v9H7zM9 11V8a3 3 0 016 0v3', 'Changer mon mot de passe', passUI),
       ),
@@ -628,6 +629,7 @@ function delRoom(r) {
             if (cur === r.id) $('back').click();
             if (r.is_group) await api.leave(r.id);
             else await api.clear(r.id);
+            delete vus[r.id];
             close();
             await loadRooms();
             toast(r.is_group ? 'Groupe quitté et supprimé' : 'Conversation supprimée');

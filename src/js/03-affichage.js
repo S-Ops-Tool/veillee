@@ -35,7 +35,10 @@ function drawRooms() {
           el(
             'small',
             {},
-            (r.last && (r.is_group || r.last.sender === me) ? nm(r.last.sender) + ' : ' : '') + sum(r.last),
+            mcp.drafts[r.id] && r.id !== cur
+              ? '✎ Brouillon préparé par Claude'
+              : (r.last && (r.is_group || r.last.sender === me) ? nm(r.last.sender) + ' : ' : '') +
+                  sum(r.last),
           ),
         ),
         el(
