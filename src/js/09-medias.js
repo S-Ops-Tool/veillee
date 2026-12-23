@@ -102,6 +102,7 @@ function fileView(m) {
   );
   get.then(() => {
     if (ready[p]) a.href = ready[p];
+    if (m.pv) a.download = m.file_name || 'fichier';
   });
   return a;
 }

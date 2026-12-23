@@ -8,6 +8,7 @@ const trOf = (m, r) => {
 };
 const lastRx = () => msgs.findLast((m) => m.sender !== me && m.body && !m.polls)?.id;
 function trView(m, r) {
+  if (m.pv) return m.body ? rich(m.body, true) : '';
   if (m.body && sysT.test(m.body)) return rich(T(m.body).replace(/\n*À savoir/, '\n\nÀ savoir'));
   const t = trOf(m, r);
   if (!m.body) return t ? el('p', { className: 'sx' }, '🌐 ' + t) : '';
@@ -324,7 +325,7 @@ function drawMsgs(stick) {
             el('span', {}, sum(m.quote)),
           ),
         m.file_path && fileView(m),
-        kind(m) === 'audio' && voiceText(m),
+        kind(m) === 'audio' && !m.pv && voiceText(m),
         r.is_group &&
           first &&
           m.sender !== me &&

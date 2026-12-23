@@ -77,7 +77,14 @@ $('title').onclick = () => {
   const wl = el(
     'div',
     { style: 'display:grid;gap:12px' },
-    api.roomLang &&
+    r.private && el('button', { className: 'alt', onclick: () => pvCheck(r) }, 'Vérifier le chiffrement'),
+    !r.private &&
+      !r.is_group &&
+      !bots.has(other(r)) &&
+      api.mkPriv &&
+      el('button', { className: 'alt', onclick: () => pvStart(other(r)) }, '🔒 Conversation privée'),
+    !r.private &&
+      api.roomLang &&
       api.outils &&
       el(
         'label',
@@ -117,7 +124,7 @@ $('title').onclick = () => {
             .join(', ') +
           '. Vos messages passent donc par Claude.',
       ),
-    api.album && el('button', { className: 'alt', onclick: () => albumUI(r.id) }, 'Album'),
+    !r.private && api.album && el('button', { className: 'alt', onclick: () => albumUI(r.id) }, 'Album'),
     el('button', { className: 'alt', onclick: () => wallUI(r.id) }, 'Fond d’écran'),
   );
   if (!r.is_group) {

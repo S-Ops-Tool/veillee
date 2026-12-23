@@ -176,7 +176,7 @@ if (first)
   } catch {}
 if (DEMO) {
   $('demo').hidden = false;
-  api = fake();
+  api = prive(fake());
   start('me');
 } else {
   const s = document.createElement('script');
@@ -186,7 +186,7 @@ if (DEMO) {
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
       auth: { detectSessionInUrl: false, flowType: 'pkce' },
     });
-    api = real(sb);
+    api = prive(real(sb));
     out = el(
       'button',
       {

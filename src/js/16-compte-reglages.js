@@ -80,6 +80,7 @@ function drawPeople() {
       { className: 'gp' },
       set(ADD, 'Inviter un proche', invite),
       set(GR, 'Nouveau groupe', newGroup),
+      ...(api.mkPriv ? [set(LOCK, 'Conversation privée', pvNew)] : []),
     ),
     el('p', { className: 'gh' }, l.length + (l.length > 1 ? ' contacts' : ' contact')),
     ...l.map((u) =>
@@ -518,6 +519,7 @@ function settings() {
       ...G(
         '',
         set(ADD, 'Inviter un proche', invite),
+        api.mkPriv && set(LOCK, 'Conversations privées', pvSettings),
         !aiSt.on && aiSt.can_ask && set(I.ai, 'Demander l’accès à Claude', askAiUI),
         api.pass && set('M7 11h10v9H7zM9 11V8a3 3 0 016 0v3', 'Changer mon mot de passe', passUI),
       ),
@@ -844,12 +846,12 @@ function menu(m) {
         .catch(oops);
   const it = (i, t, f, red) =>
       el('li', {}, el('button', { className: red ? 'err' : '', onclick: ok(f) }, ico(I[i], 23), t)),
-    aiRoom = api.tool && ai && rooms.find((r) => !r.is_group && r.reads[ai]);
+    aiRoom = !m.pv && api.tool && ai && rooms.find((r) => !r.is_group && r.reads[ai]);
   const ul = el(
     'ul',
     { className: 'gl' },
     it('re', 'Répondre', () => reply(m)),
-    !m.polls && !m.expenses && it('fw', 'Transférer', () => forward(m)),
+    !m.polls && !m.expenses && !m.lock && it('fw', 'Transférer', () => forward(m)),
     m.body &&
       it('cp', 'Copier', () =>
         navigator.clipboard
@@ -859,9 +861,11 @@ function menu(m) {
       ),
     m.body &&
       !m.polls &&
+      !m.lock &&
       m.body.length < 60 &&
       it('wi', 'Wikipédia', () => wikiSearch(selClean(m.body.replace(/https?:\/\/\S+/g, ' ')).slice(0, 200))),
     api.keep &&
+      !m.pv &&
       !m.expires_at &&
       it('al', m.keeps ? 'Retirer de l’album' : 'Garder dans l’album', () => {
         const was = !!m.keeps;
@@ -877,6 +881,7 @@ function menu(m) {
       m.body &&
       !m.polls &&
       !m.expenses &&
+      !m.lock &&
       Date.now() - new Date(m.created_at) < 15 * 6e4 &&
       it('ed', 'Modifier', () => {
         setCtx({ ed: true, m });
@@ -908,11 +913,13 @@ function menu(m) {
               it('st', m.star ? 'Retirer des importants' : 'Marquer important', () =>
                 api.star(m.id, !m.star).then(loadMsgs).catch(oops),
               ),
-              api.tool && m.body ? it('tr', 'Traduire', () => translate(m)) : '',
-              api.tool && (m.image_path || /^(yt|sp)$/.test(linkOf(m.body || '')?.k))
+              api.tool && !m.pv && m.body ? it('tr', 'Traduire', () => translate(m)) : '',
+              api.tool && !m.pv && (m.image_path || /^(yt|sp)$/.test(linkOf(m.body || '')?.k))
                 ? it('im', 'Lire l’image avec Claude', () => tool({ kind: 'photo', message: m.id }, 'Image'))
                 : '',
-              api.tool && (m.body || m.image_path) ? it('ca', 'Extraire les dates', () => dates(m)) : '',
+              api.tool && !m.pv && (m.body || m.image_path)
+                ? it('ca', 'Extraire les dates', () => dates(m))
+                : '',
               it('nf', 'Infos', () => infos(m)),
             );
             place();
@@ -1025,7 +1032,7 @@ function selOff(clear) {
   }
 }
 function selPlace() {
-  $('selcl').hidden = !api.tool;
+  $('selcl').hidden = !api.tool || !!selM?.pv;
   const s = selNow(),
     B = $('selb');
   if (!s || !selM) return;

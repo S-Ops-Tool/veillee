@@ -135,11 +135,12 @@ function head() {
         'span',
         {},
         rn(r),
-        (r.is_group || r.ttl || online) &&
+        (r.is_group || r.ttl || online || r.private) &&
           el(
             'small',
             {},
             (online ? 'en ligne ' : '') +
+              (r.private ? 'privée ' : '') +
               (r.ttl ? '⏱ éphémères ' : '') +
               (r.is_group ? (r.ttl ? '· ' : '') + Object.keys(r.reads).map(nm).join(', ') : ''),
           ),
@@ -153,6 +154,7 @@ function head() {
         ? !api.gStart || Object.keys(r.reads).filter((u) => !bots.has(u)).length < 2
         : bots.has(other(r)));
   gLive();
+  pvBar();
 }
 async function open(id) {
   if (mr) {
@@ -214,7 +216,7 @@ async function open(id) {
     oops(e);
   }
   try {
-    if (!localStorage.tip) {
+    if (!localStorage.tip && !isPv(id)) {
       localStorage.tip = 1;
       toast('Appui long : options. Glissez à droite : répondre. Double appui : ❤️');
     }
@@ -345,7 +347,11 @@ async function post(room, m, fw) {
     await loadRooms();
     return true;
   } catch (e) {
-    e?.code === '42501' ? toast('Vous ne pouvez pas écrire à cette personne.') : oops(e);
+    e?.pv
+      ? (toast(e.pv), pvBar())
+      : e?.code === '42501'
+        ? toast('Vous ne pouvez pas écrire à cette personne.')
+        : oops(e);
     return false;
   }
 }
@@ -388,7 +394,7 @@ const size = () => {
   const k = !!t.value.trim();
   $('send').hidden = !k && !NOMIC;
   $('mic').hidden = k || NOMIC;
-  $('wr').hidden = !k || !api?.tool;
+  $('wr').hidden = !k || !api?.tool || isPv(cur);
   if (cur && !ctx?.ed) drafts[cur] = t.value;
 };
 let lt = 0;
@@ -570,6 +576,9 @@ $('new').onclick = async () => {
   show(
     el('h2', {}, 'Nouvelle conversation'),
     el('button', { className: 'ln', onclick: invite }, ico('M12 5v14M5 12h14'), 'Inviter un proche'),
+    hum.length > 0 &&
+      api.mkPriv &&
+      el('button', { className: 'ln', onclick: pvNew }, ico(LOCK), 'Conversation privée'),
     hum.length > 0 &&
       el(
         'button',

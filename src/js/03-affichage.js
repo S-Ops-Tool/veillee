@@ -412,8 +412,8 @@ function shareUI(t) {
       ),
   );
 }
-function rich(s) {
-  const lk = linkOf(s);
+function rich(s, plain) {
+  const lk = !plain && linkOf(s);
   if (lk) {
     const rest = s.replace(lk.u, '').trim();
     return el('div', {}, rest ? rich(rest) : '', linkCard(lk));

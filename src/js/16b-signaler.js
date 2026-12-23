@@ -88,7 +88,7 @@ async function reportsUI() {
     el('h2', {}, 'Problèmes signalés'),
     ...(l.length
       ? l.map((q) => {
-          const r = rooms.find((r) => !r.is_group && r.reads[q.u]),
+          const r = rooms.find((r) => !r.is_group && !r.private && r.reads[q.u]),
             i = q.info || {};
           return el(
             'div',

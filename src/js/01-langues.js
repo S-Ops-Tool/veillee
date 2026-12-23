@@ -173,9 +173,9 @@ let bots = new Set(),
   more = false;
 const nm = (id) => (id === me ? T('Vous') : people[id] || T('Quelqu’un'));
 const other = (r) => Object.keys(r.reads).find((i) => i !== me);
-const rn = (r) => (r.is_group ? r.name : nm(other(r)));
+const rn = (r) => (r.is_group ? r.name : (r.private ? '🔒 ' : '') + nm(other(r)));
 const hue = (s) => ([...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7) * 137) % 360;
-const av = (s, g, id) =>
+const av = (n, g, id, s = n.replace(/^🔒 /u, '')) =>
   el(
     'span',
     { className: 'av' + (g ? ' g' : ''), style: `background:hsl(${hue(s)} 48% 40%)`, ariaHidden: 'true' },

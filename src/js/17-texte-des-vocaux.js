@@ -276,6 +276,7 @@ function voiceUI(m) {
 }
 // Après l'envoi d'un vocal, si l'option est activée
 async function autoVoice(room, claude) {
+  if (isPv(room)) return;
   if (!api.say2 || !window.Worker || !VOX)
     return (
       claude && toast('Claude ne peut pas écouter un vocal. Touchez les barres dans le champ pour dicter.')

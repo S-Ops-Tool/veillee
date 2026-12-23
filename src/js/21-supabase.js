@@ -229,6 +229,10 @@ function real(sb) {
     beat: async (v) => ok(await sb.rpc('beat', { on_screen: v })),
     pushLog: async () => ok(await sb.rpc('my_push_log')),
     testPush: async () => ok(await sb.functions.invoke('push', { body: { action: 'test' } })),
+    myKey: async () => ok(await sb.rpc('my_key')),
+    setKey: async (kid_, pub_, box_) => ok(await sb.rpc('set_key', { kid_, pub_, box_ })),
+    roomKeys: async (r) => ok(await sb.rpc('room_keys', { r })),
+    mkPriv: async (o) => ok(await sb.rpc('create_private', { o })),
     create: async (n, o, g) => ok(await sb.rpc('create_room', { room_name: n, others: o, grp: g })),
     read: async (r) => ok(await sb.rpc('mark_read', { r })),
     join: (r, cb) => {

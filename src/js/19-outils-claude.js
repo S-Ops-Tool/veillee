@@ -324,7 +324,8 @@ function plus() {
       el('span', { style: '--k:' + k }, ico(I[i], 28)),
       t,
     );
-  const T = !!api.tool,
+  const pv = !!r.private,
+    T = !!api.tool && !pv,
     grp = r.is_group && r.reads[ai],
     hum = r.is_group || !bots.has(other(r)),
     paste = () =>
@@ -349,16 +350,16 @@ function plus() {
       it('ph', 'Caméra', '#5b6470', () => $('fcam').click()),
       hum && it('lo', 'Lieu', '#0e8a5f', placeUI),
       it('fi', 'Fichier', '#1583b0', () => $('file').click()),
-      hum && api.event && it('ev', 'Événement', '#c2273a', eventUI),
-      hum && api.poll && it('po', 'Sondage', '#b36b00', pollUI),
+      !pv && hum && api.event && it('ev', 'Événement', '#c2273a', eventUI),
+      !pv && hum && api.poll && it('po', 'Sondage', '#b36b00', pollUI),
       navigator.clipboard?.readText && it('li', 'Lien', '#6b4fc4', paste),
       it('wi', 'Wikipédia', '#4a4f57', () => wikiSearch($('txt').value.trim())),
       T && it('ai', 'Rédiger avec Claude', '#a8481f', writeHelp),
-      !T && aiSt.can_ask && it('ai', 'Demander Claude', '#a8481f', askAiUI),
-      hum && api.addExp && it('eu', 'Frais', '#0e7a5f', () => fraisUI(r.id)),
-      api.mkList && it('ls', 'Liste', '#1f6fd6', () => listUI(r.id)),
+      !pv && !T && aiSt.can_ask && it('ai', 'Demander Claude', '#a8481f', askAiUI),
+      !pv && hum && api.addExp && it('eu', 'Frais', '#0e7a5f', () => fraisUI(r.id)),
+      !pv && api.mkList && it('ls', 'Liste', '#1f6fd6', () => listUI(r.id)),
       r.is_group && api.mkDraw && it('gi', 'Tirage', '#c2273a', () => drawUI(r.id)),
-      api.album && it('al', 'Album', '#6b4fc4', () => albumUI(r.id)),
+      !pv && api.album && it('al', 'Album', '#6b4fc4', () => albumUI(r.id)),
       T && grp && it('ca', 'Résumé', '#a8481f', () => tool({ kind: 'summary', room: r.id }, 'Résumé')),
       T &&
         grp &&

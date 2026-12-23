@@ -9,7 +9,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "31"; // même valeur que version.txt
+const APPV = "32"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -2893,6 +2893,24 @@ body:has(#auth:not([hidden])) #tabs {
   background: #ffffff26;
   color: #fff;
 }
+#chat.pv {
+  color-scheme: dark;
+  color: var(--ink);
+}
+#chat.pv #msgs {
+  background-color: var(--bg);
+}
+#chat.pvoff #comp {
+  display: none;
+}
+#pvb {
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  margin: 0 10px calc(10px + env(safe-area-inset-bottom));
+  border-radius: 24px;
+  text-align: center;
+}
 </style><script>try{const t=JSON.parse(localStorage.look||'{}'),h=document.documentElement;if(/^#[0-9a-f]{6}$/i.test(t.c))h.style.setProperty('--mine',t.c);if(t.m==='light'||t.m==='dark')h.dataset.m=t.m;if(+t.f>=15&&+t.f<=21)h.style.setProperty('--fs',t.f+'px')}catch{}</script></head><body>
 <div id="auth" hidden><div class="hi"><img src="icon-180.png" alt=""><b>Communication</b>Vos proches, et Wikipédia en plus.</div><div class="in" id="inst" hidden style="background:var(--bg);border-radius:28px;width:min(400px,100%)"></div><form class="in"><h2 id="ah">Connexion</h2><p id="hint" style="margin:0" hidden></p><button type="button" class="go" id="gg" hidden>Continuer avec Google</button><div class="or" id="gor" hidden>ou avec un e-mail</div>
 <label class="su" hidden>Votre prénom<input id="aname" maxlength="40" autocomplete="given-name"></label>
@@ -2907,7 +2925,7 @@ body:has(#auth:not([hidden])) #tabs {
 <header class="c" hidden><button id="back" class="ic gl" aria-label="Retour"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="title" class="gl" role="button" tabindex="0"></h2><div id="calls" class="gl" hidden><button id="ca" class="ic" aria-label="Appel audio"><svg width="23" height="23" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></button><button id="cv" class="ic" aria-label="Appel vidéo"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M3 6h12v12H3zM15 10.500l6-3.500v10l-6-3.500"/></svg></button></div></header>
 <div id="msgs" class="c" hidden></div><button id="sum" class="gl" hidden></button><button id="glv" class="gl" hidden></button>
 <button id="down" class="ic gl" aria-label="Aller au dernier message" hidden><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
-<div id="foot"><div id="typing" class="c" hidden aria-live="polite"></div><div id="ctx" class="gl" hidden></div><div id="rec" class="gl" hidden><button class="ic" id="recno" aria-label="Annuler le vocal"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button><span>0:00</span><button id="rectx" aria-label="Écrire ce que je dis au lieu d’envoyer le vocal"><b>Aa</b> Texte</button><button class="ic" id="recok" aria-label="Envoyer le vocal"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+<div id="foot"><div id="typing" class="c" hidden aria-live="polite"></div><div id="ctx" class="gl" hidden></div><div id="pvb" class="gl" hidden role="status"></div><div id="rec" class="gl" hidden><button class="ic" id="recno" aria-label="Annuler le vocal"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button><span>0:00</span><button id="rectx" aria-label="Écrire ce que je dis au lieu d’envoyer le vocal"><b>Aa</b> Texte</button><button class="ic" id="recok" aria-label="Envoyer le vocal"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
 <form id="comp" class="c" hidden><button type="button" id="wk" class="ic gl" aria-label="Plus d’options" aria-haspopup="menu"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><div class="pill gl"><textarea id="txt" rows="1" maxlength="4000" placeholder="Message" aria-label="Message"></textarea><button type="button" id="wr" class="ic" aria-label="Aide à l’écriture avec Claude" hidden><svg width="23" height="23" viewBox="0 0 24 24"><path d="M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l.8 2.200 2.200.8-2.200.8L19 21l-.8-2.200L16 18l2.200-.8z"/></svg></button><button type="button" id="dic" class="ic" aria-label="Dicter le message" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button><button type="button" id="ph" hidden class="ic" aria-label="Joindre une photo, une vidéo ou un fichier"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 01-7-7l8.500-8.500a3.300 3.300 0 014.700 4.700L9.700 17.200a1.600 1.600 0 01-2.300-2.300l7.600-7.600"/></svg></button></div><input type="file" id="file" multiple hidden><input type="file" id="fcam" accept="image/*" capture="environment" hidden><input type="file" id="fimg" accept="image/*,video/*" multiple hidden><button type="button" id="mic" class="ic gl" aria-label="Enregistrer un message vocal"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><button id="send" class="ic" aria-label="Envoyer" hidden><svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form></div></section></div>
 <div id="selb" class="gl" hidden role="toolbar" aria-label="Texte sélectionné"></div><div id="cm" hidden role="dialog" aria-modal="true" aria-label="Options du message"></div><div id="sv" class="ov" hidden></div><div id="abm" class="ov" hidden role="dialog" aria-label="Album"></div><div id="mv" class="ov" hidden></div><div id="call" class="ov" hidden></div>
 <dialog id="dlg" autofocus tabindex="-1"><button id="dx" class="ic" aria-label="Fermer"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="in" id="box"></div></dialog>
@@ -3088,9 +3106,9 @@ let bots = new Set(),
   more = false;
 const nm = (id) => (id === me ? T('Vous') : people[id] || T('Quelqu’un'));
 const other = (r) => Object.keys(r.reads).find((i) => i !== me);
-const rn = (r) => (r.is_group ? r.name : nm(other(r)));
+const rn = (r) => (r.is_group ? r.name : (r.private ? '🔒 ' : '') + nm(other(r)));
 const hue = (s) => ([...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7) * 137) % 360;
-const av = (s, g, id) =>
+const av = (n, g, id, s = n.replace(/^🔒 /u, '')) =>
   el(
     'span',
     { className: 'av' + (g ? ' g' : ''), style: `background:hsl(${hue(s)} 48% 40%)`, ariaHidden: 'true' },
@@ -3781,8 +3799,8 @@ function shareUI(t) {
       ),
   );
 }
-function rich(s) {
-  const lk = linkOf(s);
+function rich(s, plain) {
+  const lk = !plain && linkOf(s);
   if (lk) {
     const rest = s.replace(lk.u, '').trim();
     return el('div', {}, rest ? rich(rest) : '', linkCard(lk));
@@ -4756,6 +4774,7 @@ const trOf = (m, r) => {
 };
 const lastRx = () => msgs.findLast((m) => m.sender !== me && m.body && !m.polls)?.id;
 function trView(m, r) {
+  if (m.pv) return m.body ? rich(m.body, true) : '';
   if (m.body && sysT.test(m.body)) return rich(T(m.body).replace(/\n*À savoir/, '\n\nÀ savoir'));
   const t = trOf(m, r);
   if (!m.body) return t ? el('p', { className: 'sx' }, '🌐 ' + t) : '';
@@ -5072,7 +5091,7 @@ function drawMsgs(stick) {
             el('span', {}, sum(m.quote)),
           ),
         m.file_path && fileView(m),
-        kind(m) === 'audio' && voiceText(m),
+        kind(m) === 'audio' && !m.pv && voiceText(m),
         r.is_group &&
           first &&
           m.sender !== me &&
@@ -5825,6 +5844,7 @@ function fileView(m) {
   );
   get.then(() => {
     if (ready[p]) a.href = ready[p];
+    if (m.pv) a.download = m.file_name || 'fichier';
   });
   return a;
 }
@@ -6040,7 +6060,14 @@ $('title').onclick = () => {
   const wl = el(
     'div',
     { style: 'display:grid;gap:12px' },
-    api.roomLang &&
+    r.private && el('button', { className: 'alt', onclick: () => pvCheck(r) }, 'Vérifier le chiffrement'),
+    !r.private &&
+      !r.is_group &&
+      !bots.has(other(r)) &&
+      api.mkPriv &&
+      el('button', { className: 'alt', onclick: () => pvStart(other(r)) }, '🔒 Conversation privée'),
+    !r.private &&
+      api.roomLang &&
       api.outils &&
       el(
         'label',
@@ -6080,7 +6107,7 @@ $('title').onclick = () => {
             .join(', ') +
           '. Vos messages passent donc par Claude.',
       ),
-    api.album && el('button', { className: 'alt', onclick: () => albumUI(r.id) }, 'Album'),
+    !r.private && api.album && el('button', { className: 'alt', onclick: () => albumUI(r.id) }, 'Album'),
     el('button', { className: 'alt', onclick: () => wallUI(r.id) }, 'Fond d’écran'),
   );
   if (!r.is_group) {
@@ -7915,6 +7942,7 @@ function drawPeople() {
       { className: 'gp' },
       set(ADD, 'Inviter un proche', invite),
       set(GR, 'Nouveau groupe', newGroup),
+      ...(api.mkPriv ? [set(LOCK, 'Conversation privée', pvNew)] : []),
     ),
     el('p', { className: 'gh' }, l.length + (l.length > 1 ? ' contacts' : ' contact')),
     ...l.map((u) =>
@@ -8353,6 +8381,7 @@ function settings() {
       ...G(
         '',
         set(ADD, 'Inviter un proche', invite),
+        api.mkPriv && set(LOCK, 'Conversations privées', pvSettings),
         !aiSt.on && aiSt.can_ask && set(I.ai, 'Demander l’accès à Claude', askAiUI),
         api.pass && set('M7 11h10v9H7zM9 11V8a3 3 0 016 0v3', 'Changer mon mot de passe', passUI),
       ),
@@ -8679,12 +8708,12 @@ function menu(m) {
         .catch(oops);
   const it = (i, t, f, red) =>
       el('li', {}, el('button', { className: red ? 'err' : '', onclick: ok(f) }, ico(I[i], 23), t)),
-    aiRoom = api.tool && ai && rooms.find((r) => !r.is_group && r.reads[ai]);
+    aiRoom = !m.pv && api.tool && ai && rooms.find((r) => !r.is_group && r.reads[ai]);
   const ul = el(
     'ul',
     { className: 'gl' },
     it('re', 'Répondre', () => reply(m)),
-    !m.polls && !m.expenses && it('fw', 'Transférer', () => forward(m)),
+    !m.polls && !m.expenses && !m.lock && it('fw', 'Transférer', () => forward(m)),
     m.body &&
       it('cp', 'Copier', () =>
         navigator.clipboard
@@ -8694,9 +8723,11 @@ function menu(m) {
       ),
     m.body &&
       !m.polls &&
+      !m.lock &&
       m.body.length < 60 &&
       it('wi', 'Wikipédia', () => wikiSearch(selClean(m.body.replace(/https?:\/\/\S+/g, ' ')).slice(0, 200))),
     api.keep &&
+      !m.pv &&
       !m.expires_at &&
       it('al', m.keeps ? 'Retirer de l’album' : 'Garder dans l’album', () => {
         const was = !!m.keeps;
@@ -8712,6 +8743,7 @@ function menu(m) {
       m.body &&
       !m.polls &&
       !m.expenses &&
+      !m.lock &&
       Date.now() - new Date(m.created_at) < 15 * 6e4 &&
       it('ed', 'Modifier', () => {
         setCtx({ ed: true, m });
@@ -8743,11 +8775,13 @@ function menu(m) {
               it('st', m.star ? 'Retirer des importants' : 'Marquer important', () =>
                 api.star(m.id, !m.star).then(loadMsgs).catch(oops),
               ),
-              api.tool && m.body ? it('tr', 'Traduire', () => translate(m)) : '',
-              api.tool && (m.image_path || /^(yt|sp)$/.test(linkOf(m.body || '')?.k))
+              api.tool && !m.pv && m.body ? it('tr', 'Traduire', () => translate(m)) : '',
+              api.tool && !m.pv && (m.image_path || /^(yt|sp)$/.test(linkOf(m.body || '')?.k))
                 ? it('im', 'Lire l’image avec Claude', () => tool({ kind: 'photo', message: m.id }, 'Image'))
                 : '',
-              api.tool && (m.body || m.image_path) ? it('ca', 'Extraire les dates', () => dates(m)) : '',
+              api.tool && !m.pv && (m.body || m.image_path)
+                ? it('ca', 'Extraire les dates', () => dates(m))
+                : '',
               it('nf', 'Infos', () => infos(m)),
             );
             place();
@@ -8860,7 +8894,7 @@ function selOff(clear) {
   }
 }
 function selPlace() {
-  $('selcl').hidden = !api.tool;
+  $('selcl').hidden = !api.tool || !!selM?.pv;
   const s = selNow(),
     B = $('selb');
   if (!s || !selM) return;
@@ -9093,7 +9127,7 @@ async function reportsUI() {
     el('h2', {}, 'Problèmes signalés'),
     ...(l.length
       ? l.map((q) => {
-          const r = rooms.find((r) => !r.is_group && r.reads[q.u]),
+          const r = rooms.find((r) => !r.is_group && !r.private && r.reads[q.u]),
             i = q.info || {};
           return el(
             'div',
@@ -9415,6 +9449,7 @@ function voiceUI(m) {
 }
 // Après l'envoi d'un vocal, si l'option est activée
 async function autoVoice(room, claude) {
+  if (isPv(room)) return;
   if (!api.say2 || !window.Worker || !VOX)
     return (
       claude && toast('Claude ne peut pas écouter un vocal. Touchez les barres dans le champ pour dicter.')
@@ -9911,7 +9946,8 @@ function plus() {
       el('span', { style: '--k:' + k }, ico(I[i], 28)),
       t,
     );
-  const T = !!api.tool,
+  const pv = !!r.private,
+    T = !!api.tool && !pv,
     grp = r.is_group && r.reads[ai],
     hum = r.is_group || !bots.has(other(r)),
     paste = () =>
@@ -9936,16 +9972,16 @@ function plus() {
       it('ph', 'Caméra', '#5b6470', () => $('fcam').click()),
       hum && it('lo', 'Lieu', '#0e8a5f', placeUI),
       it('fi', 'Fichier', '#1583b0', () => $('file').click()),
-      hum && api.event && it('ev', 'Événement', '#c2273a', eventUI),
-      hum && api.poll && it('po', 'Sondage', '#b36b00', pollUI),
+      !pv && hum && api.event && it('ev', 'Événement', '#c2273a', eventUI),
+      !pv && hum && api.poll && it('po', 'Sondage', '#b36b00', pollUI),
       navigator.clipboard?.readText && it('li', 'Lien', '#6b4fc4', paste),
       it('wi', 'Wikipédia', '#4a4f57', () => wikiSearch($('txt').value.trim())),
       T && it('ai', 'Rédiger avec Claude', '#a8481f', writeHelp),
-      !T && aiSt.can_ask && it('ai', 'Demander Claude', '#a8481f', askAiUI),
-      hum && api.addExp && it('eu', 'Frais', '#0e7a5f', () => fraisUI(r.id)),
-      api.mkList && it('ls', 'Liste', '#1f6fd6', () => listUI(r.id)),
+      !pv && !T && aiSt.can_ask && it('ai', 'Demander Claude', '#a8481f', askAiUI),
+      !pv && hum && api.addExp && it('eu', 'Frais', '#0e7a5f', () => fraisUI(r.id)),
+      !pv && api.mkList && it('ls', 'Liste', '#1f6fd6', () => listUI(r.id)),
       r.is_group && api.mkDraw && it('gi', 'Tirage', '#c2273a', () => drawUI(r.id)),
-      api.album && it('al', 'Album', '#6b4fc4', () => albumUI(r.id)),
+      !pv && api.album && it('al', 'Album', '#6b4fc4', () => albumUI(r.id)),
       T && grp && it('ca', 'Résumé', '#a8481f', () => tool({ kind: 'summary', room: r.id }, 'Résumé')),
       T &&
         grp &&
@@ -10151,11 +10187,12 @@ function head() {
         'span',
         {},
         rn(r),
-        (r.is_group || r.ttl || online) &&
+        (r.is_group || r.ttl || online || r.private) &&
           el(
             'small',
             {},
             (online ? 'en ligne ' : '') +
+              (r.private ? 'privée ' : '') +
               (r.ttl ? '⏱ éphémères ' : '') +
               (r.is_group ? (r.ttl ? '· ' : '') + Object.keys(r.reads).map(nm).join(', ') : ''),
           ),
@@ -10169,6 +10206,7 @@ function head() {
         ? !api.gStart || Object.keys(r.reads).filter((u) => !bots.has(u)).length < 2
         : bots.has(other(r)));
   gLive();
+  pvBar();
 }
 async function open(id) {
   if (mr) {
@@ -10230,7 +10268,7 @@ async function open(id) {
     oops(e);
   }
   try {
-    if (!localStorage.tip) {
+    if (!localStorage.tip && !isPv(id)) {
       localStorage.tip = 1;
       toast('Appui long : options. Glissez à droite : répondre. Double appui : ❤️');
     }
@@ -10361,7 +10399,11 @@ async function post(room, m, fw) {
     await loadRooms();
     return true;
   } catch (e) {
-    e?.code === '42501' ? toast('Vous ne pouvez pas écrire à cette personne.') : oops(e);
+    e?.pv
+      ? (toast(e.pv), pvBar())
+      : e?.code === '42501'
+        ? toast('Vous ne pouvez pas écrire à cette personne.')
+        : oops(e);
     return false;
   }
 }
@@ -10404,7 +10446,7 @@ const size = () => {
   const k = !!t.value.trim();
   $('send').hidden = !k && !NOMIC;
   $('mic').hidden = k || NOMIC;
-  $('wr').hidden = !k || !api?.tool;
+  $('wr').hidden = !k || !api?.tool || isPv(cur);
   if (cur && !ctx?.ed) drafts[cur] = t.value;
 };
 let lt = 0;
@@ -10586,6 +10628,9 @@ $('new').onclick = async () => {
   show(
     el('h2', {}, 'Nouvelle conversation'),
     el('button', { className: 'ln', onclick: invite }, ico('M12 5v14M5 12h14'), 'Inviter un proche'),
+    hum.length > 0 &&
+      api.mkPriv &&
+      el('button', { className: 'ln', onclick: pvNew }, ico(LOCK), 'Conversation privée'),
     hum.length > 0 &&
       el(
         'button',
@@ -10838,6 +10883,10 @@ function real(sb) {
     beat: async (v) => ok(await sb.rpc('beat', { on_screen: v })),
     pushLog: async () => ok(await sb.rpc('my_push_log')),
     testPush: async () => ok(await sb.functions.invoke('push', { body: { action: 'test' } })),
+    myKey: async () => ok(await sb.rpc('my_key')),
+    setKey: async (kid_, pub_, box_) => ok(await sb.rpc('set_key', { kid_, pub_, box_ })),
+    roomKeys: async (r) => ok(await sb.rpc('room_keys', { r })),
+    mkPriv: async (o) => ok(await sb.rpc('create_private', { o })),
     create: async (n, o, g) => ok(await sb.rpc('create_room', { room_name: n, others: o, grp: g })),
     read: async (r) => ok(await sb.rpc('mark_read', { r })),
     join: (r, cb) => {
@@ -10880,6 +10929,638 @@ function real(sb) {
       });
     },
   };
+}
+// ---------- Conversations privées à deux : chiffrées sur le téléphone, illisibles pour le serveur ----------
+// Clé d'une personne : paire ECDH P-256. La clé privée reste sur l'appareil ; une copie enfermée par le code de secours est gardée sur le serveur.
+// Message : « e1:clé expéditeur:clé destinataire:base64(iv + AES-256-GCM) ». Le salon et l'expéditeur sont authentifiés avec le texte.
+const PV_EC = { name: 'ECDH', namedCurve: 'P-256' },
+  PV_AB = '0123456789ABCDEFGHJKMNPQRSTVWXYZ',
+  pvTe = new TextEncoder(),
+  pvSha = async (n, b) => new Uint8Array(await crypto.subtle.digest(n, b)),
+  pvB64 = (u) => {
+    let s = '';
+    for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192));
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  },
+  pvKid = async (pub) => pvB64(await pvSha('SHA-256', raw(pub))).slice(0, 10),
+  pvErr = (t) => Object.assign(Error(t), { pv: t });
+// Petit rangement local (IndexedDB)
+const pvDb = (f) =>
+  new Promise((y, n) => {
+    const o = indexedDB.open('communication-prive', 1);
+    o.onupgradeneeded = () => o.result.createObjectStore('k');
+    o.onerror = () => n(o.error);
+    o.onsuccess = () => {
+      const t = o.result.transaction('k', 'readwrite'),
+        q = f(t.objectStore('k'));
+      t.oncomplete = () => {
+        o.result.close();
+        y(q.result);
+      };
+      t.onerror = t.onabort = () => n(t.error);
+    };
+  });
+const pvGet = (k) => pvDb((s) => s.get(k)),
+  pvPut = (k, v) => pvDb((s) => s.put(v, k));
+async function pvNewKey() {
+  const k = await crypto.subtle.generateKey(PV_EC, true, ['deriveBits']),
+    pub = pvB64(new Uint8Array(await crypto.subtle.exportKey('raw', k.publicKey)));
+  return {
+    kid: await pvKid(pub),
+    pub,
+    sec: pvB64(new Uint8Array(await crypto.subtle.exportKey('pkcs8', k.privateKey))),
+  };
+}
+async function pvShared(sec, pub, room) {
+  const a = await crypto.subtle.importKey('pkcs8', raw(sec), PV_EC, false, ['deriveBits']),
+    b = await crypto.subtle.importKey('raw', raw(pub), PV_EC, false, []),
+    bits = await crypto.subtle.deriveBits({ name: 'ECDH', public: b }, a, 256),
+    h = await crypto.subtle.importKey('raw', bits, 'HKDF', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'HKDF', hash: 'SHA-256', salt: pvTe.encode(room), info: pvTe.encode('communication-prive-1') },
+    h,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt'],
+  );
+}
+async function pvEnc(key, data, aad) {
+  const iv = crypto.getRandomValues(new Uint8Array(12)),
+    c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: aad }, key, data)),
+    o = new Uint8Array(12 + c.length);
+  o.set(iv);
+  o.set(c, 12);
+  return o;
+}
+const pvDec = async (key, b, aad) =>
+  new Uint8Array(
+    await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: b.subarray(0, 12), additionalData: aad },
+      key,
+      b.subarray(12),
+    ),
+  );
+const pvAad = (room, from) => pvTe.encode(room + '|' + from);
+// Code de secours : 24 caractères tirés au hasard (120 bits), donc impossible à deviner pour le serveur
+const pvCode = () => [...crypto.getRandomValues(new Uint8Array(24))].map((x) => PV_AB[x & 31]).join(''),
+  pvClean = (t) =>
+    t
+      .toUpperCase()
+      .replace(/O/g, '0')
+      .replace(/[IL]/g, '1')
+      .replace(/[^0-9A-Z]/g, ''),
+  pvShow = (c) => c.match(/.{4}/g).join('-');
+async function pvBoxKey(code, uid) {
+  const h = await crypto.subtle.importKey('raw', pvTe.encode(code), 'HKDF', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'HKDF', hash: 'SHA-256', salt: pvTe.encode(uid), info: pvTe.encode('communication-secours-1') },
+    h,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt'],
+  );
+}
+const pvLock = async (sec, code, uid) =>
+  pvB64(await pvEnc(await pvBoxKey(code, uid), raw(sec), pvTe.encode('secours')));
+async function pvUnlock(box, pub, code, uid) {
+  const sec = pvB64(await pvDec(await pvBoxKey(code, uid), raw(box), pvTe.encode('secours'))),
+    k = await crypto.subtle.importKey('pkcs8', raw(sec), PV_EC, true, ['deriveBits']),
+    j = await crypto.subtle.exportKey('jwk', k),
+    p = raw(pub);
+  if (j.x !== pvB64(p.slice(1, 33)) || j.y !== pvB64(p.slice(33))) throw Error('clé');
+  return sec;
+}
+// État : mes clés sur cet appareil, ma clé sur le serveur, clés acceptées de mes contacts
+const PV = {
+  mine: {},
+  srv: undefined,
+  rooms: new Map(),
+  keys: {},
+  ok: {},
+  sk: new Map(),
+  seen: new Map(),
+  files: {},
+  urls: {},
+};
+let pvReady = null;
+const pvInit = (again) =>
+  (pvReady =
+    (!again && pvReady) ||
+    (async () => {
+      PV.mine = (await pvGet('moi:' + me).catch(() => null)) || {};
+      PV.srv = (await PV.api.myKey()) || null;
+      PV.seen.clear();
+    })().catch((e) => {
+      pvReady = null;
+      throw e;
+    }));
+const pvState = () => (PV.srv === null ? 'none' : PV.srv && PV.mine[PV.srv.kid] ? 'ok' : 'locked');
+// Clés du salon. La première clé vue d'un contact est acceptée ; une clé différente ensuite doit être confirmée.
+async function pvKeys(room, force) {
+  const c = PV.keys[room];
+  if (c && !force && Date.now() - c.at < 60e3) return c;
+  const u = PV.rooms.get(room),
+    l = [];
+  for (const k of await PV.api.roomKeys(room)) if (k.kid === (await pvKid(k.pub))) l.push(k);
+  const his = l.filter((k) => k.u === u),
+    id = 'ok:' + me + ':' + u;
+  let ok = PV.ok[u] || (await pvGet(id).catch(() => null));
+  if (!ok && his.length) await pvPut(id, (ok = his.map((k) => k.pub)));
+  PV.ok[u] = ok || null;
+  const last = his.at(-1);
+  return (PV.keys[room] = { at: Date.now(), his, last, fresh: !!last && !(ok || []).includes(last.pub) });
+}
+async function pvTrust(room) {
+  const c = await pvKeys(room, true),
+    u = PV.rooms.get(room);
+  PV.ok[u] = c.his.map((k) => k.pub);
+  await pvPut('ok:' + me + ':' + u, PV.ok[u]);
+  PV.seen.clear();
+  await pvKeys(room, true);
+}
+async function pvSk(room, kid, pub) {
+  const i = room + kid + pub;
+  if (!PV.sk.has(i)) PV.sk.set(i, await pvShared(PV.mine[kid].sec, pub, room));
+  return PV.sk.get(i);
+}
+async function pvSeal(room, o) {
+  await pvInit();
+  if (pvState() !== 'ok') throw pvErr('Activez d’abord les conversations privées sur ce téléphone.');
+  const c = await pvKeys(room);
+  if (!c.last) throw pvErr('Votre contact doit d’abord ouvrir cette conversation.');
+  if (c.fresh) throw pvErr('La clé de votre contact a changé. Vérifiez-la avant d’écrire.');
+  const k = await pvSk(room, PV.srv.kid, c.last.pub),
+    t = await pvEnc(k, pvTe.encode(JSON.stringify(o)), pvAad(room, me));
+  return `e1:${PV.srv.kid}:${c.last.kid}:${pvB64(t)}`;
+}
+const PV_TXT = {
+  'e0:new': '🔒 Conversation privée créée',
+  'e0:ready': '🔒 Conversations privées activées',
+  locked: '🔒 Message chiffré. Votre code de secours est nécessaire pour le lire.',
+  fresh: '🔒 Message chiffré avec une nouvelle clé, à vérifier.',
+  old: '🔒 Message illisible ici : il a été chiffré avec une autre clé.',
+};
+async function pvUnseal(room, from, body) {
+  const [, a, b, t] = body.split(':'),
+    mi = from === me,
+    my = mi ? a : b,
+    his = mi ? b : a;
+  if (!PV.mine[my]) throw Error(PV.srv?.kid === my || pvState() === 'locked' ? 'locked' : 'old');
+  let c = await pvKeys(room),
+    k = c.his.find((x) => x.kid === his);
+  if (!k) {
+    c = await pvKeys(room, true);
+    k = c.his.find((x) => x.kid === his);
+  }
+  if (!k) throw Error('old');
+  if (!(PV.ok[PV.rooms.get(room)] || []).includes(k.pub)) throw Error('fresh');
+  return JSON.parse(
+    new TextDecoder().decode(await pvDec(await pvSk(room, my, k.pub), raw(t), pvAad(room, from))),
+  );
+}
+async function pvOpen(m) {
+  if (!m || !PV.rooms.has(m.room_id)) return m;
+  const n = { ...m, pv: true },
+    b = String(m.body || ''),
+    id = m.room_id + m.sender + b;
+  if (b.startsWith('e0:')) return Object.assign(n, { body: T(PV_TXT[b] || '🔒'), lock: true });
+  try {
+    await pvInit();
+    let p = PV.seen.get(id);
+    if (!p) {
+      p = await pvUnseal(m.room_id, m.sender, b);
+      if (PV.seen.size > 3000) PV.seen.clear();
+      PV.seen.set(id, p);
+    }
+    n.body = typeof p.b === 'string' ? p.b.slice(0, 4000) : null;
+    n.wiki = p.w && typeof p.w === 'object' ? p.w : null;
+    n.forwarded = !!p.fw;
+    n.file_path = n.file_type = null;
+    const f = p.f;
+    if (f && m.file_path) {
+      PV.files[m.file_path] = f;
+      if (f.i) n.image_path = m.file_path;
+      else
+        Object.assign(n, {
+          file_path: m.file_path,
+          file_name: String(f.n || '').slice(0, 160),
+          file_type: String(f.t || 'application/octet-stream'),
+          wave: /^[0-9a-z]{8,80}$/.test(f.w || '') ? f.w : null,
+        });
+    }
+  } catch (e) {
+    n.body = T(PV_TXT[PV_TXT[e.message] ? e.message : 'old']);
+    n.lock = true;
+    n.file_path = null;
+  }
+  return n;
+}
+// Fichiers : chiffrés avec leur propre clé, envoyée dans le message
+const PV_SAFE = /^(image\/(jpeg|png|gif|webp|heic)|audio\/[\w.+-]+|video\/[\w.+-]+|application\/pdf)$/;
+const pvFile = (p) =>
+  (PV.urls[p] ??= (async () => {
+    const f = PV.files[p],
+      r = await fetch(await PV.api.file(p));
+    if (!r.ok) throw Error('fichier');
+    const k = await crypto.subtle.importKey('raw', raw(f.k), 'AES-GCM', false, ['decrypt']),
+      d = await pvDec(k, new Uint8Array(await r.arrayBuffer()), pvTe.encode('fichier'));
+    return URL.createObjectURL(new Blob([d], { type: PV_SAFE.test(f.t) ? f.t : 'application/octet-stream' }));
+  })().catch((e) => {
+    delete PV.urls[p];
+    throw e;
+  }));
+const isPv = (r) => PV.rooms.has(r);
+// Enveloppe l'accès aux données : le reste de l'app lit et écrit comme d'habitude
+function prive(a) {
+  if (!a.myKey || !window.crypto?.subtle || !window.indexedDB) return a;
+  const o = (PV.api = { ...a });
+  Object.assign(a, {
+    rooms: async () => {
+      const l = await o.rooms();
+      PV.rooms = new Map(l.filter((r) => r.private).map((r) => [r.id, other(r)]));
+      return Promise.all(l.map(async (r) => (r.private ? { ...r, last: await pvOpen(r.last) } : r)));
+    },
+    msgs: async (r, b) => {
+      const l = await o.msgs(r, b);
+      if (!isPv(r)) return l;
+      return Promise.all(
+        l.map(async (m) => {
+          const n = await pvOpen(m);
+          if (m.quote) n.quote = await pvOpen(m.quote);
+          return n;
+        }),
+      );
+    },
+    stars: async () => Promise.all((await o.stars()).map(pvOpen)),
+    send: async (r, m) => {
+      if (!isPv(r)) return o.send(r, m);
+      const p = {},
+        row = {},
+        at = m.image_path || m.file_path;
+      if (m.body) p.b = m.body;
+      if (m.wiki) p.w = m.wiki;
+      if (m.forwarded) p.fw = 1;
+      if (at) {
+        const f = PV.files[at];
+        if (!f) throw pvErr('Ce fichier n’a pas pu être chiffré.');
+        p.f = { ...f, ...(m.image_path ? { i: 1 } : { n: m.file_name, t: m.file_type, w: m.wave }) };
+        Object.assign(row, { file_path: at, file_type: 'application/octet-stream' });
+      }
+      if (m.reply_to) row.reply_to = m.reply_to;
+      row.body = await pvSeal(r, p);
+      return o.send(r, row);
+    },
+    edit: async (id, t) => o.edit(id, isPv(cur) ? await pvSeal(cur, { b: t }) : t),
+    put: async (r, b, x) => {
+      if (!isPv(r)) return o.put(r, b, x);
+      const k = crypto.getRandomValues(new Uint8Array(32)),
+        key = await crypto.subtle.importKey('raw', k, 'AES-GCM', false, ['encrypt']),
+        c = await pvEnc(key, new Uint8Array(await b.arrayBuffer()), pvTe.encode('fichier')),
+        p = await o.put(r, new Blob([c], { type: 'application/octet-stream' }), 'bin');
+      PV.files[p] = { k: pvB64(k), t: b.type || 'application/octet-stream' };
+      return p;
+    },
+    upload: async (r, b) => (isPv(r) ? a.put(r, b, 'bin') : o.upload(r, b)),
+    img: async (p) => (PV.files[p] ? pvFile(p) : o.img(p)),
+    file: async (p, d) => (PV.files[p] ? pvFile(p) : o.file(p, d)),
+  });
+  // Appels : la mise en relation est chiffrée elle aussi, pour que personne ne puisse s'intercaler
+  if (o.signal && o.pull) {
+    a.signal = async (c, d) => o.signal(c, isPv(call?.room) ? { e: await pvSeal(call.room, d) } : d);
+    a.pull = async (c, i) => {
+      const [s, l] = await o.pull(c, i),
+        r = call?.room;
+      if (!isPv(r)) return [s, l];
+      await pvInit();
+      const k = [];
+      for (const m of l)
+        try {
+          k.push({ ...m, data: await pvUnseal(r, m.sender, String(m.data?.e || '')) });
+        } catch (e) {
+          console.error(e);
+          k.push({ ...m, data: {} });
+        }
+      return [s, k];
+    };
+  }
+  if (o.bye)
+    a.bye = async () => {
+      await pvDb((s) => s.clear()).catch(() => {});
+      return o.bye();
+    };
+  return a;
+}
+// ---------- Écrans ----------
+const LOCK = 'M7 11h10v9H7zM9 11V8a3 3 0 016 0v3',
+  pvP = (t) => el('p', { style: 'margin:0' }, t);
+// Crée la clé, montre le code de secours, et n'enregistre qu'après vérification
+async function pvActivate(again) {
+  const k = again === 'code' ? { kid: PV.srv.kid, ...PV.mine[PV.srv.kid] } : await pvNewKey(),
+    code = pvCode(),
+    end = pvShow(code).slice(-4),
+    i = el('input', {
+      autocapitalize: 'characters',
+      autocomplete: 'off',
+      maxLength: 9,
+      ariaLabel: 'Quatre derniers caractères',
+      placeholder: '····',
+    });
+  return new Promise((done) => {
+    let good = false;
+    $('dlg').addEventListener('close', () => done(good), { once: true });
+    show(
+      el('h2', {}, 'Votre code de secours'),
+      pvP(
+        'Il ouvre vos conversations privées sur un nouveau téléphone. Sans lui, elles seraient perdues : personne ne peut le retrouver, même pas la personne qui gère l’app.',
+      ),
+      el(
+        'div',
+        { className: 'code brut', style: 'font-size:19px' },
+        brut(pvShow(code).slice(0, 14)),
+        el('br'),
+        pvShow(code).slice(15),
+      ),
+      el(
+        'button',
+        {
+          className: 'alt',
+          onclick: () =>
+            navigator.clipboard
+              .writeText(pvShow(code))
+              .then(() => toast('Code copié'))
+              .catch(() => toast('Copie impossible')),
+        },
+        'Copier le code',
+      ),
+      pvP(
+        'Gardez-le dans votre app Mots de passe ou sur papier. Puis recopiez ses quatre derniers caractères :',
+      ),
+      i,
+      el(
+        'button',
+        {
+          className: 'go',
+          onclick: async (e) => {
+            if (pvClean(i.value).slice(-4) !== end)
+              return toast('Ce ne sont pas les quatre derniers caractères.');
+            e.target.disabled = true;
+            try {
+              const m = { ...PV.mine, [k.kid]: { pub: k.pub, sec: k.sec } };
+              await pvPut('moi:' + me, m);
+              await PV.api.setKey(k.kid, k.pub, await pvLock(k.sec, code, me));
+              navigator.storage?.persist?.().catch?.(() => {});
+              PV.keys = {};
+              await pvInit(true);
+              good = true;
+              close();
+              toast(again === 'code' ? 'Nouveau code enregistré' : 'Conversations privées activées');
+              refresh();
+              pvBar();
+            } catch (x) {
+              e.target.disabled = false;
+              oops(x);
+            }
+          },
+        },
+        'J’ai gardé mon code',
+      ),
+    );
+  });
+}
+function pvEnter() {
+  const i = el('input', {
+    autocapitalize: 'characters',
+    autocomplete: 'off',
+    spellcheck: false,
+    ariaLabel: 'Code de secours',
+    placeholder: 'XXXX-XXXX-XXXX-XXXX-XXXX-XXXX',
+  });
+  return new Promise((done) => {
+    let good = false;
+    $('dlg').addEventListener('close', () => done(good), { once: true });
+    show(
+      el('h2', {}, 'Code de secours'),
+      pvP(
+        'Saisissez les 24 caractères reçus à l’activation. Votre téléphone pourra alors lire vos conversations privées.',
+      ),
+      i,
+      el(
+        'button',
+        {
+          className: 'go',
+          onclick: async (e) => {
+            const c = pvClean(i.value);
+            if (c.length !== 24) return toast('Le code contient 24 caractères.');
+            e.target.disabled = true;
+            let sec;
+            try {
+              sec = await pvUnlock(PV.srv.box, PV.srv.pub, c, me);
+            } catch {
+              e.target.disabled = false;
+              return toast('Ce code n’est pas le bon.');
+            }
+            try {
+              await pvPut('moi:' + me, { ...PV.mine, [PV.srv.kid]: { pub: PV.srv.pub, sec } });
+              await pvInit(true);
+              good = true;
+              close();
+              toast('Conversations privées ouvertes sur ce téléphone');
+              refresh();
+              pvBar();
+            } catch (x) {
+              e.target.disabled = false;
+              oops(x);
+            }
+          },
+        },
+        'Ouvrir',
+      ),
+      el(
+        'button',
+        {
+          className: 'alt err',
+          onclick: () =>
+            show(
+              el('h2', {}, 'Repartir sans l’ancien code ?'),
+              pvP(
+                'Vos anciens messages privés resteront illisibles sur ce téléphone. Vos contacts verront que votre clé a changé et devront la vérifier.',
+              ),
+              el(
+                'button',
+                {
+                  className: 'alt err',
+                  onclick: () => {
+                    close();
+                    setTimeout(() => pvActivate().then(done), 30);
+                  },
+                },
+                'Créer une nouvelle clé',
+              ),
+              el('button', { className: 'alt', onclick: close }, 'Annuler'),
+            ),
+        },
+        'J’ai perdu mon code',
+      ),
+    );
+  });
+}
+// Prépare ce téléphone ; répond vrai quand on peut continuer
+async function pvEnsure() {
+  await pvInit(true);
+  const s = pvState();
+  return s === 'ok' || (s === 'none' ? pvActivate() : pvEnter());
+}
+async function pvStart(u) {
+  try {
+    if (!(await pvEnsure())) return;
+    const id = await api.mkPriv(u);
+    close();
+    await loadRooms();
+    open(id);
+  } catch (e) {
+    /blocked/.test(e?.message) ? toast('Cette personne est bloquée.') : oops(e);
+  }
+}
+function pvNew() {
+  const l = contacts().filter((i) => !bots.has(i));
+  if (!l.length) return toast('Invitez d’abord un proche.');
+  show(
+    el('h2', {}, 'Conversation privée'),
+    pvP(
+      'Seuls vos deux téléphones peuvent lire les messages, les photos et les vocaux. Claude, la traduction, la recherche et l’album n’y ont pas accès. Les messages s’effacent après 7 jours, un délai que vous pouvez changer.',
+    ),
+    ...l.map((i) =>
+      el('button', { className: 'ln', onclick: () => pvStart(i) }, av(people[i], false, i), people[i]),
+    ),
+  );
+}
+// Chiffres à comparer : identiques sur les deux téléphones si personne ne s'est intercalé
+async function pvDigits(room) {
+  const c = await pvKeys(room, true);
+  if (!c.last || pvState() !== 'ok') return null;
+  const h = await pvSha('SHA-512', pvTe.encode([PV.srv.pub, c.last.pub].sort().join('|')));
+  return Array.from({ length: 6 }, (_, i) =>
+    String(h.slice(i * 6, i * 6 + 6).reduce((a, x) => a * 256 + x, 0) % 1e5).padStart(5, '0'),
+  ).join(' ');
+}
+async function pvCheck(r) {
+  let d, c;
+  try {
+    await pvInit();
+    d = await pvDigits(r.id);
+    c = PV.keys[r.id];
+  } catch (e) {
+    return oops(e);
+  }
+  if (!d)
+    return toast(
+      'La vérification sera possible quand vous aurez tous les deux activé les conversations privées.',
+    );
+  const n = nm(other(r));
+  show(
+    el('h2', {}, 'Vérifier le chiffrement'),
+    c.fresh &&
+      pvP(
+        'La clé de votre contact a changé. C’est normal après la perte de son code de secours. Sinon, quelqu’un essaie peut-être de se faire passer pour cette personne.',
+      ),
+    pvP(
+      'Comparez ces chiffres avec ' +
+        n +
+        ', de vive voix ou côte à côte. S’ils sont identiques, personne ne s’est glissé entre vous.',
+    ),
+    el('div', { className: 'code', style: 'font-size:20px;line-height:1.6' }, d),
+    c.fresh &&
+      el(
+        'button',
+        {
+          className: 'go',
+          onclick: async () => {
+            try {
+              await pvTrust(r.id);
+              close();
+              await loadMsgs();
+              await loadRooms();
+              pvBar();
+            } catch (e) {
+              oops(e);
+            }
+          },
+        },
+        'Les chiffres sont identiques',
+      ),
+    el('button', { className: c.fresh ? 'alt' : 'go', onclick: close }, c.fresh ? 'Plus tard' : 'Fermer'),
+  );
+}
+function pvSettings() {
+  pvInit(true)
+    .then(() => {
+      const s = pvState();
+      show(
+        el('h2', {}, 'Conversations privées'),
+        pvP(
+          'Chiffrées de bout en bout, à deux. Le serveur voit encore qui écrit à qui, quand, et les réactions, mais aucun contenu.',
+        ),
+        s === 'ok' && pvP('✓ Activées sur ce téléphone'),
+        s === 'none' && el('button', { className: 'go', onclick: () => pvActivate() }, 'Activer'),
+        s === 'locked' &&
+          el('button', { className: 'go', onclick: () => pvEnter() }, 'Saisir mon code de secours'),
+        s === 'ok' && el('button', { className: 'go', onclick: pvNew }, 'Nouvelle conversation privée'),
+        s === 'ok' &&
+          el(
+            'button',
+            { className: 'alt', onclick: () => pvActivate('code') },
+            'Créer un nouveau code de secours',
+          ),
+      );
+    })
+    .catch(oops);
+}
+// Bandeau au-dessus du champ quand on ne peut pas encore écrire
+async function pvBar() {
+  const r = rooms.find((x) => x.id === cur),
+    C = $('chat'),
+    on = !!r?.private;
+  C.classList.toggle('pv', on);
+  if (!on) {
+    C.classList.remove('pvoff');
+    $('pvb').hidden = true;
+    return;
+  }
+  let t = '',
+    b = '',
+    f;
+  try {
+    await pvInit();
+    const s = pvState(),
+      c = await pvKeys(r.id, !PV.keys[r.id]?.last),
+      n = nm(other(r));
+    if (s === 'none') {
+      t = 'Activez les conversations privées sur ce téléphone pour lire et écrire ici.';
+      b = 'Activer';
+      f = () => pvActivate();
+    } else if (s === 'locked') {
+      t = 'Ce téléphone ne connaît pas encore votre clé.';
+      b = 'Saisir mon code de secours';
+      f = () => pvEnter();
+    } else if (!c.last) t = n + ' doit ouvrir cette conversation et l’activer. Vous pourrez ensuite écrire.';
+    else if (c.fresh) {
+      t = 'La clé de votre contact a changé.';
+      b = 'Vérifier';
+      f = () => pvCheck(r);
+    }
+  } catch (e) {
+    console.error(e);
+    t = 'Impossible de vérifier les clés. Vérifiez votre connexion.';
+    b = 'Réessayer';
+    f = pvBar;
+  }
+  if (cur !== r.id) return;
+  C.classList.toggle('pvoff', !!t);
+  $('pvb').hidden = !t;
+  $('pvb').replaceChildren(
+    el('span', {}, t),
+    ...(b ? [el('button', { className: 'go', onclick: f }, b)] : []),
+  );
 }
 // ---------- Démo ----------
 function fake() {
@@ -10945,6 +11626,7 @@ function fake() {
       status_views: [],
     },
   ];
+  const K = [];
   const N = ['Bien vu !', 'Je ne savais pas.', 'Merci, je lis ça ce soir.'];
   return {
     people: async () => P,
@@ -11241,7 +11923,7 @@ function fake() {
       }, 700);
       setTimeout(() => {
         for (const i in x.reads) if (i !== 'me') x.reads[i] = at(0);
-        M.push({ id: ++id, room_id: r, sender: u, body: N[id % 3], created_at: at(0) });
+        if (!x.private) M.push({ id: ++id, room_id: r, sender: u, body: N[id % 3], created_at: at(0) });
         $('typing').textContent = '';
         refresh();
       }, 2200);
@@ -11259,8 +11941,29 @@ function fake() {
     },
     upload: async (r, b) => URL.createObjectURL(b),
     img: async (p) => p,
+    myKey: async () => K.filter((k) => k.u === 'me').at(-1) || null,
+    setKey: async (kid, pub, box) => {
+      K.push({ u: 'me', kid, pub, box });
+    },
+    roomKeys: async () => K,
+    mkPriv: async (u) => {
+      const e = R.find((r) => r.private && r.reads[u]);
+      if (e) return e.id;
+      if (!K.some((k) => k.u === u)) K.push({ u, ...(await pvNewKey()) });
+      const i = 'p' + ++id;
+      R.push({
+        id: i,
+        is_group: false,
+        private: true,
+        ttl: 604800,
+        created_at: at(0),
+        reads: { me: at(0), [u]: at(0) },
+      });
+      M.push({ id: ++id, room_id: i, sender: 'me', body: 'e0:new', created_at: at(0) });
+      return i;
+    },
     create: async (n, o, g) => {
-      const e = !g && R.find((r) => !r.is_group && r.reads[o[0]]);
+      const e = !g && R.find((r) => !r.is_group && !r.private && r.reads[o[0]]);
       if (e) return e.id;
       const i = 'r' + ++id;
       R.push({
@@ -11458,7 +12161,7 @@ if (first)
   } catch {}
 if (DEMO) {
   $('demo').hidden = false;
-  api = fake();
+  api = prive(fake());
   start('me');
 } else {
   const s = document.createElement('script');
@@ -11468,7 +12171,7 @@ if (DEMO) {
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
       auth: { detectSessionInUrl: false, flowType: 'pkce' },
     });
-    api = real(sb);
+    api = prive(real(sb));
     out = el(
       'button',
       {

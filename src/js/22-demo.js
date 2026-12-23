@@ -62,6 +62,7 @@ function fake() {
       status_views: [],
     },
   ];
+  const K = [];
   const N = ['Bien vu !', 'Je ne savais pas.', 'Merci, je lis ça ce soir.'];
   return {
     people: async () => P,
@@ -358,7 +359,7 @@ function fake() {
       }, 700);
       setTimeout(() => {
         for (const i in x.reads) if (i !== 'me') x.reads[i] = at(0);
-        M.push({ id: ++id, room_id: r, sender: u, body: N[id % 3], created_at: at(0) });
+        if (!x.private) M.push({ id: ++id, room_id: r, sender: u, body: N[id % 3], created_at: at(0) });
         $('typing').textContent = '';
         refresh();
       }, 2200);
@@ -376,8 +377,29 @@ function fake() {
     },
     upload: async (r, b) => URL.createObjectURL(b),
     img: async (p) => p,
+    myKey: async () => K.filter((k) => k.u === 'me').at(-1) || null,
+    setKey: async (kid, pub, box) => {
+      K.push({ u: 'me', kid, pub, box });
+    },
+    roomKeys: async () => K,
+    mkPriv: async (u) => {
+      const e = R.find((r) => r.private && r.reads[u]);
+      if (e) return e.id;
+      if (!K.some((k) => k.u === u)) K.push({ u, ...(await pvNewKey()) });
+      const i = 'p' + ++id;
+      R.push({
+        id: i,
+        is_group: false,
+        private: true,
+        ttl: 604800,
+        created_at: at(0),
+        reads: { me: at(0), [u]: at(0) },
+      });
+      M.push({ id: ++id, room_id: i, sender: 'me', body: 'e0:new', created_at: at(0) });
+      return i;
+    },
     create: async (n, o, g) => {
-      const e = !g && R.find((r) => !r.is_group && r.reads[o[0]]);
+      const e = !g && R.find((r) => !r.is_group && !r.private && r.reads[o[0]]);
       if (e) return e.id;
       const i = 'r' + ++id;
       R.push({
