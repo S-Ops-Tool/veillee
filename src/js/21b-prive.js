@@ -575,10 +575,9 @@ function pvSettings() {
         s === 'none' && el('button', { className: 'go', onclick: () => pvActivate() }, 'Activer'),
         s === 'locked' &&
           el('button', { className: 'go', onclick: () => pvEnter() }, 'Saisir mon code de secours'),
-        s === 'ok' && pvMaskTog(),
         s === 'ok' &&
           pvP(
-            'Elles se masquent quand vous quittez l’app ou après une minute sans toucher l’écran. Pendant que vous lisez, une IA installée sur votre téléphone peut encore voir l’écran.',
+            'Chez vous comme chez votre contact, elles s’ouvrent par le visage, l’empreinte ou le code du téléphone, et se masquent après une minute sans toucher l’écran. Pendant la lecture, une IA installée sur le téléphone peut encore voir l’écran.',
           ),
         s === 'ok' && el('button', { className: 'go', onclick: pvNew }, 'Nouvelle conversation privée'),
         s === 'ok' &&
@@ -619,7 +618,7 @@ async function pvBar() {
       b = 'Saisir mon code de secours';
       f = () => pvEnter();
     } else if (pvHid(r.id)) {
-      t = PVM.bio ? 'Messages masqués. Une IA ne peut pas les ouvrir à votre place.' : 'Messages masqués.';
+      t = 'Messages masqués. Une IA ne peut pas les ouvrir à votre place.';
       b = 'Afficher';
       f = () => pvReveal();
     } else if (!c.last) t = n + ' doit ouvrir cette conversation et l’activer. Vous pourrez ensuite écrire.';

@@ -7,7 +7,8 @@ const pvBioReady = (async () => {
     PVM.bio = !!(await window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable?.());
   } catch {}
 })();
-const pvMaskOn = () => conf('pvm', '1') === '1',
+// Sans réglage pour le couper : chacun doit pouvoir compter sur la même protection chez l'autre
+const pvMaskOn = () => true,
   pvHid = (r) => !!r && isPv(r) && pvMaskOn() && PVM.open !== r,
   pvMasked = (m) => ({
     ...m,
@@ -22,7 +23,7 @@ const pvMaskOn = () => conf('pvm', '1') === '1',
 // Reconnaissance par le téléphone (Face ID, empreinte ou son code). Vrai seulement si elle a eu lieu.
 async function pvFace(anew) {
   await pvBioReady;
-  if (!PVM.bio) return true;
+  if (!PVM.bio) return false;
   const k = 'pvf:' + me,
     id = !anew && conf(k, ''),
     rnd = (n) => crypto.getRandomValues(new Uint8Array(n)),
@@ -95,9 +96,19 @@ const pvFaceAsk = (anew) =>
       el('button', { className: 'alt', onclick: close }, 'Annuler'),
     );
   });
+const pvNoBio = () =>
+  show(
+    el('h2', {}, 'Cet appareil ne peut pas vous reconnaître'),
+    pvP(
+      'Les conversations privées s’ouvrent seulement sur un appareil protégé par un visage, une empreinte ou un code. La règle est la même pour vous et pour votre contact.',
+    ),
+    pvP('Activez le verrouillage de l’écran dans les réglages de l’appareil, puis rouvrez Communication.'),
+    el('button', { className: 'go', onclick: close }, 'Compris'),
+  );
 async function pvMe() {
   await pvBioReady;
-  if (!PVM.bio || conf('pvf:' + me, '')) {
+  if (!PVM.bio) return (pvNoBio(), false);
+  if (conf('pvf:' + me, '')) {
     if (await pvFace()) {
       PVM.fails = 0;
       return true;
@@ -195,14 +206,3 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 for (const i of ['file', 'fcam', 'fimg']) $(i).addEventListener('click', () => (PVM.pick = Date.now()));
-const pvMaskTog = () =>
-  togg('Masquer jusqu’à ce que je sois reconnu', pvMaskOn(), async (v, i) => {
-    if (!v && !(await pvMe())) return (i.checked = true);
-    setConf('pvm', v ? '1' : '0');
-    if (v) pvHide();
-    await loadRooms();
-    if (cur) {
-      await loadMsgs();
-      pvBar();
-    }
-  });

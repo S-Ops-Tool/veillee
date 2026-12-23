@@ -9,7 +9,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "36"; // même valeur que version.txt
+const APPV = "37"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -11635,10 +11635,9 @@ function pvSettings() {
         s === 'none' && el('button', { className: 'go', onclick: () => pvActivate() }, 'Activer'),
         s === 'locked' &&
           el('button', { className: 'go', onclick: () => pvEnter() }, 'Saisir mon code de secours'),
-        s === 'ok' && pvMaskTog(),
         s === 'ok' &&
           pvP(
-            'Elles se masquent quand vous quittez l’app ou après une minute sans toucher l’écran. Pendant que vous lisez, une IA installée sur votre téléphone peut encore voir l’écran.',
+            'Chez vous comme chez votre contact, elles s’ouvrent par le visage, l’empreinte ou le code du téléphone, et se masquent après une minute sans toucher l’écran. Pendant la lecture, une IA installée sur le téléphone peut encore voir l’écran.',
           ),
         s === 'ok' && el('button', { className: 'go', onclick: pvNew }, 'Nouvelle conversation privée'),
         s === 'ok' &&
@@ -11679,7 +11678,7 @@ async function pvBar() {
       b = 'Saisir mon code de secours';
       f = () => pvEnter();
     } else if (pvHid(r.id)) {
-      t = PVM.bio ? 'Messages masqués. Une IA ne peut pas les ouvrir à votre place.' : 'Messages masqués.';
+      t = 'Messages masqués. Une IA ne peut pas les ouvrir à votre place.';
       b = 'Afficher';
       f = () => pvReveal();
     } else if (!c.last) t = n + ' doit ouvrir cette conversation et l’activer. Vous pourrez ensuite écrire.';
@@ -11949,7 +11948,8 @@ const pvBioReady = (async () => {
     PVM.bio = !!(await window.PublicKeyCredential?.isUserVerifyingPlatformAuthenticatorAvailable?.());
   } catch {}
 })();
-const pvMaskOn = () => conf('pvm', '1') === '1',
+// Sans réglage pour le couper : chacun doit pouvoir compter sur la même protection chez l'autre
+const pvMaskOn = () => true,
   pvHid = (r) => !!r && isPv(r) && pvMaskOn() && PVM.open !== r,
   pvMasked = (m) => ({
     ...m,
@@ -11964,7 +11964,7 @@ const pvMaskOn = () => conf('pvm', '1') === '1',
 // Reconnaissance par le téléphone (Face ID, empreinte ou son code). Vrai seulement si elle a eu lieu.
 async function pvFace(anew) {
   await pvBioReady;
-  if (!PVM.bio) return true;
+  if (!PVM.bio) return false;
   const k = 'pvf:' + me,
     id = !anew && conf(k, ''),
     rnd = (n) => crypto.getRandomValues(new Uint8Array(n)),
@@ -12037,9 +12037,19 @@ const pvFaceAsk = (anew) =>
       el('button', { className: 'alt', onclick: close }, 'Annuler'),
     );
   });
+const pvNoBio = () =>
+  show(
+    el('h2', {}, 'Cet appareil ne peut pas vous reconnaître'),
+    pvP(
+      'Les conversations privées s’ouvrent seulement sur un appareil protégé par un visage, une empreinte ou un code. La règle est la même pour vous et pour votre contact.',
+    ),
+    pvP('Activez le verrouillage de l’écran dans les réglages de l’appareil, puis rouvrez Communication.'),
+    el('button', { className: 'go', onclick: close }, 'Compris'),
+  );
 async function pvMe() {
   await pvBioReady;
-  if (!PVM.bio || conf('pvf:' + me, '')) {
+  if (!PVM.bio) return (pvNoBio(), false);
+  if (conf('pvf:' + me, '')) {
     if (await pvFace()) {
       PVM.fails = 0;
       return true;
@@ -12137,17 +12147,6 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 for (const i of ['file', 'fcam', 'fimg']) $(i).addEventListener('click', () => (PVM.pick = Date.now()));
-const pvMaskTog = () =>
-  togg('Masquer jusqu’à ce que je sois reconnu', pvMaskOn(), async (v, i) => {
-    if (!v && !(await pvMe())) return (i.checked = true);
-    setConf('pvm', v ? '1' : '0');
-    if (v) pvHide();
-    await loadRooms();
-    if (cur) {
-      await loadMsgs();
-      pvBar();
-    }
-  });
 // ---------- Démo ----------
 function fake() {
   const at = (m) => new Date(Date.now() - m * 6e4).toISOString();
