@@ -222,6 +222,7 @@ function real(sb) {
     },
     search: async (b) => ok(await sb.rpc('search_messages', b)),
     find: async (q) => ok(await sb.functions.invoke('find', { body: { q } })),
+    question: async (q) => ok(await sb.functions.invoke('question', { body: { q, lang: ul } })),
     savePush: async (e, p, a) => ok(await sb.rpc('save_push', { e, p, a })),
     setLangs: async (ui, knows) => ok(await sb.rpc('set_langs', { ui, knows })),
     pushHide: async (hide) => ok(await sb.rpc('push_privacy', { hide })),

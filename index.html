@@ -9,7 +9,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "37"; // même valeur que version.txt
+const APPV = "38"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -2984,6 +2984,38 @@ body:has(#auth:not([hidden])) #tabs {
   justify-self: end;
   background: color-mix(in srgb, var(--mine) 45%, transparent);
 }
+.rep {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--soft);
+  line-height: 1.45;
+}
+.rep p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.rep .li {
+  padding-left: 16px;
+  position: relative;
+}
+.rep .li::before {
+  content: '•';
+  position: absolute;
+  left: 3px;
+}
+.rep small {
+  color: var(--dim);
+}
+.reph {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: var(--mine);
+}
 </style><script>try{const t=JSON.parse(localStorage.look||'{}'),h=document.documentElement;if(/^#[0-9a-f]{6}$/i.test(t.c))h.style.setProperty('--mine',t.c);if(t.m==='light'||t.m==='dark')h.dataset.m=t.m;if(+t.f>=15&&+t.f<=21)h.style.setProperty('--fs',t.f+'px')}catch{}</script></head><body>
 <div id="auth" hidden><div class="hi"><img src="icon-180.png" alt=""><b>Communication</b>Vos proches, et Wikipédia en plus.</div><div class="in" id="inst" hidden style="background:var(--bg);border-radius:28px;width:min(400px,100%)"></div><form class="in"><h2 id="ah">Connexion</h2><p id="hint" style="margin:0" hidden></p><button type="button" class="go" id="gg" hidden>Continuer avec Google</button><div class="or" id="gor" hidden>ou avec un e-mail</div>
 <label class="su" hidden>Votre prénom<input id="aname" maxlength="40" autocomplete="given-name"></label>
@@ -5409,6 +5441,133 @@ function findOff() {
   if (tab === 'chat') for (const i of ['stat', 'tips', 'rooms', 'new']) $(i).hidden = false;
   drawRooms();
 }
+// Réponse rédigée : Claude lit les messages utiles, sauf ceux des conversations privées
+const canRep = () => !!(ai && api.question && mcp.allowed);
+const repOk = () =>
+  flag('lit') ||
+  new Promise((done) => {
+    $('dlg').addEventListener('close', () => done(!!flag('lit')), { once: true });
+    show(
+      el('h2', {}, 'Claude va lire vos messages'),
+      el(
+        'p',
+        { style: 'margin:0' },
+        'Pour répondre, il lit les messages utiles de vos conversations assistées ✦. Ils sont transmis à Anthropic. Vos conversations privées 🔒 restent fermées.',
+      ),
+      el(
+        'button',
+        {
+          className: 'go',
+          onclick: () => {
+            mark('lit');
+            close();
+          },
+        },
+        'Continuer',
+      ),
+      el('button', { className: 'alt', onclick: close }, 'Annuler'),
+    );
+  });
+async function askRep(q) {
+  if (q) $('find').value = q;
+  q = $('find').value.trim();
+  if (!q || !S || S.busy) return;
+  $('find').blur();
+  clearTimeout(ft);
+  if (!(await repOk()) || !S) return;
+  Object.assign(S, { busy: true, kind: null, ai: null, hits: null, rep: null });
+  const n = ++fn;
+  drawFind();
+  let d;
+  try {
+    d = await api.question(q);
+  } catch (e) {
+    console.error(e);
+  }
+  if (!S) return;
+  S.busy = false;
+  if (n !== fn) return;
+  if (d?.reponse) {
+    S.rep = d;
+    drawFind();
+    $('res').scrollTop = 0;
+  } else {
+    toast(AIERR[d?.error] || 'Claude ne répond pas : recherche simple.');
+    runFind();
+  }
+}
+const repView = (d) => [
+  el(
+    'div',
+    { className: 'rep' },
+    el('div', { className: 'reph' }, ico(I.ai, 18), el('b', {}, 'Réponse de Claude')),
+    ...d.reponse
+      .split(/\n+/)
+      .map((t) => t.trim())
+      .filter(Boolean)
+      .map((t) =>
+        /^[-•]\s/.test(t)
+          ? el('p', { className: 'li' }, brut(t.replace(/^[-•]\s+/, '')))
+          : el('p', {}, brut(t.replace(/\*\*/g, ''))),
+      ),
+    el('small', {}, 'Visible par vous seul. Elle peut contenir des erreurs : vérifiez avec les messages.'),
+  ),
+  ...(d.brouillon && rooms.some((r) => r.id === d.brouillon.conversation)
+    ? [
+        el('p', { className: 'gh', style: 'margin:12px 0 6px' }, 'Brouillon pour ' + d.brouillon.nom),
+        el(
+          'div',
+          { className: 'rep' },
+          el('p', {}, brut(d.brouillon.texte)),
+          el(
+            'button',
+            {
+              className: 'go',
+              onclick: () => {
+                const { conversation: id, texte } = d.brouillon;
+                findOff();
+                mcp.drafts[id] = texte;
+                open(id);
+              },
+            },
+            'Ouvrir dans la conversation',
+          ),
+        ),
+      ]
+    : []),
+  ...(d.messages?.length
+    ? [
+        el('p', { className: 'gh', style: 'margin:12px 0 2px' }, 'D’après ces messages'),
+        ...d.messages.map((m) => {
+          const r = rooms.find((x) => x.id === m.conversation),
+            my = m.de === 'moi',
+            n = my ? people[me] || 'Vous' : m.de;
+          return el(
+            'button',
+            {
+              className: 'row',
+              onclick: () => {
+                findOff();
+                jump(m.conversation, m.id);
+              },
+            },
+            av(n, false, my ? me : Object.keys(people).find((u) => people[u] === m.de)),
+            el(
+              'span',
+              { className: 'x' },
+              el(
+                'b',
+                {},
+                (my ? 'Vous' : m.de) + (r ? (r.is_group ? ' · ' + rn(r) : my ? ' → ' + rn(r) : '') : ''),
+              ),
+              el('small', {}, brut(m.texte)),
+            ),
+            el('span', { className: 'z' }, when(m.date)),
+          );
+        }),
+      ]
+    : []),
+];
 $('find').onfocus = findOn;
 $('fno').onclick = findOff;
 $('find').onkeydown = (e) => {
@@ -5418,7 +5577,7 @@ $('fbar').onsubmit = (e) => {
   e.preventDefault();
   const q = $('find').value.trim();
   if (!q) return;
-  if (ai && api.find && (/\?/.test(q) || words(q).length > 3)) askFind();
+  if (ai && api.find && (/\?/.test(q) || words(q).length > 3)) canRep() ? askRep() : askFind();
   else {
     $('find').blur();
     runFind();
@@ -5426,6 +5585,7 @@ $('fbar').onsubmit = (e) => {
 };
 $('find').oninput = () => {
   findOn();
+  S.rep = null;
   S.ai = null;
   S.hits = null;
   clearTimeout(ft);
@@ -5560,9 +5720,10 @@ function drawFind() {
         'div',
         { className: 'ask' },
         el('span', { className: 'ib' }, ico(I.ai, 20)),
-        el('span', {}, el('b', {}, 'Claude réfléchit…')),
+        el('span', {}, el('b', {}, canRep() ? 'Claude lit vos messages…' : 'Claude réfléchit…')),
       ),
     );
+  else if (S.rep) return $('res').replaceChildren(...P, ...repView(S.rep));
   else if (a) {
     const c = [
       a.terms.length && T('mots') + ' : ' + a.terms.join(', '),
@@ -5595,13 +5756,17 @@ function drawFind() {
     P.push(
       el(
         'button',
-        { className: 'ask', onclick: () => askFind() },
+        { className: 'ask', onclick: () => (canRep() ? askRep() : askFind()) },
         el('span', { className: 'ib' }, ico(I.ai, 20)),
         el(
           'span',
           { style: 'flex:1' },
           el('b', {}, 'Demander à Claude'),
-          el('small', {}, 'Il lit la question, pas vos messages'),
+          el(
+            'small',
+            {},
+            canRep() ? 'Il lit les messages utiles et répond' : 'Il lit la question, pas vos messages',
+          ),
         ),
         ico(CH, 18),
       ),
@@ -5610,14 +5775,25 @@ function drawFind() {
     if (can)
       P.push(
         el('p', { className: 'gh', style: 'margin:8px 0' }, 'Posez une vraie question'),
-        ...[
-          'Le dernier lien qu’on m’a envoyé',
-          'Les photos de cette semaine',
-          'Quand est-ce qu’on se voit ?',
-        ].map((t) =>
+        ...(canRep()
+          ? [
+              'Qu’est-ce que j’ai promis cette semaine ?',
+              'Qui attend une réponse de ma part ?',
+              'Quels rendez-vous sont prévus ?',
+            ]
+          : [
+              'Le dernier lien qu’on m’a envoyé',
+              'Les photos de cette semaine',
+              'Quand est-ce qu’on se voit ?',
+            ]
+        ).map((t) =>
           el(
             'button',
-            { className: 'ask', style: 'background:var(--soft)', onclick: () => askFind(t) },
+            {
+              className: 'ask',
+              style: 'background:var(--soft)',
+              onclick: () => (canRep() ? askRep(T(t)) : askFind(t)),
+            },
             el('span', { style: 'flex:1' }, t),
             ico(CH, 18),
           ),
@@ -10999,6 +11175,7 @@ function real(sb) {
     },
     search: async (b) => ok(await sb.rpc('search_messages', b)),
     find: async (q) => ok(await sb.functions.invoke('find', { body: { q } })),
+    question: async (q) => ok(await sb.functions.invoke('question', { body: { q, lang: ul } })),
     savePush: async (e, p, a) => ok(await sb.rpc('save_push', { e, p, a })),
     setLangs: async (ui, knows) => ok(await sb.rpc('set_langs', { ui, knows })),
     pushHide: async (hide) => ok(await sb.rpc('push_privacy', { hide })),

@@ -38,6 +38,133 @@ function findOff() {
   if (tab === 'chat') for (const i of ['stat', 'tips', 'rooms', 'new']) $(i).hidden = false;
   drawRooms();
 }
+// Réponse rédigée : Claude lit les messages utiles, sauf ceux des conversations privées
+const canRep = () => !!(ai && api.question && mcp.allowed);
+const repOk = () =>
+  flag('lit') ||
+  new Promise((done) => {
+    $('dlg').addEventListener('close', () => done(!!flag('lit')), { once: true });
+    show(
+      el('h2', {}, 'Claude va lire vos messages'),
+      el(
+        'p',
+        { style: 'margin:0' },
+        'Pour répondre, il lit les messages utiles de vos conversations assistées ✦. Ils sont transmis à Anthropic. Vos conversations privées 🔒 restent fermées.',
+      ),
+      el(
+        'button',
+        {
+          className: 'go',
+          onclick: () => {
+            mark('lit');
+            close();
+          },
+        },
+        'Continuer',
+      ),
+      el('button', { className: 'alt', onclick: close }, 'Annuler'),
+    );
+  });
+async function askRep(q) {
+  if (q) $('find').value = q;
+  q = $('find').value.trim();
+  if (!q || !S || S.busy) return;
+  $('find').blur();
+  clearTimeout(ft);
+  if (!(await repOk()) || !S) return;
+  Object.assign(S, { busy: true, kind: null, ai: null, hits: null, rep: null });
+  const n = ++fn;
+  drawFind();
+  let d;
+  try {
+    d = await api.question(q);
+  } catch (e) {
+    console.error(e);
+  }
+  if (!S) return;
+  S.busy = false;
+  if (n !== fn) return;
+  if (d?.reponse) {
+    S.rep = d;
+    drawFind();
+    $('res').scrollTop = 0;
+  } else {
+    toast(AIERR[d?.error] || 'Claude ne répond pas : recherche simple.');
+    runFind();
+  }
+}
+const repView = (d) => [
+  el(
+    'div',
+    { className: 'rep' },
+    el('div', { className: 'reph' }, ico(I.ai, 18), el('b', {}, 'Réponse de Claude')),
+    ...d.reponse
+      .split(/\n+/)
+      .map((t) => t.trim())
+      .filter(Boolean)
+      .map((t) =>
+        /^[-•]\s/.test(t)
+          ? el('p', { className: 'li' }, brut(t.replace(/^[-•]\s+/, '')))
+          : el('p', {}, brut(t.replace(/\*\*/g, ''))),
+      ),
+    el('small', {}, 'Visible par vous seul. Elle peut contenir des erreurs : vérifiez avec les messages.'),
+  ),
+  ...(d.brouillon && rooms.some((r) => r.id === d.brouillon.conversation)
+    ? [
+        el('p', { className: 'gh', style: 'margin:12px 0 6px' }, 'Brouillon pour ' + d.brouillon.nom),
+        el(
+          'div',
+          { className: 'rep' },
+          el('p', {}, brut(d.brouillon.texte)),
+          el(
+            'button',
+            {
+              className: 'go',
+              onclick: () => {
+                const { conversation: id, texte } = d.brouillon;
+                findOff();
+                mcp.drafts[id] = texte;
+                open(id);
+              },
+            },
+            'Ouvrir dans la conversation',
+          ),
+        ),
+      ]
+    : []),
+  ...(d.messages?.length
+    ? [
+        el('p', { className: 'gh', style: 'margin:12px 0 2px' }, 'D’après ces messages'),
+        ...d.messages.map((m) => {
+          const r = rooms.find((x) => x.id === m.conversation),
+            my = m.de === 'moi',
+            n = my ? people[me] || 'Vous' : m.de;
+          return el(
+            'button',
+            {
+              className: 'row',
+              onclick: () => {
+                findOff();
+                jump(m.conversation, m.id);
+              },
+            },
+            av(n, false, my ? me : Object.keys(people).find((u) => people[u] === m.de)),
+            el(
+              'span',
+              { className: 'x' },
+              el(
+                'b',
+                {},
+                (my ? 'Vous' : m.de) + (r ? (r.is_group ? ' · ' + rn(r) : my ? ' → ' + rn(r) : '') : ''),
+              ),
+              el('small', {}, brut(m.texte)),
+            ),
+            el('span', { className: 'z' }, when(m.date)),
+          );
+        }),
+      ]
+    : []),
+];
 $('find').onfocus = findOn;
 $('fno').onclick = findOff;
 $('find').onkeydown = (e) => {
@@ -47,7 +174,7 @@ $('fbar').onsubmit = (e) => {
   e.preventDefault();
   const q = $('find').value.trim();
   if (!q) return;
-  if (ai && api.find && (/\?/.test(q) || words(q).length > 3)) askFind();
+  if (ai && api.find && (/\?/.test(q) || words(q).length > 3)) canRep() ? askRep() : askFind();
   else {
     $('find').blur();
     runFind();
@@ -55,6 +182,7 @@ $('fbar').onsubmit = (e) => {
 };
 $('find').oninput = () => {
   findOn();
+  S.rep = null;
   S.ai = null;
   S.hits = null;
   clearTimeout(ft);
@@ -189,9 +317,10 @@ function drawFind() {
         'div',
         { className: 'ask' },
         el('span', { className: 'ib' }, ico(I.ai, 20)),
-        el('span', {}, el('b', {}, 'Claude réfléchit…')),
+        el('span', {}, el('b', {}, canRep() ? 'Claude lit vos messages…' : 'Claude réfléchit…')),
       ),
     );
+  else if (S.rep) return $('res').replaceChildren(...P, ...repView(S.rep));
   else if (a) {
     const c = [
       a.terms.length && T('mots') + ' : ' + a.terms.join(', '),
@@ -224,13 +353,17 @@ function drawFind() {
     P.push(
       el(
         'button',
-        { className: 'ask', onclick: () => askFind() },
+        { className: 'ask', onclick: () => (canRep() ? askRep() : askFind()) },
         el('span', { className: 'ib' }, ico(I.ai, 20)),
         el(
           'span',
           { style: 'flex:1' },
           el('b', {}, 'Demander à Claude'),
-          el('small', {}, 'Il lit la question, pas vos messages'),
+          el(
+            'small',
+            {},
+            canRep() ? 'Il lit les messages utiles et répond' : 'Il lit la question, pas vos messages',
+          ),
         ),
         ico(CH, 18),
       ),
@@ -239,14 +372,25 @@ function drawFind() {
     if (can)
       P.push(
         el('p', { className: 'gh', style: 'margin:8px 0' }, 'Posez une vraie question'),
-        ...[
-          'Le dernier lien qu’on m’a envoyé',
-          'Les photos de cette semaine',
-          'Quand est-ce qu’on se voit ?',
-        ].map((t) =>
+        ...(canRep()
+          ? [
+              'Qu’est-ce que j’ai promis cette semaine ?',
+              'Qui attend une réponse de ma part ?',
+              'Quels rendez-vous sont prévus ?',
+            ]
+          : [
+              'Le dernier lien qu’on m’a envoyé',
+              'Les photos de cette semaine',
+              'Quand est-ce qu’on se voit ?',
+            ]
+        ).map((t) =>
           el(
             'button',
-            { className: 'ask', style: 'background:var(--soft)', onclick: () => askFind(t) },
+            {
+              className: 'ask',
+              style: 'background:var(--soft)',
+              onclick: () => (canRep() ? askRep(T(t)) : askFind(t)),
+            },
             el('span', { style: 'flex:1' }, t),
             ico(CH, 18),
           ),

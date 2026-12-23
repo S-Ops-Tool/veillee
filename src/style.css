@@ -2966,3 +2966,35 @@ body:has(#auth:not([hidden])) #tabs {
   justify-self: end;
   background: color-mix(in srgb, var(--mine) 45%, transparent);
 }
+.rep {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--soft);
+  line-height: 1.45;
+}
+.rep p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.rep .li {
+  padding-left: 16px;
+  position: relative;
+}
+.rep .li::before {
+  content: '•';
+  position: absolute;
+  left: 3px;
+}
+.rep small {
+  color: var(--dim);
+}
+.reph {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: var(--mine);
+}
