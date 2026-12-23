@@ -9,7 +9,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "38"; // même valeur que version.txt
+const APPV = "39"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -5488,12 +5488,28 @@ async function askRep(q) {
   S.busy = false;
   if (n !== fn) return;
   if (d?.reponse) {
-    S.rep = d;
+    S.rep = { ...d, q };
     drawFind();
     $('res').scrollTop = 0;
   } else {
     toast(AIERR[d?.error] || 'Claude ne répond pas : recherche simple.');
     runFind();
+  }
+}
+// La question et la réponse passent dans la conversation avec Claude, où l'on peut enchaîner
+async function repSuite(d) {
+  try {
+    let id = rooms.find((r) => !r.is_group && other(r) === ai)?.id;
+    if (!id) {
+      id = await api.create(null, [ai], false);
+      await loadRooms();
+    }
+    await api.send(id, { body: (d.q + '\n\n✦ ' + d.reponse).slice(0, 3900) });
+    findOff();
+    await open(id);
+    toast('Écrivez la suite : Claude a la question et la réponse.');
+  } catch (e) {
+    oops(e);
   }
 }
 const repView = (d) => [
@@ -5511,6 +5527,7 @@ const repView = (d) => [
           : el('p', {}, brut(t.replace(/\*\*/g, ''))),
       ),
     el('small', {}, 'Visible par vous seul. Elle peut contenir des erreurs : vérifiez avec les messages.'),
+    el('button', { className: 'alt', onclick: () => repSuite(d) }, 'Continuer avec Claude'),
   ),
   ...(d.brouillon && rooms.some((r) => r.id === d.brouillon.conversation)
     ? [
@@ -10666,9 +10683,15 @@ async function ask(room) {
       $('typing').textContent = nm(ai) + ' écrit…';
     }
   };
+  // Seul à seul avec Claude : il peut lire les conversations assistées, si la personne l'accepte
+  let lire = false;
+  if (!r.is_group && canRep()) {
+    if (!flag('lit') && !flag('nolit') && !(await repOk())) mark('nolit');
+    lire = !!flag('lit');
+  }
   w();
   try {
-    const d = await api.ask(room);
+    const d = await api.ask(room, lire);
     if (d?.error && d.error !== 'nothing')
       toast(AIERR[d.error] || 'Claude ne répond pas. Réessayez dans un instant.');
   } catch (e) {
@@ -10677,6 +10700,7 @@ async function ask(room) {
   }
   if (cur === room) $('typing').textContent = '';
   refresh();
+  if (lire) loadMcp();
 }
 async function post(room, m, fw) {
   const q = rooms.find((x) => x.id === room);
@@ -10991,7 +11015,7 @@ function real(sb) {
       );
       return Object.fromEntries(l.map((p) => [p.id, p.name]));
     },
-    ask: async (room) => ok(await sb.functions.invoke('assistant', { body: { room } })),
+    ask: async (room, lire) => ok(await sb.functions.invoke('assistant', { body: { room, lire } })),
     rooms: async () => ok(await sb.rpc('my_rooms')),
     msgs: async (r, b) => {
       let q = sb

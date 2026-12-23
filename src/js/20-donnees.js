@@ -354,9 +354,15 @@ async function ask(room) {
       $('typing').textContent = nm(ai) + ' écrit…';
     }
   };
+  // Seul à seul avec Claude : il peut lire les conversations assistées, si la personne l'accepte
+  let lire = false;
+  if (!r.is_group && canRep()) {
+    if (!flag('lit') && !flag('nolit') && !(await repOk())) mark('nolit');
+    lire = !!flag('lit');
+  }
   w();
   try {
-    const d = await api.ask(room);
+    const d = await api.ask(room, lire);
     if (d?.error && d.error !== 'nothing')
       toast(AIERR[d.error] || 'Claude ne répond pas. Réessayez dans un instant.');
   } catch (e) {
@@ -365,6 +371,7 @@ async function ask(room) {
   }
   if (cur === room) $('typing').textContent = '';
   refresh();
+  if (lire) loadMcp();
 }
 async function post(room, m, fw) {
   const q = rooms.find((x) => x.id === room);

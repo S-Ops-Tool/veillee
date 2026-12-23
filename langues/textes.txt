@@ -784,3 +784,5 @@ Il lit les messages utiles et répond|It reads the relevant messages and answers
 Qu’est-ce que j’ai promis cette semaine ?|What did I promise this week?|Was habe ich diese Woche versprochen?|Che cosa ho promesso questa settimana?|¿Qué he prometido esta semana?|O que eu prometi esta semana?
 Qui attend une réponse de ma part ?|Who is waiting for a reply from me?|Wer wartet auf eine Antwort von mir?|Chi aspetta una mia risposta?|¿Quién espera una respuesta mía?|Quem está esperando uma resposta minha?
 Quels rendez-vous sont prévus ?|What is coming up?|Welche Termine stehen an?|Quali appuntamenti sono previsti?|¿Qué citas hay previstas?|Quais compromissos estão marcados?
+Continuer avec Claude|Continue with Claude|Mit Claude weitermachen|Continua con Claude|Continuar con Claude|Continuar com o Claude
+Écrivez la suite : Claude a la question et la réponse.|Write what comes next: Claude has the question and the answer.|Schreib weiter: Claude hat die Frage und die Antwort.|Scrivi il seguito: Claude ha la domanda e la risposta.|Escribe lo siguiente: Claude tiene la pregunta y la respuesta.|Escreva a continuação: o Claude tem a pergunta e a resposta.

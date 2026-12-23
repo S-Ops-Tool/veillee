@@ -38,7 +38,7 @@ function real(sb) {
       );
       return Object.fromEntries(l.map((p) => [p.id, p.name]));
     },
-    ask: async (room) => ok(await sb.functions.invoke('assistant', { body: { room } })),
+    ask: async (room, lire) => ok(await sb.functions.invoke('assistant', { body: { room, lire } })),
     rooms: async () => ok(await sb.rpc('my_rooms')),
     msgs: async (r, b) => {
       let q = sb

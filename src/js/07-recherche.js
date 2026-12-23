@@ -85,12 +85,28 @@ async function askRep(q) {
   S.busy = false;
   if (n !== fn) return;
   if (d?.reponse) {
-    S.rep = d;
+    S.rep = { ...d, q };
     drawFind();
     $('res').scrollTop = 0;
   } else {
     toast(AIERR[d?.error] || 'Claude ne répond pas : recherche simple.');
     runFind();
+  }
+}
+// La question et la réponse passent dans la conversation avec Claude, où l'on peut enchaîner
+async function repSuite(d) {
+  try {
+    let id = rooms.find((r) => !r.is_group && other(r) === ai)?.id;
+    if (!id) {
+      id = await api.create(null, [ai], false);
+      await loadRooms();
+    }
+    await api.send(id, { body: (d.q + '\n\n✦ ' + d.reponse).slice(0, 3900) });
+    findOff();
+    await open(id);
+    toast('Écrivez la suite : Claude a la question et la réponse.');
+  } catch (e) {
+    oops(e);
   }
 }
 const repView = (d) => [
@@ -108,6 +124,7 @@ const repView = (d) => [
           : el('p', {}, brut(t.replace(/\*\*/g, ''))),
       ),
     el('small', {}, 'Visible par vous seul. Elle peut contenir des erreurs : vérifiez avec les messages.'),
+    el('button', { className: 'alt', onclick: () => repSuite(d) }, 'Continuer avec Claude'),
   ),
   ...(d.brouillon && rooms.some((r) => r.id === d.brouillon.conversation)
     ? [
