@@ -9,7 +9,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "32"; // même valeur que version.txt
+const APPV = "33"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -11253,79 +11253,79 @@ function prive(a) {
 // ---------- Écrans ----------
 const LOCK = 'M7 11h10v9H7zM9 11V8a3 3 0 016 0v3',
   pvP = (t) => el('p', { style: 'margin:0' }, t);
-// Crée la clé, montre le code de secours, et n'enregistre qu'après vérification
+// Le code de secours est gardé sur cet appareil, à côté de la clé qu'il protège ; jamais sur le serveur
+const pvCodeBox = (code) => [
+  el(
+    'div',
+    { className: 'code', style: 'font-size:19px' },
+    brut(pvShow(code).slice(0, 14)),
+    el('br'),
+    pvShow(code).slice(15),
+  ),
+  el(
+    'button',
+    {
+      className: 'go',
+      onclick: () =>
+        navigator.clipboard
+          .writeText(pvShow(code))
+          .then(() => toast('Code copié'))
+          .catch(() => toast('Copie impossible')),
+    },
+    'Copier le code',
+  ),
+];
+const pvWhy = () =>
+  pvP(
+    'Il ouvre vos conversations privées sur un nouveau téléphone. Gardez-le aussi ailleurs, par exemple dans votre app Mots de passe : si ce téléphone est perdu, personne ne peut le retrouver.',
+  );
+// Crée la clé (ou seulement un nouveau code), l'enregistre, puis montre le code
 async function pvActivate(again) {
-  const k = again === 'code' ? { kid: PV.srv.kid, ...PV.mine[PV.srv.kid] } : await pvNewKey(),
-    code = pvCode(),
-    end = pvShow(code).slice(-4),
-    i = el('input', {
-      autocapitalize: 'characters',
-      autocomplete: 'off',
-      maxLength: 9,
-      ariaLabel: 'Quatre derniers caractères',
-      placeholder: '····',
+  try {
+    const k = again === 'code' ? { kid: PV.srv.kid, ...PV.mine[PV.srv.kid] } : await pvNewKey(),
+      code = pvCode();
+    await pvPut('moi:' + me, { ...PV.mine, [k.kid]: { pub: k.pub, sec: k.sec, code } });
+    await PV.api.setKey(k.kid, k.pub, await pvLock(k.sec, code, me));
+    navigator.storage?.persist?.().catch?.(() => {});
+    PV.keys = {};
+    await pvInit(true);
+    refresh();
+    pvBar();
+    await new Promise((done) => {
+      $('dlg').addEventListener('close', done, { once: true });
+      show(
+        el('h2', {}, 'Votre code de secours'),
+        pvWhy(),
+        ...pvCodeBox(code),
+        el('button', { className: 'alt', onclick: close }, 'Continuer'),
+        el('small', {}, 'Vous le retrouverez dans Réglages, « Conversations privées ».'),
+      );
     });
-  return new Promise((done) => {
-    let good = false;
-    $('dlg').addEventListener('close', () => done(good), { once: true });
-    show(
-      el('h2', {}, 'Votre code de secours'),
-      pvP(
-        'Il ouvre vos conversations privées sur un nouveau téléphone. Sans lui, elles seraient perdues : personne ne peut le retrouver, même pas la personne qui gère l’app.',
-      ),
-      el(
-        'div',
-        { className: 'code brut', style: 'font-size:19px' },
-        brut(pvShow(code).slice(0, 14)),
-        el('br'),
-        pvShow(code).slice(15),
-      ),
-      el(
-        'button',
-        {
-          className: 'alt',
-          onclick: () =>
-            navigator.clipboard
-              .writeText(pvShow(code))
-              .then(() => toast('Code copié'))
-              .catch(() => toast('Copie impossible')),
-        },
-        'Copier le code',
-      ),
-      pvP(
-        'Gardez-le dans votre app Mots de passe ou sur papier. Puis recopiez ses quatre derniers caractères :',
-      ),
-      i,
-      el(
-        'button',
-        {
-          className: 'go',
-          onclick: async (e) => {
-            if (pvClean(i.value).slice(-4) !== end)
-              return toast('Ce ne sont pas les quatre derniers caractères.');
-            e.target.disabled = true;
-            try {
-              const m = { ...PV.mine, [k.kid]: { pub: k.pub, sec: k.sec } };
-              await pvPut('moi:' + me, m);
-              await PV.api.setKey(k.kid, k.pub, await pvLock(k.sec, code, me));
-              navigator.storage?.persist?.().catch?.(() => {});
-              PV.keys = {};
-              await pvInit(true);
-              good = true;
-              close();
-              toast(again === 'code' ? 'Nouveau code enregistré' : 'Conversations privées activées');
-              refresh();
-              pvBar();
-            } catch (x) {
-              e.target.disabled = false;
-              oops(x);
-            }
-          },
-        },
-        'J’ai gardé mon code',
-      ),
-    );
-  });
+    return true;
+  } catch (e) {
+    oops(e);
+    return false;
+  }
+}
+// Montre le code gardé ici, s'il ouvre toujours la clé (il a pu être remplacé depuis un autre appareil)
+async function pvMyCode() {
+  await pvInit(true);
+  const c = PV.mine[PV.srv?.kid]?.code,
+    ok = c && (await pvUnlock(PV.srv.box, PV.srv.pub, c, me).catch(() => null));
+  show(
+    el('h2', {}, 'Votre code de secours'),
+    ok
+      ? pvWhy()
+      : pvP(
+          'Votre code n’est pas enregistré sur ce téléphone. Vous pouvez en créer un nouveau : l’ancien ne servira plus, et vos messages restent lisibles.',
+        ),
+    ...(ok ? pvCodeBox(c) : []),
+    el(
+      'button',
+      { className: ok ? 'alt' : 'go', onclick: () => pvActivate('code') },
+      'Créer un nouveau code de secours',
+    ),
+  );
 }
 function pvEnter() {
   const i = el('input', {
@@ -11360,7 +11360,7 @@ function pvEnter() {
               return toast('Ce code n’est pas le bon.');
             }
             try {
-              await pvPut('moi:' + me, { ...PV.mine, [PV.srv.kid]: { pub: PV.srv.pub, sec } });
+              await pvPut('moi:' + me, { ...PV.mine, [PV.srv.kid]: { pub: PV.srv.pub, sec, code: c } });
               await pvInit(true);
               good = true;
               close();
@@ -11427,7 +11427,7 @@ function pvNew() {
   show(
     el('h2', {}, 'Conversation privée'),
     pvP(
-      'Seuls vos deux téléphones peuvent lire les messages, les photos et les vocaux. Claude, la traduction, la recherche et l’album n’y ont pas accès. Les messages s’effacent après 7 jours, un délai que vous pouvez changer.',
+      'Seuls vos deux téléphones peuvent lire les messages, les photos et les vocaux. Claude, la traduction, la recherche et l’album n’y ont pas accès.',
     ),
     ...l.map((i) =>
       el('button', { className: 'ln', onclick: () => pvStart(i) }, av(people[i], false, i), people[i]),
@@ -11508,8 +11508,8 @@ function pvSettings() {
         s === 'ok' &&
           el(
             'button',
-            { className: 'alt', onclick: () => pvActivate('code') },
-            'Créer un nouveau code de secours',
+            { className: 'alt', onclick: () => pvMyCode().catch(oops) },
+            'Voir mon code de secours',
           ),
       );
     })
@@ -11955,7 +11955,6 @@ function fake() {
         id: i,
         is_group: false,
         private: true,
-        ttl: 604800,
         created_at: at(0),
         reads: { me: at(0), [u]: at(0) },
       });

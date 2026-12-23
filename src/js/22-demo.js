@@ -391,7 +391,6 @@ function fake() {
         id: i,
         is_group: false,
         private: true,
-        ttl: 604800,
         created_at: at(0),
         reads: { me: at(0), [u]: at(0) },
       });

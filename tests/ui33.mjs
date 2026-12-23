@@ -9,7 +9,7 @@ const S = {
   people: () => N, rooms: () => R.map((r) => ({ ...r, last: M.filter((m) => m.room_id === r.id).at(-1), unread: 0 })), msgs: (u, r) => M.filter((m) => m.room_id === r).map((m) => ({ ...m, quote: M.find((x) => x.id === m.reply_to) })),
   send: (u, r, m) => { M.push({ id: ++id, room_id: r, sender: u, created_at: now(), ...m }); }, edit: (u, i, t) => { Object.assign(M.find((m) => m.id === i), { body: t, edited_at: now() }); },
   myKey: (u) => K.filter((k) => k.u === u).at(-1) || null, setKey: (u, kid, pub, box) => { const k = K.find((x) => x.u === u && x.kid === kid); if (k) k.box = box; else { K.push({ u, kid, pub, box }); if (R[1]) S.send(u, 'p', { body: 'e0:ready' }); } }, roomKeys: () => K.map(({ u, kid, pub }) => ({ u, kid, pub })),
-  mkPriv: (u) => { if (!R[1]) { R.push({ id: 'p', is_group: false, private: true, ttl: 604800, created_at: now(), reads: { a: now(), b: now() } }); S.send(u, 'p', { body: 'e0:new' }); } return 'p'; },
+  mkPriv: (u) => { if (!R[1]) { R.push({ id: 'p', is_group: false, private: true, created_at: now(), reads: { a: now(), b: now() } }); S.send(u, 'p', { body: 'e0:new' }); } return 'p'; },
   putRaw: (u, r, b) => { const p = r + '/' + ++id; F[p] = b; return p; }, file: (u, p) => 'data:application/octet-stream;base64,' + F[p],
 };
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
@@ -24,7 +24,7 @@ const phone = async (u, c) => {
   return p;
 };
 const A = await phone('a'), B = await phone('b');
-const enroll = async (p, n) => { await p.waitForSelector('#box .code'); const code = (await p.textContent('#box .code')).replace(/\u2060/g, '').replace(/^(.{14})/, '$1-'); await p.fill('#box input', 'ZZZZ'); await p.click('#box .go'); await p.waitForTimeout(150); ok('code vérifié ' + n, !K.some((k) => k.u === n)); await p.screenshot({ path: `/tmp/pv-code-${n}.png` }); await p.fill('#box input', code.slice(-4).toLowerCase()); await p.click('#box .go'); await p.waitForFunction(() => !$('dlg').open); await p.waitForTimeout(300); return code; };
+const enroll = async (p, n) => { await p.waitForFunction(() => $('box').innerText.includes('Continuer')); const code = (await p.textContent('#box .code')).replace(/\u2060/g, '').replace(/^(.{14})/, '$1-'); ok('clé enregistrée ' + n, K.some((k) => k.u === n)); await p.waitForTimeout(400); await p.screenshot({ path: `/tmp/pv-code-${n}.png` }); await p.click('#box >> text=Continuer'); await p.waitForFunction(() => !$('dlg').open); await p.waitForTimeout(300); return code; };
 // Vianney crée
 await A.evaluate(() => pvNew()); await A.waitForTimeout(200); await A.screenshot({ path: '/tmp/pv-new.png' }); await A.click('#box .ln'); const cA = await enroll(A, 'a'); ok('format code', /^([0-9A-HJKMNP-TV-Z]{4}-){5}[0-9A-HJKMNP-TV-Z]{4}$/.test(cA));
 await A.waitForFunction(() => cur === 'p' && !$('pvb').hidden); await A.waitForTimeout(400); ok('attend Anna', (await A.textContent('#pvb')).includes('Anna') && !(await A.isVisible('#comp'))); await A.screenshot({ path: '/tmp/pv-attente.png' });
@@ -58,8 +58,8 @@ await A.evaluate(async () => { await open('p'); }); await A.waitForTimeout(400);
 const B2 = await phone('b'); await B2.evaluate(() => open('p')); await B2.waitForTimeout(400); ok('verrouillé', (await B2.textContent('#msgs')).includes('code de secours')); await B2.screenshot({ path: '/tmp/pv-verrou.png' });
 await B2.click('#pvb .go'); await B2.fill('#box input', cA); await B2.click('#box .go'); await B2.waitForTimeout(300); ok('mauvais code refusé', await B2.evaluate(() => $('dlg').open)); await B2.fill('#box input', cB.toLowerCase().replace(/-/g, ' ')); await B2.click('#box .go'); await B2.waitForFunction(() => !$('dlg').open); await B2.waitForTimeout(500); ok('tout relu', (await B2.textContent('#msgs')).includes('Plutôt 20 h'));
 // nouveau code sans changer de clé
-await B2.evaluate(() => void pvActivate('code')); const cB2 = await enroll2(B2); ok('même clé, autre code', K.filter((k) => k.u === 'b').length === 1 && cB2 !== cB);
-async function enroll2(p) { await p.waitForSelector('#box .code'); const c = (await p.textContent('#box .code')).replace(/\u2060/g, '').replace(/^(.{14})/, '$1-'); await p.fill('#box input', c.slice(-4)); await p.click('#box .go'); await p.waitForFunction(() => !$('dlg').open); await p.waitForTimeout(300); return c; }
+await B2.evaluate(() => void pvActivate('code')); const cB2 = await enroll2(B2); ok('ancien code caché', await B.evaluate(async () => { await pvMyCode(); const t = $('box').innerText; close(); return t.includes('pas enregistré'); })); ok('code revu', await B2.evaluate(async () => { await pvMyCode(); return $('box').querySelector('.code').textContent.replace(/\u2060/g, ''); }) === cB2.replace(/^(.{14})-/, '$1')); await B2.waitForTimeout(300); await B2.screenshot({ path: '/tmp/pv-revoir.png' }); await B2.evaluate(() => close()); ok('code absent du serveur', !JSON.stringify([K, M]).includes(cB2.replace(/-/g, ''))); ok('même clé, autre code', K.filter((k) => k.u === 'b').length === 1 && cB2 !== cB);
+async function enroll2(p) { return enroll(p, 'b'); }
 // code perdu : la clé change, Vianney est prévenu et bloqué jusqu'à vérification
 const B3 = await phone('b'); await B3.evaluate(() => open('p')); await B3.waitForTimeout(300); await B3.click('#pvb .go'); await B3.click('#box .err'); await B3.waitForTimeout(100); await B3.click('#box .err'); await enroll2(B3); ok('nouvelle clé', K.filter((k) => k.u === 'b').length === 2);
 await B3.fill('#txt', 'Nouveau téléphone'); await B3.evaluate(() => $('comp').requestSubmit()); await B3.waitForTimeout(400);
