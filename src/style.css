@@ -2998,3 +2998,36 @@ body:has(#auth:not([hidden])) #tabs {
   align-items: center;
   color: var(--mine);
 }
+/* Vocaux avec musique de fond */
+.aum {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.aum .au {
+  min-width: 0;
+}
+.mu,
+#recmu {
+  font-size: 21px;
+  line-height: 1;
+  border: 0;
+  color: inherit;
+  background: none;
+}
+.mu {
+  width: 44px;
+  height: 44px;
+  margin: 0 -8px 0 0;
+  padding: 0;
+  flex: none;
+  border-radius: 50%;
+}
+.mu[aria-pressed='false'] {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+#recmu[aria-pressed='true'] {
+  background: var(--mine);
+  color: #fff;
+}

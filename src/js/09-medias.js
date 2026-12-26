@@ -38,8 +38,11 @@ const PL = 'M8 5l11 7-11 7z',
 function fileView(m) {
   const p = m.file_path,
     k = kind(m),
-    get = api
-      .file(p, k === 'audio' || k === 'video' ? null : m.file_name || 'fichier')
+    get = (
+      p.startsWith('essai')
+        ? Promise.resolve(ready[p])
+        : api.file(p, k === 'audio' || k === 'video' ? null : m.file_name || 'fichier')
+    )
       .then((u) => (ready[p] = u))
       .catch(() => {});
   if (k === 'audio') {
@@ -47,39 +50,41 @@ function fileView(m) {
       b = ico(PA, 20);
     a.classList.add('pp');
     b.classList.add('pa');
-    return el(
-      'button',
-      {
-        className: 'au',
-        'data-au': p,
-        ariaLabel: 'Écouter le message vocal',
-        onclick: (e) => {
-          e.stopPropagation();
-          play(p);
+    const mu = avecMu(m),
+      lit = el(
+        'button',
+        {
+          className: 'au',
+          'data-au': p,
+          ariaLabel: 'Écouter le message vocal',
+          onclick: (e) => {
+            e.stopPropagation();
+            play(p, mu);
+          },
         },
-      },
-      el('span', { className: 'pl' }, a, b),
-      m.wave
-        ? el(
-            'span',
-            {
-              className: 'wv',
-              onclick: (e) => {
-                if (on === p && isFinite(pl.duration)) {
-                  e.stopPropagation();
-                  const b = e.currentTarget.getBoundingClientRect();
-                  pl.currentTime = Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)) * pl.duration;
-                  paint();
-                }
+        el('span', { className: 'pl' }, a, b),
+        m.wave
+          ? el(
+              'span',
+              {
+                className: 'wv',
+                onclick: (e) => {
+                  if (on === p && isFinite(pl.duration)) {
+                    e.stopPropagation();
+                    const b = e.currentTarget.getBoundingClientRect();
+                    pl.currentTime = Math.max(0, Math.min(1, (e.clientX - b.left) / b.width)) * pl.duration;
+                    paint();
+                  }
+                },
               },
-            },
-            ...[...m.wave].map((c) =>
-              el('i', { style: 'height:' + Math.max(9, (parseInt(c, 36) / 35) * 100) + '%' }),
-            ),
-          )
-        : el('span', { className: 'tr' }, el('i')),
-      el('span', {}, m.file_name || ''),
-    );
+              ...[...m.wave].map((c) =>
+                el('i', { style: 'height:' + Math.max(9, (parseInt(c, 36) / 35) * 100) + '%' }),
+              ),
+            )
+          : el('span', { className: 'tr' }, el('i')),
+        el('span', {}, (m.file_name || '').replace(' ♪', '')),
+      );
+    return mu ? el('div', { className: 'aum' }, lit, muBtn(p)) : lit;
   }
   if (k === 'video')
     return el(
@@ -118,15 +123,135 @@ const paint = () =>
     else b.querySelector('.tr i').style.width = f * 100 + '%';
   });
 ['play', 'pause', 'timeupdate', 'ended'].forEach((e) => pl.addEventListener(e, paint));
-function play(p) {
+// Vocal avec musique : la voix est envoyée seule, « ♪ » suit sa durée, et l'appareil qui écoute mélange les deux.
+// Un seul son est lu : pas de réglage de volume impossible sur iPhone, et le fondu est dans le mélange.
+const mixes = new Map(),
+  noMu = new Set(),
+  MUET = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQQAAAAAAAAA',
+  avecMu = (m) => /♪/.test(m.file_name || '');
+let musique,
+  charge = '',
+  mixing = '';
+const sonDe = async (b) => new OfflineAudioContext(1, 1, 32000).decodeAudioData(b);
+async function mixVoc(b) {
+  musique ??= fetch('sons/piano-cordes.m4a')
+    .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(Error('musique'))))
+    .then(sonDe);
+  musique.catch(() => (musique = null));
+  const [v, u] = await Promise.all([sonDe(await b.arrayBuffer()), musique]),
+    sr = v.duration > 150 ? 24000 : 32000,
+    fin = v.duration + 2.6,
+    o = new OfflineAudioContext(2, Math.ceil(fin * sr), sr),
+    d = v.getChannelData(0),
+    q = [];
+  // Niveau de la voix : la moitié la plus forte, pour ignorer les silences
+  for (let i = 0; i + 1600 <= d.length; i += 1600) {
+    let s = 0;
+    for (let j = i; j < i + 1600; j++) s += d[j] * d[j];
+    q.push(s / 1600);
+  }
+  q.sort((x, y) => y - x);
+  const h = q.slice(0, Math.ceil(q.length / 2)),
+    n = Math.sqrt(h.reduce((x, y) => x + y, 0) / (h.length || 1)),
+    g = Math.max(0.12, Math.min(1.1, (n * 0.17) / 0.09)),
+    a = o.createBufferSource(),
+    c = o.createBufferSource(),
+    k = o.createGain();
+  a.buffer = v;
+  c.buffer = u;
+  // Le fichier dure 64 s et son contenu se répète toutes les 60 s : boucle sans couture
+  c.loop = true;
+  c.loopStart = 1;
+  c.loopEnd = 61;
+  k.gain.setValueAtTime(0, 0);
+  k.gain.linearRampToValueAtTime(g, Math.min(1.2, v.duration / 2));
+  k.gain.setValueAtTime(g, v.duration);
+  k.gain.linearRampToValueAtTime(g * 1.4, v.duration + 0.7);
+  k.gain.linearRampToValueAtTime(0, fin);
+  a.connect(o.destination);
+  c.connect(k).connect(o.destination);
+  a.start(0);
+  c.start(0);
+  const r = await o.startRendering(),
+    L = r.getChannelData(0),
+    R = r.getChannelData(1);
+  let max = 0.98;
+  for (let i = 0; i < L.length; i++) max = Math.max(max, Math.abs(L[i]), Math.abs(R[i]));
+  const w = new DataView(new ArrayBuffer(44 + L.length * 4)),
+    t = (i, s) => [...s].forEach((x, j) => w.setUint8(i + j, x.charCodeAt(0)));
+  t(0, 'RIFF');
+  w.setUint32(4, 36 + L.length * 4, true);
+  t(8, 'WAVEfmt ');
+  w.setUint32(16, 16, true);
+  w.setUint16(20, 1, true);
+  w.setUint16(22, 2, true);
+  w.setUint32(24, sr, true);
+  w.setUint32(28, sr * 4, true);
+  w.setUint16(32, 4, true);
+  w.setUint16(34, 16, true);
+  t(36, 'data');
+  w.setUint32(40, L.length * 4, true);
+  for (let i = 0, j = 44; i < L.length; i++, j += 4) {
+    w.setInt16(j, (L[i] / max) * 32111, true);
+    w.setInt16(j + 2, (R[i] / max) * 32111, true);
+  }
+  return URL.createObjectURL(new Blob([w.buffer], { type: 'audio/wav' }));
+}
+async function play(p, mu) {
+  if (mixing === p) return;
   if (on === p && !pl.paused) return pl.pause();
   if (!ready[p]) return;
-  if (on !== p) {
-    on = p;
-    pl.src = ready[p];
+  const avec = mu && !noMu.has(p),
+    k = (avec ? '♪' : '') + p,
+    at = on === p && !pl.ended && charge !== k ? pl.currentTime : 0;
+  on = p;
+  if (avec && !mixes.has(p)) {
+    // Lancé pendant le toucher : l'iPhone autorise ensuite la lecture du mélange
+    mixing = p;
+    charge = '';
+    pl.src = MUET;
+    pl.play().catch(() => {});
+    try {
+      mixes.set(p, await mixVoc(await (await fetch(ready[p])).blob()));
+      const [x] = mixes.keys();
+      if (mixes.size > 6) {
+        URL.revokeObjectURL(mixes.get(x));
+        mixes.delete(x);
+      }
+    } catch (e) {
+      console.warn(e); // la voix seule reste lisible
+    }
+    if (mixing === p) mixing = '';
+    if (on !== p) return;
   }
-  pl.play().catch(() => toast('Ce vocal ne peut pas être lu sur cet appareil.'));
+  if (charge !== k) {
+    charge = k;
+    pl.src = (avec && mixes.get(p)) || ready[p];
+    if (at) pl.currentTime = at;
+  }
+  pl.play().catch(
+    (e) => /NotAllowed|Abort/.test(e.name) || toast('Ce vocal ne peut pas être lu sur cet appareil.'),
+  );
 }
+const muBtn = (p) =>
+  el(
+    'button',
+    {
+      className: 'mu',
+      ariaLabel: 'Musique de fond',
+      ariaPressed: String(!noMu.has(p)),
+      onclick: (e) => {
+        e.stopPropagation();
+        noMu.has(p) ? noMu.delete(p) : noMu.add(p);
+        e.currentTarget.ariaPressed = String(!noMu.has(p));
+        if (on === p && !pl.paused) {
+          pl.pause();
+          play(p, true);
+        }
+      },
+    },
+    '♪',
+  );
 let mr = null,
   rt0,
   ri,
@@ -156,6 +281,7 @@ async function waveOf(b) {
   }
 }
 const recUI = (o) => {
+  $('recmu').ariaPressed = 'false';
   $('rec').hidden = !o;
   $('comp').hidden = o || !cur;
 };
@@ -195,6 +321,7 @@ $('mic').onclick = async () => {
     clearInterval(ri);
     st.getTracks().forEach((x) => x.stop());
     mr = null;
+    const avec = $('recmu').ariaPressed === 'true';
     recUI(false);
     if (!keep) return;
     const how = keep;
@@ -202,10 +329,12 @@ $('mic').onclick = async () => {
     if (how === 'text') return dictate(room, new Blob(bits, { type: t }));
     try {
       const B = new Blob(bits, { type: t }),
-        wave = await waveOf(B);
+        wave = await waveOf(B),
+        mu = avec && (await ecouteMu(B, d, wave));
+      if (mu === null) return;
       await post(room, {
         file_path: await api.put(room, B, t.includes('mp4') ? 'm4a' : t.split('/')[1]),
-        file_name: d,
+        file_name: d + (mu ? ' ♪' : ''),
         file_type: t,
         ...(wave ? { wave } : {}),
       });
@@ -216,6 +345,42 @@ $('mic').onclick = async () => {
   };
   mr.start(1000);
 };
+$('recmu').onclick = (e) => {
+  const b = e.currentTarget;
+  b.ariaPressed = String(b.ariaPressed !== 'true');
+};
+// Avant l'envoi : écouter la voix avec la musique. Rend true (avec), false (sans) ou null (abandon)
+function ecouteMu(B, d, wave) {
+  const p = 'essai' + Date.now();
+  ready[p] = URL.createObjectURL(B);
+  return new Promise((fin) => {
+    const ouvrir = () => {
+      let choix;
+      const va = (x) => () => {
+        choix = x;
+        close();
+      };
+      show(
+        el('h2', {}, 'Vocal en musique'),
+        fileView({ file_path: p, file_name: d + ' ♪', file_type: B.type, wave }),
+        el('button', { className: 'go', onclick: va(true) }, 'Envoyer'),
+        el('button', { className: 'alt', onclick: va(false) }, 'Envoyer sans la musique'),
+        el('button', { className: 'alt err', onclick: va(null) }, 'Supprimer'),
+      );
+      $('dlg').addEventListener(
+        'close',
+        () => {
+          if (on === p) pl.pause();
+          if (choix !== undefined) return fin(choix);
+          // Fermé sans choisir : le vocal n'est pas perdu
+          toast('Vocal non envoyé', 'Reprendre', ouvrir);
+        },
+        { once: true },
+      );
+    };
+    ouvrir();
+  });
+}
 $('recok').onclick = () => {
   keep = true;
   mr?.stop();

@@ -794,3 +794,8 @@ Elle voit le titre, l’heure, le lieu et votre prénom, jamais la conversation.
 Répondez ici, sans compte :|Answer here, no account needed:|Antworte hier, ohne Konto:|Rispondi qui, senza account:|Responde aquí, sin cuenta:|Responda aqui, sem conta:
 Désactiver le lien|Turn off the link|Link deaktivieren|Disattiva il link|Desactivar el enlace|Desativar o link
 Lien désactivé|Link turned off|Link deaktiviert|Link disattivato|Enlace desactivado|Link desativado
+Musique de fond|Background music|Hintergrundmusik|Musica di sottofondo|Música de fondo|Música de fundo
+Vocal en musique|Voice message with music|Sprachnachricht mit Musik|Vocale con musica|Audio con música|Áudio com música
+Envoyer sans la musique|Send without the music|Ohne Musik senden|Invia senza musica|Enviar sin la música|Enviar sem a música
+Vocal non envoyé|Voice message not sent|Sprachnachricht nicht gesendet|Vocale non inviato|Audio no enviado|Áudio não enviado
+Reprendre|Resume|Fortsetzen|Riprendi|Retomar|Retomar
