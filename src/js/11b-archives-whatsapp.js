@@ -80,6 +80,14 @@ async function waOut(b, f, nom) {
     },
   );
 }
+// Pièce jointe citée dans un message : iPhone « < pièce jointe : X.jpg > », Android « X.jpg (fichier joint) »
+function waPiece(t, noms) {
+  const j =
+      /<[\s\u200e]*[^<>:\n]{2,40}:\s*([^<>\n]+?\.\w{2,5})[\s\u200e]*>/.exec(t) ||
+      new RegExp('^' + WAM + '([^\\n]+?\\.\\w{2,5}) \\([^()\\n]{3,60}\\)').exec(t),
+    n = j && j[1].trim().normalize();
+  return n && Object.hasOwn(noms, n) ? [t.replace(j[0], '').trim(), n] : [t, null];
+}
 // Le texte de l'export : iPhone « [27.12.26, 08:03:12] Nom: … », Android « 27/12/2026, 08:03 - Nom: … »
 const WAM = '[\\u200e\\u200f\\u202a-\\u202e\\ufeff]*',
   WAD =
@@ -136,14 +144,7 @@ function waParse(txt, noms = {}) {
         k = qui.indexOf(nom);
         if (k < 0) k = qui.push(nom) - 1;
       }
-      const j =
-          /<[^<>:\n]{2,40}:\s*([^<>\n]+\.\w{2,5})>/.exec(t) ||
-          new RegExp('^' + WAM + '([^\\n]+?\\.\\w{2,5}) \\([^()\\n]{3,60}\\)').exec(t),
-        n = j && j[1].trim().normalize();
-      if (n && noms[n]) {
-        f = n;
-        t = t.replace(j[0], '').trim();
-      }
+      [t, f] = waPiece(t, noms);
       return { t: date(q, us), k, x: t, f };
     });
   // Sur iPhone, les annonces du groupe sont signées du nom du groupe et marquées d'un caractère invisible
@@ -343,6 +344,8 @@ async function waOpen(a) {
   const M = await waDb(['messages'], (s) => s.get(a.id)),
     Z = Object.keys(a.noms).length ? await waDb(['fichiers'], (s) => s.get(a.id)) : null;
   if (!M) throw Error('absente');
+  // Archives importées avant la version 46 : retrouve leurs photos sans réimporter
+  if (Z) for (const m of M) if (!m.f) [m.x, m.f] = waPiece(m.x, a.noms);
   const V = $('abm'),
     urls = {},
     bd = el('div', { className: 'bd wab', tabIndex: -1 }),

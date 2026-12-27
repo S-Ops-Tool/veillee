@@ -5,7 +5,7 @@ add(G,'Les messages et les appels sont chiffrés de bout en bout.',True)
 z=zipfile.ZipFile('/tmp/Discussion WhatsApp - Famille d’été.zip','w',zipfile.ZIP_DEFLATED)
 for i in range(3000):
     d+=datetime.timedelta(minutes=random.choice([1,3,40,300])); q=['Vianney','Anna Rossi','~\u202fGisele'][i%3]
-    if i==2990: add(q,'<pièce jointe : 00000012-PHOTO-2026.jpg>',True)
+    if i==2990: add(q,'Bonjour de \u200e< pièce jointe : 00000012-PHOTO-2026.jpg >',True)
     elif i==2991: add(q,'<pièce jointe : 00000013-AUDIO-2026.opus>',True)
     elif i==1500: add(q,'On se retrouve à la crêperie : 19h30\ndeuxième ligne\n12/5/2026, 10:00 - pas un message')
     elif i==2995: add(q,'<b>pas de html</b> & http://exemple.ch')
