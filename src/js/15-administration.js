@@ -149,6 +149,7 @@ function deleteUI() {
             if (pushed) await disable().catch(() => {});
             const d = await api.account({ action: 'delete', confirm: 'SUPPRIMER' });
             if (d?.ok) {
+              await waWipe().catch(() => {});
               await api.bye();
               return;
             }

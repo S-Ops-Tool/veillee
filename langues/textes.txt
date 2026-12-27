@@ -799,3 +799,32 @@ Vocal en musique|Voice message with music|Sprachnachricht mit Musik|Vocale con m
 Envoyer sans la musique|Send without the music|Ohne Musik senden|Invia senza musica|Enviar sin la música|Enviar sem a música
 Vocal non envoyé|Voice message not sent|Sprachnachricht nicht gesendet|Vocale non inviato|Audio no enviado|Áudio não enviado
 Reprendre|Resume|Fortsetzen|Riprendi|Retomar|Retomar
+Discussions WhatsApp|WhatsApp chats|WhatsApp-Chats|Chat di WhatsApp|Chats de WhatsApp|Conversas do WhatsApp
+Discussion WhatsApp|WhatsApp chat|WhatsApp-Chat|Chat di WhatsApp|Chat de WhatsApp|Conversa do WhatsApp
+Choisir le fichier exporté|Choose the exported file|Exportierte Datei wählen|Scegli il file esportato|Elegir el archivo exportado|Escolher o arquivo exportado
+Lecture du fichier…|Reading the file…|Datei wird gelesen…|Lettura del file…|Leyendo el archivo…|Lendo o arquivo…
+{1} messages|{1} messages|{1} Nachrichten|{1} messaggi|{1} mensajes|{1} mensagens
+Dans WhatsApp, ouvrez une discussion, touchez son nom, puis « Exporter la discussion » et « Enregistrer dans Fichiers ».|In WhatsApp, open a chat, tap its name, then “Export chat” and “Save to Files”.|Öffne in WhatsApp einen Chat, tippe auf den Namen, dann auf „Chat exportieren“ und „In Dateien sichern“.|In WhatsApp apri una chat, tocca il nome, poi “Esporta chat” e “Salva su File”.|En WhatsApp, abre un chat, toca su nombre, luego «Exportar chat» y «Guardar en Archivos».|No WhatsApp, abra uma conversa, toque no nome, depois em “Exportar conversa” e “Salvar em Arquivos”.
+L’archive reste sur cet appareil. Personne d’autre ne la voit, Claude non plus. Elle n’est pas dans la sauvegarde : gardez le fichier d’origine.|The archive stays on this device. Nobody else sees it, nor does Claude. It is not in the backup: keep the original file.|Das Archiv bleibt auf diesem Gerät. Niemand sonst sieht es, auch Claude nicht. Es ist nicht im Backup: Behalte die Originaldatei.|L’archivio resta su questo dispositivo. Nessun altro lo vede, nemmeno Claude. Non è nel backup: conserva il file originale.|El archivo se queda en este dispositivo. Nadie más lo ve, tampoco Claude. No está en la copia de seguridad: guarda el archivo original.|O arquivo fica neste aparelho. Ninguém mais o vê, nem o Claude. Ele não está no backup: guarde o arquivo original.
+Importer la discussion|Import the chat|Chat importieren|Importa la chat|Importar el chat|Importar a conversa
+Importer|Import|Importieren|Importa|Importar|Importar
+Nom de la discussion|Chat name|Name des Chats|Nome della chat|Nombre del chat|Nome da conversa
+Votre nom dans cette discussion|Your name in this chat|Dein Name in diesem Chat|Il tuo nome in questa chat|Tu nombre en este chat|Seu nome nesta conversa
+Choisissez votre nom dans cette discussion.|Choose your name in this chat.|Wähle deinen Namen in diesem Chat.|Scegli il tuo nome in questa chat.|Elige tu nombre en este chat.|Escolha seu nome nesta conversa.
+Choisir|Choose|Wählen|Scegli|Elegir|Escolher
+Remplace l’archive du même nom.|Replaces the archive with the same name.|Ersetzt das Archiv mit demselben Namen.|Sostituisce l’archivio con lo stesso nome.|Sustituye el archivo del mismo nombre.|Substitui o arquivo de mesmo nome.
+Ce fichier ne ressemble pas à un export WhatsApp.|This file does not look like a WhatsApp export.|Diese Datei sieht nicht wie ein WhatsApp-Export aus.|Questo file non sembra un’esportazione di WhatsApp.|Este archivo no parece una exportación de WhatsApp.|Este arquivo não parece uma exportação do WhatsApp.
+Ce fichier est trop gros. Refaites l’export sans les médias.|This file is too big. Export again without media.|Diese Datei ist zu groß. Exportiere erneut ohne Medien.|Questo file è troppo grande. Esporta di nuovo senza media.|Este archivo es demasiado grande. Exporta de nuevo sin archivos multimedia.|Este arquivo é grande demais. Exporte de novo sem mídia.
+Pas assez de place sur cet appareil. Refaites l’export sans les médias.|Not enough space on this device. Export again without media.|Nicht genug Platz auf diesem Gerät. Exportiere erneut ohne Medien.|Spazio insufficiente su questo dispositivo. Esporta di nuovo senza media.|No hay suficiente espacio en este dispositivo. Exporta de nuevo sin archivos multimedia.|Sem espaço suficiente neste aparelho. Exporte de novo sem mídia.
+Ce fichier n’a pas pu être importé.|This file could not be imported.|Diese Datei konnte nicht importiert werden.|Impossibile importare questo file.|No se pudo importar este archivo.|Não foi possível importar este arquivo.
+Cet appareil ne permet pas de garder des archives.|This device cannot keep archives.|Dieses Gerät kann keine Archive speichern.|Questo dispositivo non può conservare archivi.|Este dispositivo no puede guardar archivos.|Este aparelho não pode guardar arquivos.
+Ce fichier ne peut pas être ouvert.|This file cannot be opened.|Diese Datei kann nicht geöffnet werden.|Impossibile aprire questo file.|No se puede abrir este archivo.|Não é possível abrir este arquivo.
+Sur cet appareil seulement|On this device only|Nur auf diesem Gerät|Solo su questo dispositivo|Solo en este dispositivo|Só neste aparelho
+Chercher dans cette discussion|Search this chat|In diesem Chat suchen|Cerca in questa chat|Buscar en este chat|Buscar nesta conversa
+Supprimer cette archive|Delete this archive|Dieses Archiv löschen|Elimina questo archivio|Eliminar este archivo|Apagar este arquivo
+Supprimer cette archive ?|Delete this archive?|Dieses Archiv löschen?|Eliminare questo archivio?|¿Eliminar este archivo?|Apagar este arquivo?
+Elle disparaît de cet appareil. Rien ne change dans WhatsApp.|It disappears from this device. Nothing changes in WhatsApp.|Es verschwindet von diesem Gerät. In WhatsApp ändert sich nichts.|Scompare da questo dispositivo. In WhatsApp non cambia nulla.|Desaparece de este dispositivo. Nada cambia en WhatsApp.|Ele some deste aparelho. Nada muda no WhatsApp.
+Archive supprimée|Archive deleted|Archiv gelöscht|Archivio eliminato|Archivo eliminado|Arquivo apagado
+1 résultat|1 result|1 Ergebnis|1 risultato|1 resultado|1 resultado
+{1} résultats|{1} results|{1} Ergebnisse|{1} risultati|{1} resultados|{1} resultados
+Aucun résultat|No results|Keine Ergebnisse|Nessun risultato|Sin resultados|Nenhum resultado

@@ -3031,3 +3031,105 @@ body:has(#auth:not([hidden])) #tabs {
   background: var(--mine);
   color: #fff;
 }
+/* Archives WhatsApp */
+.waf {
+  display: grid;
+  gap: 6px;
+}
+.waf > span {
+  font-size: 14px;
+  color: var(--dim);
+}
+#abm .wat {
+  font-size: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.waq {
+  padding: 4px 16px 10px;
+  flex: none;
+}
+.waq input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 23px;
+  background: var(--soft);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  appearance: none;
+}
+.wab {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-anchor: none;
+}
+.wab > * {
+  flex: none;
+}
+.wam {
+  align-self: flex-start;
+  max-width: 82%;
+  padding: 8px 12px;
+  border-radius: 18px;
+  background: var(--soft);
+  overflow-wrap: anywhere;
+}
+.wam.me {
+  align-self: flex-end;
+  background: var(--mine);
+  color: #fff;
+}
+.wam .x {
+  white-space: pre-wrap;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.wam b {
+  display: block;
+  font-size: 14px;
+}
+.wam > small {
+  display: block;
+  text-align: right;
+  font-size: 12px;
+  color: var(--dim);
+}
+.wam.me > small {
+  color: #ffffffc7;
+}
+.wam img {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+  background: light-dark(#0001, #fff2);
+  object-fit: cover;
+  border-radius: 12px;
+}
+.wam audio {
+  width: 240px;
+  max-width: 100%;
+}
+.war {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--soft);
+  overflow-wrap: anywhere;
+}
+.war b {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.war small {
+  font-weight: 400;
+  color: var(--dim);
+}

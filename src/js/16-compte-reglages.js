@@ -520,6 +520,7 @@ function settings() {
         '',
         set(ADD, 'Inviter un proche', invite),
         api.mkPriv && set(LOCK, 'Conversations privées', pvSettings),
+        window.indexedDB && set('M12 4v11M7 10l5 5 5-5M4 20h16', 'Discussions WhatsApp', waUI),
         mcp.allowed && set(PLUG, 'Connecteur Claude', mcpUI, { v: mcp.since ? 'Branché' : '' }),
         !aiSt.on && aiSt.can_ask && set(I.ai, 'Demander l’accès à Claude', askAiUI),
         api.pass && set('M7 11h10v9H7zM9 11V8a3 3 0 016 0v3', 'Changer mon mot de passe', passUI),
