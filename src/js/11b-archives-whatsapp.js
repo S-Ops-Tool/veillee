@@ -340,6 +340,92 @@ function waConfirm(file, r, L) {
     ),
   );
 }
+// Texte d'un message : liens cliquables, et une carte pour les sites connus.
+// Les liens courts Google Maps ne sont pas dépliés : cela passerait par le serveur.
+function waTexte(t) {
+  const x = el('div', { className: 'x' }),
+    cartes = [];
+  let i = 0;
+  const pose = (s) => s.trim() && x.append(brut(s));
+  for (const m of t.matchAll(urlRe)) {
+    const u = urlNet(m[0]),
+      l = linkOf(u),
+      s = l && l.k !== 'map' ? linkCard(l) : siteOf(u) && siteCard(siteOf(u));
+    pose(t.slice(i, m.index));
+    if (s) cartes.push(s);
+    else
+      x.append(
+        el(
+          'a',
+          { href: u, target: '_blank', rel: 'noopener noreferrer' },
+          brut(
+            l
+              ? '📍 Google Maps'
+              : u.length > 60
+                ? u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 42) + '…'
+                : u,
+          ),
+        ),
+      );
+    i = m.index + u.length;
+  }
+  pose(t.slice(i));
+  return [x.childNodes.length > 0 && x, ...cartes];
+}
+// WhatsApp exporte une photo HD deux fois : en qualité normale, puis en HD. On garde la plus nette.
+// Rien n'est effacé : l'autre est seulement masquée, et uniquement si les deux images sont les mêmes.
+async function waEmpreinte(b) {
+  const im = await createImageBitmap(b),
+    r = im.width / im.height,
+    c = el('canvas', { width: 256, height: 256 }),
+    g = c.getContext('2d', { willReadFrequently: true });
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(im, 0, 0, 256, 256);
+  im.close();
+  const d = g.getImageData(0, 0, 256, 256).data,
+    v = new Float32Array(768);
+  for (let y = 0; y < 256; y++)
+    for (let x = 0; x < 256; x++)
+      for (let k = 0; k < 3; k++) v[((y >> 4) * 16 + (x >> 4)) * 3 + k] += d[(y * 256 + x) * 4 + k] / 256;
+  return { r, v };
+}
+const waPareil = (a, b) => {
+  if (Math.abs(a.r / b.r - 1) > 0.015) return false;
+  let s = 0,
+    max = 0;
+  for (let i = 0; i < 768; i++) {
+    const e = Math.abs(a.v[i] - b.v[i]);
+    s += e;
+    max = Math.max(max, e);
+  }
+  return s / 768 < 2.5 && max < 24;
+};
+async function waDoubles(a, M, Z, masquer, fini) {
+  const V = new Map(),
+    img = (m) => m.f && /^image\/(jpeg|png|webp)$/.test(waType(m.f)),
+    emp = async (i) => {
+      if (!V.has(i)) V.set(i, await waEmpreinte(await waOut(Z, a.noms[M[i].f], M[i].f)).catch(() => null));
+      return V.get(i);
+    };
+  for (let i = M.length - 1; i > 0; i--) {
+    if (!img(M[i]) || M[i].d) continue;
+    for (let j = i - 1; j >= 0 && j > i - 40 && M[i].t - M[j].t <= 9e4; j--) {
+      const x = M[i],
+        y = M[j];
+      if (fini()) return false;
+      if (!img(y) || y.d || y.k !== x.k || y.x !== x.x) continue;
+      const p = await emp(i),
+        q = await emp(j);
+      if (!p || !q || !waPareil(p, q)) continue;
+      const k = a.noms[x.f].t >= a.noms[y.f].t ? j : i;
+      M[k].d = 1;
+      masquer(k);
+      break;
+    }
+    if (V.size > 60) for (const k of V.keys()) if (k > i) V.delete(k);
+  }
+  return true;
+}
 async function waOpen(a) {
   const M = await waDb(['messages'], (s) => s.get(a.id)),
     Z = Object.keys(a.noms).length ? await waDb(['fichiers'], (s) => s.get(a.id)) : null;
@@ -399,11 +485,17 @@ async function waOpen(a) {
   };
   const heure = (t) => new Date(t).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' }),
     jour = (i) => new Date(M[i].t).toDateString();
+  const avant = (i) => {
+    do i--;
+    while (M[i]?.d);
+    return i;
+  };
   const bulle = (i) => {
     const m = M[i],
-      p = M[i - 1],
+      p = M[avant(i)],
       out = [];
     if (!p || jour(i) !== jour(i - 1)) out.push(el('p', { className: 'day' }, brut(waJour(m.t))));
+    if (m.d) return out;
     if (m.k < 0) out.push(el('p', { className: 'day', 'data-i': i }, brut(m.x)));
     else {
       const b = el(
@@ -414,7 +506,9 @@ async function waOpen(a) {
           (!p || p.k !== m.k || out.length > 0) &&
           el('b', {}, brut(a.qui[m.k])),
         m.f && piece(m.f),
-        m.x && el('div', { className: 'x' }, brut(m.x)),
+        ...(m.x && !(m.f && p?.f && !p.d && p.k === m.k && p.x === m.x && m.t - p.t < 9e4)
+          ? waTexte(m.x)
+          : []),
         el('small', {}, brut(heure(m.t))),
       );
       b.dataset.i = i;
@@ -462,6 +556,7 @@ async function waOpen(a) {
     const R = [];
     let n = 0;
     for (let i = M.length - 1; i >= 0; i--) {
+      if (M[i].d) continue;
       const t = waNorm((M[i].k < 0 ? '' : a.qui[M[i].k]) + ' ' + M[i].x);
       if (mots.every((w) => t.includes(w)) && ++n <= 100) R.push(i);
     }
@@ -555,4 +650,39 @@ async function waOpen(a) {
   );
   V.hidden = false;
   bas();
+  if (Z && !a.dbl)
+    waDoubles(
+      a,
+      M,
+      Z,
+      (i) => {
+        const x = bd.querySelector(`.wam[data-i="${i}"]`);
+        if (!x) return;
+        const fond = bd.scrollHeight - bd.scrollTop - bd.clientHeight < 5,
+          h = bd.scrollHeight,
+          haut = x.getBoundingClientRect().bottom < bd.getBoundingClientRect().top + 40;
+        x.remove();
+        // La légende était peut-être portée par la photo masquée
+        for (let j = i + 1; j < i + 6 && j < fin; j++) {
+          const y = !M[j].d && M[j].f && bd.querySelector(`.wam[data-i="${j}"]`);
+          if (y) y.replaceWith(bulle(j).at(-1));
+        }
+        if (fond) bd.scrollTop = bd.scrollHeight;
+        else if (haut) bd.scrollTop -= h - bd.scrollHeight;
+      },
+      () => !bd.isConnected || V.hidden,
+    )
+      .then((tout) => {
+        if (!tout) return;
+        a.dbl = 1;
+        return waDb(
+          ['fiches', 'messages'],
+          (x, y) => {
+            x.put(a, a.id);
+            y.put(M, a.id);
+          },
+          'readwrite',
+        );
+      })
+      .catch((e) => console.warn(e));
 }

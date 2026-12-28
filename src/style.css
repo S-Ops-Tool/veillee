@@ -3133,3 +3133,35 @@ body:has(#auth:not([hidden])) #tabs {
   font-weight: 400;
   color: var(--dim);
 }
+.lk.sit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  text-decoration: none;
+}
+.lk.sit > span:last-child {
+  min-width: 0;
+}
+.lk.sit small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lk .ini {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+}
+.wam .lk {
+  max-width: 100%;
+  color: var(--ink);
+}
+.wam .x a {
+  color: inherit;
+}

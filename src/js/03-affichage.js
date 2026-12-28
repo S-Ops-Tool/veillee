@@ -85,6 +85,67 @@ const linkOf = (s) => {
   );
   return g ? { k: 'map', u: g[0], id: g[1] } : null;
 };
+// Sites reconnus à leur adresse seule : une carte nette, sans rien demander au site
+const SITES = [
+  [/^chat(gpt|\.openai)\.com$/, 'ChatGPT', 'IA', '#0d6b55', [[/^\/share\//, 'Conversation ChatGPT']]],
+  [/^claude\.ai$/, 'Claude', 'IA', '#a34a2b', [[/^\/share\//, 'Conversation Claude']]],
+  [
+    /^(instagram\.com|instagr\.am)$/,
+    'Instagram',
+    'IG',
+    '#a3246f',
+    [
+      [/\/reels?\//, 'Réel Instagram'],
+      [/\/(p|tv)\//, 'Publication Instagram'],
+      [/^\/stories\//, 'Story Instagram'],
+      [/^\/[\w.]+\/?$/, 'Profil Instagram'],
+    ],
+  ],
+  [/^(vm\.|vt\.)?tiktok\.com$/, 'TikTok', 'TT', '#24242b', [[/./, 'Vidéo TikTok']]],
+  [/^(m\.)?facebook\.com$|^fb\.watch$/, 'Facebook', 'FB', '#1a56b0', []],
+  [/^linkedin\.com$|^lnkd\.in$/, 'LinkedIn', 'in', '#0a5a9c', []],
+  [/^(open\.)?spotify\.(com|link)$/, 'Spotify', '♪', '#17803d', []],
+  [/^(youtube\.com|m\.youtube\.com|youtu\.be)$/, 'YouTube', '▶', '#b3141c', []],
+];
+const urlRe = /https?:\/\/[^\s<>"]+/g,
+  urlNet = (u) => u.replace(/[)\].,;:!?»”’']+$/, '');
+function siteOf(u) {
+  try {
+    const x = new URL(u),
+      h = x.hostname.replace(/^www\./, ''),
+      s = SITES.find((q) => q[0].test(h));
+    return s && { u, n: s[1], i: s[2], c: s[3], t: s[4].find((q) => q[0].test(x.pathname))?.[1] || s[1] };
+  } catch {
+    return null;
+  }
+}
+const siteCard = (s) =>
+  el(
+    'a',
+    {
+      className: 'lk sit',
+      href: s.u,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+      onclick: (e) => e.stopPropagation(),
+    },
+    el('span', { className: 'ini', style: 'background:' + s.c, ariaHidden: 'true' }, brut(s.i)),
+    el(
+      'span',
+      {},
+      el('b', {}, s.t),
+      el(
+        'small',
+        {},
+        brut(
+          s.u
+            .replace(/^https?:\/\/(www\.)?/, '')
+            .split(/[?#]/)[0]
+            .slice(0, 60),
+        ),
+      ),
+    ),
+  );
 const SPT = {
   track: 'Titre',
   album: 'Album',
@@ -420,6 +481,11 @@ function rich(s, plain) {
   if (lk) {
     const rest = s.replace(lk.u, '').trim();
     return el('div', {}, rest ? rich(rest) : '', linkCard(lk));
+  }
+  const st = !plain && siteOf(urlNet(s.match(/https:\/\/[^\s<>"]+/)?.[0] || ''));
+  if (st) {
+    const rest = s.replace(st.u, '').trim();
+    return el('div', {}, rest ? rich(rest) : '', siteCard(st));
   }
   const p = el('p', { className: 'sx', dir: 'auto' });
   let i = 0;

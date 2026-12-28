@@ -9,7 +9,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "46"; // même valeur que version.txt
+const APPV = "47"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -3151,6 +3151,38 @@ body:has(#auth:not([hidden])) #tabs {
   font-weight: 400;
   color: var(--dim);
 }
+.lk.sit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  text-decoration: none;
+}
+.lk.sit > span:last-child {
+  min-width: 0;
+}
+.lk.sit small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lk .ini {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+}
+.wam .lk {
+  max-width: 100%;
+  color: var(--ink);
+}
+.wam .x a {
+  color: inherit;
+}
 </style><script>try{const t=JSON.parse(localStorage.look||'{}'),h=document.documentElement;if(/^#[0-9a-f]{6}$/i.test(t.c))h.style.setProperty('--mine',t.c);if(t.m==='light'||t.m==='dark')h.dataset.m=t.m;if(+t.f>=15&&+t.f<=21)h.style.setProperty('--fs',t.f+'px')}catch{}</script></head><body>
 <div id="auth" hidden><div class="hi"><img src="icon-180.png" alt=""><b>Communication</b>Vos proches, et Wikipédia en plus.</div><div class="in" id="inst" hidden style="background:var(--bg);border-radius:28px;width:min(400px,100%)"></div><form class="in"><h2 id="ah">Connexion</h2><p id="hint" style="margin:0" hidden></p><button type="button" class="go" id="gg" hidden>Continuer avec Google</button><div class="or" id="gor" hidden>ou avec un e-mail</div>
 <label class="su" hidden>Votre prénom<input id="aname" maxlength="40" autocomplete="given-name"></label>
@@ -3712,6 +3744,67 @@ const linkOf = (s) => {
   );
   return g ? { k: 'map', u: g[0], id: g[1] } : null;
 };
+// Sites reconnus à leur adresse seule : une carte nette, sans rien demander au site
+const SITES = [
+  [/^chat(gpt|\.openai)\.com$/, 'ChatGPT', 'IA', '#0d6b55', [[/^\/share\//, 'Conversation ChatGPT']]],
+  [/^claude\.ai$/, 'Claude', 'IA', '#a34a2b', [[/^\/share\//, 'Conversation Claude']]],
+  [
+    /^(instagram\.com|instagr\.am)$/,
+    'Instagram',
+    'IG',
+    '#a3246f',
+    [
+      [/\/reels?\//, 'Réel Instagram'],
+      [/\/(p|tv)\//, 'Publication Instagram'],
+      [/^\/stories\//, 'Story Instagram'],
+      [/^\/[\w.]+\/?$/, 'Profil Instagram'],
+    ],
+  ],
+  [/^(vm\.|vt\.)?tiktok\.com$/, 'TikTok', 'TT', '#24242b', [[/./, 'Vidéo TikTok']]],
+  [/^(m\.)?facebook\.com$|^fb\.watch$/, 'Facebook', 'FB', '#1a56b0', []],
+  [/^linkedin\.com$|^lnkd\.in$/, 'LinkedIn', 'in', '#0a5a9c', []],
+  [/^(open\.)?spotify\.(com|link)$/, 'Spotify', '♪', '#17803d', []],
+  [/^(youtube\.com|m\.youtube\.com|youtu\.be)$/, 'YouTube', '▶', '#b3141c', []],
+];
+const urlRe = /https?:\/\/[^\s<>"]+/g,
+  urlNet = (u) => u.replace(/[)\].,;:!?»”’']+$/, '');
+function siteOf(u) {
+  try {
+    const x = new URL(u),
+      h = x.hostname.replace(/^www\./, ''),
+      s = SITES.find((q) => q[0].test(h));
+    return s && { u, n: s[1], i: s[2], c: s[3], t: s[4].find((q) => q[0].test(x.pathname))?.[1] || s[1] };
+  } catch {
+    return null;
+  }
+}
+const siteCard = (s) =>
+  el(
+    'a',
+    {
+      className: 'lk sit',
+      href: s.u,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+      onclick: (e) => e.stopPropagation(),
+    },
+    el('span', { className: 'ini', style: 'background:' + s.c, ariaHidden: 'true' }, brut(s.i)),
+    el(
+      'span',
+      {},
+      el('b', {}, s.t),
+      el(
+        'small',
+        {},
+        brut(
+          s.u
+            .replace(/^https?:\/\/(www\.)?/, '')
+            .split(/[?#]/)[0]
+            .slice(0, 60),
+        ),
+      ),
+    ),
+  );
 const SPT = {
   track: 'Titre',
   album: 'Album',
@@ -4047,6 +4140,11 @@ function rich(s, plain) {
   if (lk) {
     const rest = s.replace(lk.u, '').trim();
     return el('div', {}, rest ? rich(rest) : '', linkCard(lk));
+  }
+  const st = !plain && siteOf(urlNet(s.match(/https:\/\/[^\s<>"]+/)?.[0] || ''));
+  if (st) {
+    const rest = s.replace(st.u, '').trim();
+    return el('div', {}, rest ? rich(rest) : '', siteCard(st));
   }
   const p = el('p', { className: 'sx', dir: 'auto' });
   let i = 0;
@@ -7412,6 +7510,92 @@ function waConfirm(file, r, L) {
     ),
   );
 }
+// Texte d'un message : liens cliquables, et une carte pour les sites connus.
+// Les liens courts Google Maps ne sont pas dépliés : cela passerait par le serveur.
+function waTexte(t) {
+  const x = el('div', { className: 'x' }),
+    cartes = [];
+  let i = 0;
+  const pose = (s) => s.trim() && x.append(brut(s));
+  for (const m of t.matchAll(urlRe)) {
+    const u = urlNet(m[0]),
+      l = linkOf(u),
+      s = l && l.k !== 'map' ? linkCard(l) : siteOf(u) && siteCard(siteOf(u));
+    pose(t.slice(i, m.index));
+    if (s) cartes.push(s);
+    else
+      x.append(
+        el(
+          'a',
+          { href: u, target: '_blank', rel: 'noopener noreferrer' },
+          brut(
+            l
+              ? '📍 Google Maps'
+              : u.length > 60
+                ? u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 42) + '…'
+                : u,
+          ),
+        ),
+      );
+    i = m.index + u.length;
+  }
+  pose(t.slice(i));
+  return [x.childNodes.length > 0 && x, ...cartes];
+}
+// WhatsApp exporte une photo HD deux fois : en qualité normale, puis en HD. On garde la plus nette.
+// Rien n'est effacé : l'autre est seulement masquée, et uniquement si les deux images sont les mêmes.
+async function waEmpreinte(b) {
+  const im = await createImageBitmap(b),
+    r = im.width / im.height,
+    c = el('canvas', { width: 256, height: 256 }),
+    g = c.getContext('2d', { willReadFrequently: true });
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(im, 0, 0, 256, 256);
+  im.close();
+  const d = g.getImageData(0, 0, 256, 256).data,
+    v = new Float32Array(768);
+  for (let y = 0; y < 256; y++)
+    for (let x = 0; x < 256; x++)
+      for (let k = 0; k < 3; k++) v[((y >> 4) * 16 + (x >> 4)) * 3 + k] += d[(y * 256 + x) * 4 + k] / 256;
+  return { r, v };
+}
+const waPareil = (a, b) => {
+  if (Math.abs(a.r / b.r - 1) > 0.015) return false;
+  let s = 0,
+    max = 0;
+  for (let i = 0; i < 768; i++) {
+    const e = Math.abs(a.v[i] - b.v[i]);
+    s += e;
+    max = Math.max(max, e);
+  }
+  return s / 768 < 2.5 && max < 24;
+};
+async function waDoubles(a, M, Z, masquer, fini) {
+  const V = new Map(),
+    img = (m) => m.f && /^image\/(jpeg|png|webp)$/.test(waType(m.f)),
+    emp = async (i) => {
+      if (!V.has(i)) V.set(i, await waEmpreinte(await waOut(Z, a.noms[M[i].f], M[i].f)).catch(() => null));
+      return V.get(i);
+    };
+  for (let i = M.length - 1; i > 0; i--) {
+    if (!img(M[i]) || M[i].d) continue;
+    for (let j = i - 1; j >= 0 && j > i - 40 && M[i].t - M[j].t <= 9e4; j--) {
+      const x = M[i],
+        y = M[j];
+      if (fini()) return false;
+      if (!img(y) || y.d || y.k !== x.k || y.x !== x.x) continue;
+      const p = await emp(i),
+        q = await emp(j);
+      if (!p || !q || !waPareil(p, q)) continue;
+      const k = a.noms[x.f].t >= a.noms[y.f].t ? j : i;
+      M[k].d = 1;
+      masquer(k);
+      break;
+    }
+    if (V.size > 60) for (const k of V.keys()) if (k > i) V.delete(k);
+  }
+  return true;
+}
 async function waOpen(a) {
   const M = await waDb(['messages'], (s) => s.get(a.id)),
     Z = Object.keys(a.noms).length ? await waDb(['fichiers'], (s) => s.get(a.id)) : null;
@@ -7471,11 +7655,17 @@ async function waOpen(a) {
   };
   const heure = (t) => new Date(t).toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' }),
     jour = (i) => new Date(M[i].t).toDateString();
+  const avant = (i) => {
+    do i--;
+    while (M[i]?.d);
+    return i;
+  };
   const bulle = (i) => {
     const m = M[i],
-      p = M[i - 1],
+      p = M[avant(i)],
       out = [];
     if (!p || jour(i) !== jour(i - 1)) out.push(el('p', { className: 'day' }, brut(waJour(m.t))));
+    if (m.d) return out;
     if (m.k < 0) out.push(el('p', { className: 'day', 'data-i': i }, brut(m.x)));
     else {
       const b = el(
@@ -7486,7 +7676,9 @@ async function waOpen(a) {
           (!p || p.k !== m.k || out.length > 0) &&
           el('b', {}, brut(a.qui[m.k])),
         m.f && piece(m.f),
-        m.x && el('div', { className: 'x' }, brut(m.x)),
+        ...(m.x && !(m.f && p?.f && !p.d && p.k === m.k && p.x === m.x && m.t - p.t < 9e4)
+          ? waTexte(m.x)
+          : []),
         el('small', {}, brut(heure(m.t))),
       );
       b.dataset.i = i;
@@ -7534,6 +7726,7 @@ async function waOpen(a) {
     const R = [];
     let n = 0;
     for (let i = M.length - 1; i >= 0; i--) {
+      if (M[i].d) continue;
       const t = waNorm((M[i].k < 0 ? '' : a.qui[M[i].k]) + ' ' + M[i].x);
       if (mots.every((w) => t.includes(w)) && ++n <= 100) R.push(i);
     }
@@ -7627,6 +7820,41 @@ async function waOpen(a) {
   );
   V.hidden = false;
   bas();
+  if (Z && !a.dbl)
+    waDoubles(
+      a,
+      M,
+      Z,
+      (i) => {
+        const x = bd.querySelector(`.wam[data-i="${i}"]`);
+        if (!x) return;
+        const fond = bd.scrollHeight - bd.scrollTop - bd.clientHeight < 5,
+          h = bd.scrollHeight,
+          haut = x.getBoundingClientRect().bottom < bd.getBoundingClientRect().top + 40;
+        x.remove();
+        // La légende était peut-être portée par la photo masquée
+        for (let j = i + 1; j < i + 6 && j < fin; j++) {
+          const y = !M[j].d && M[j].f && bd.querySelector(`.wam[data-i="${j}"]`);
+          if (y) y.replaceWith(bulle(j).at(-1));
+        }
+        if (fond) bd.scrollTop = bd.scrollHeight;
+        else if (haut) bd.scrollTop -= h - bd.scrollHeight;
+      },
+      () => !bd.isConnected || V.hidden,
+    )
+      .then((tout) => {
+        if (!tout) return;
+        a.dbl = 1;
+        return waDb(
+          ['fiches', 'messages'],
+          (x, y) => {
+            x.put(a, a.id);
+            y.put(M, a.id);
+          },
+          'readwrite',
+        );
+      })
+      .catch((e) => console.warn(e));
 }
 // ---------- Notifications ----------
 const IOS =

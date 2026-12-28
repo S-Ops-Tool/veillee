@@ -828,3 +828,10 @@ Archive supprimée|Archive deleted|Archiv gelöscht|Archivio eliminato|Archivo e
 1 résultat|1 result|1 Ergebnis|1 risultato|1 resultado|1 resultado
 {1} résultats|{1} results|{1} Ergebnisse|{1} risultati|{1} resultados|{1} resultados
 Aucun résultat|No results|Keine Ergebnisse|Nessun risultato|Sin resultados|Nenhum resultado
+Conversation ChatGPT|ChatGPT conversation|ChatGPT-Unterhaltung|Conversazione ChatGPT|Conversación de ChatGPT|Conversa do ChatGPT
+Conversation Claude|Claude conversation|Claude-Unterhaltung|Conversazione Claude|Conversación de Claude|Conversa do Claude
+Réel Instagram|Instagram reel|Instagram-Reel|Reel di Instagram|Reel de Instagram|Reel do Instagram
+Publication Instagram|Instagram post|Instagram-Beitrag|Post di Instagram|Publicación de Instagram|Publicação do Instagram
+Story Instagram|Instagram story|Instagram-Story|Storia di Instagram|Historia de Instagram|Story do Instagram
+Profil Instagram|Instagram profile|Instagram-Profil|Profilo Instagram|Perfil de Instagram|Perfil do Instagram
+Vidéo TikTok|TikTok video|TikTok-Video|Video di TikTok|Vídeo de TikTok|Vídeo do TikTok
