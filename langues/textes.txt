@@ -835,3 +835,4 @@ Publication Instagram|Instagram post|Instagram-Beitrag|Post di Instagram|Publica
 Story Instagram|Instagram story|Instagram-Story|Storia di Instagram|Historia de Instagram|Story do Instagram
 Profil Instagram|Instagram profile|Instagram-Profil|Profilo Instagram|Perfil de Instagram|Perfil do Instagram
 Vidéo TikTok|TikTok video|TikTok-Video|Video di TikTok|Vídeo de TikTok|Vídeo do TikTok
+Cette archive ne peut pas être ouverte.|This archive cannot be opened.|Dieses Archiv kann nicht geöffnet werden.|Impossibile aprire questo archivio.|No se puede abrir este archivo.|Não é possível abrir este arquivo.

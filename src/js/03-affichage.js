@@ -50,6 +50,17 @@ function drawRooms() {
       );
     }),
   );
+  if (waN.n === undefined) waCompte();
+  if (waN.n)
+    $('rooms').prepend(
+      el(
+        'button',
+        { className: 'arch', onclick: waUI },
+        ico(ARC, 22),
+        el('span', {}, 'Discussions WhatsApp'),
+        String(waN.n),
+      ),
+    );
   if (A.length)
     $('rooms').prepend(
       el(

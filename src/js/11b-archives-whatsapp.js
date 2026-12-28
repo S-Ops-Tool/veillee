@@ -20,6 +20,20 @@ const waDb = (s, f, mode = 'readonly') =>
   });
 const waList = async () =>
   (await waDb(['fiches'], (s) => s.getAll())).filter((a) => a.user === me).sort((x, y) => y.to - x.to);
+// Nombre d'archives, pour la ligne en haut des Discussions
+const waN = {};
+async function waCompte() {
+  waN.n = 0;
+  if (!me || !window.indexedDB) return void delete waN.n;
+  try {
+    waN.n = (await waList()).length;
+    if (waN.n) drawRooms();
+  } catch {}
+}
+const waRefaire = () => {
+  delete waN.n;
+  drawRooms();
+};
 const waDel = (id) =>
   waDb(['fiches', 'messages', 'fichiers'], (...s) => s.forEach((x) => x.delete(id)), 'readwrite');
 const waWipe = async () => {
@@ -230,7 +244,7 @@ async function waUI() {
           className: 'ln',
           onclick: () => {
             close();
-            waOpen(a).catch(waErr);
+            waOpen(a).catch(() => toast('Cette archive ne peut pas être ouverte.'));
           },
         },
         av(a.title, true),
@@ -329,6 +343,7 @@ function waConfirm(file, r, L) {
               'readwrite',
             );
             close();
+            waRefaire();
             await waOpen(f);
           } catch (x) {
             waErr(x);
@@ -400,12 +415,32 @@ const waPareil = (a, b) => {
   }
   return s / 768 < 2.5 && max < 24;
 };
+// Taille d'une photo JPEG lue dans ses premiers octets, sans décoder l'image
+async function waDim(b) {
+  const v = new DataView(await b.slice(0, 262144).arrayBuffer());
+  if (v.byteLength < 4 || v.getUint16(0) !== 0xffd8) return null;
+  for (let i = 2; i + 9 < v.byteLength;) {
+    if (v.getUint8(i) !== 0xff) return null;
+    const t = v.getUint8(i + 1);
+    if (t >= 0xc0 && t <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(t)) {
+      const x = [v.getUint16(i + 5), v.getUint16(i + 7)];
+      return { g: Math.max(...x), r: Math.max(...x) / Math.min(...x) };
+    }
+    i += 2 + v.getUint16(i + 2);
+  }
+  return null;
+}
 async function waDoubles(a, M, Z, masquer, fini) {
   const V = new Map(),
     img = (m) => m.f && /^image\/(jpeg|png|webp)$/.test(waType(m.f)),
     emp = async (i) => {
       if (!V.has(i)) V.set(i, await waEmpreinte(await waOut(Z, a.noms[M[i].f], M[i].f)).catch(() => null));
       return V.get(i);
+    },
+    D = new Map(),
+    dim = async (i) => {
+      if (!D.has(i)) D.set(i, await waDim(await waOut(Z, a.noms[M[i].f], M[i].f)).catch(() => null));
+      return D.get(i);
     };
   for (let i = M.length - 1; i > 0; i--) {
     if (!img(M[i]) || M[i].d) continue;
@@ -414,6 +449,10 @@ async function waDoubles(a, M, Z, masquer, fini) {
         y = M[j];
       if (fini()) return false;
       if (!img(y) || y.d || y.k !== x.k || y.x !== x.x) continue;
+      // Décoder une photo HD coûte beaucoup de mémoire : seulement si les tailles laissent penser à un doublon
+      const [X, Y] = [await dim(i), await dim(j)];
+      if (X && Y && (Math.abs(X.r / Y.r - 1) > 0.015 || (X.g === Y.g && !x.x))) continue;
+      await new Promise((y) => setTimeout(y, 60));
       const p = await emp(i),
         q = await emp(j);
       if (!p || !q || !waPareil(p, q)) continue;
@@ -422,7 +461,7 @@ async function waDoubles(a, M, Z, masquer, fini) {
       masquer(k);
       break;
     }
-    if (V.size > 60) for (const k of V.keys()) if (k > i) V.delete(k);
+    if (V.size > 6) for (const k of V.keys()) if (k > i) V.delete(k);
   }
   return true;
 }
@@ -631,6 +670,7 @@ async function waOpen(a) {
                       await waDel(a.id);
                       close();
                       unalbum();
+                      waRefaire();
                       toast('Archive supprimée');
                     } catch (e) {
                       oops(e);
@@ -650,7 +690,10 @@ async function waOpen(a) {
   );
   V.hidden = false;
   bas();
-  if (Z && !a.dbl)
+  // Noté avant de commencer : si l'iPhone manque de mémoire et relance l'app, on ne recommence pas en boucle
+  if (Z && !a.dbl) {
+    a.dbl = -1;
+    await waDb(['fiches'], (s) => s.put(a, a.id), 'readwrite').catch(() => {});
     waDoubles(
       a,
       M,
@@ -673,8 +716,7 @@ async function waOpen(a) {
       () => !bd.isConnected || V.hidden,
     )
       .then((tout) => {
-        if (!tout) return;
-        a.dbl = 1;
+        a.dbl = tout ? 1 : 0;
         return waDb(
           ['fiches', 'messages'],
           (x, y) => {
@@ -685,4 +727,5 @@ async function waOpen(a) {
         );
       })
       .catch((e) => console.warn(e));
+  }
 }
