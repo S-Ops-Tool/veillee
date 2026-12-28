@@ -156,6 +156,7 @@ async function open(id) {
   msgs = [];
   more = false;
   shown = 0;
+  if (waJ[id]) waJ[id].n = 150;
   atEnd = true;
   $('down').hidden = true;
   paintWall();

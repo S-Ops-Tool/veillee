@@ -23,14 +23,26 @@ const waList = async () =>
 // Nombre d'archives, pour la ligne en haut des Discussions
 const waN = {};
 async function waCompte() {
+  if (!me || !window.indexedDB || !rooms.length) return;
   waN.n = 0;
-  if (!me || !window.indexedDB) return void delete waN.n;
   try {
-    waN.n = (await waList()).length;
+    const L = await waList();
+    // Archives importées avant la version 49 : rangées dans la conversation du même nom
+    for (const a of L)
+      if (a.room === undefined) {
+        const r = waSalle(a.title);
+        await waLier(a, r && !L.some((o) => o.room === r) ? r : null);
+      }
+    for (const a of L) if (a.room && !waJ[a.room] && rooms.some((r) => r.id === a.room)) await waJoindre(a);
+    waN.n = L.filter((a) => !a.room).length;
     if (waN.n) drawRooms();
-  } catch {}
+    if (cur && waJ[cur]) drawMsgs();
+  } catch (e) {
+    console.warn(e);
+  }
 }
 const waRefaire = () => {
+  waOubli();
   delete waN.n;
   drawRooms();
 };
@@ -253,6 +265,14 @@ async function waUI() {
           { style: 'flex:1;min-width:0' },
           brut(a.title),
           el('small', { style: 'display:block' }, a.n.toLocaleString(LOC) + ' messages'),
+          a.room &&
+            rooms.some((r) => r.id === a.room) &&
+            el(
+              'small',
+              { style: 'display:block' },
+              'Dans la conversation ',
+              brut(rn(rooms.find((r) => r.id === a.room))),
+            ),
         ),
       ),
     ),
@@ -267,10 +287,17 @@ async function waUI() {
     el(
       'small',
       {},
-      'L’archive reste sur cet appareil. Personne d’autre ne la voit, Claude non plus. Elle n’est pas dans la sauvegarde : gardez le fichier d’origine.',
+      'Les messages importés restent sur cet appareil. Personne d’autre ne les voit, Claude non plus. Ils ne sont pas dans la sauvegarde : gardez le fichier d’origine.',
     ),
   );
 }
+const waChoix = (id) =>
+  el(
+    'select',
+    { ariaLabel: 'Afficher dans' },
+    el('option', { value: '' }, 'Garder à part'),
+    ...waSalles().map((r) => el('option', { value: r.id, selected: r.id === id }, brut(rn(r)))),
+  );
 function waConfirm(file, r, L) {
   const vus = r.qui.filter((_, k) => r.msgs.some((m) => m.k === k)),
     moi = waNorm(people[me] || ''),
@@ -296,6 +323,7 @@ function waConfirm(file, r, L) {
     ),
     de = r.msgs.reduce((x, m) => Math.min(x, m.t), Infinity),
     a = r.msgs.reduce((x, m) => Math.max(x, m.t), 0),
+    dans = waChoix(waSalle(base || vus.find((x) => x !== devine) || '', true)),
     double = el('small', { hidden: true }, 'Remplace l’archive du même nom.'),
     voir = () => (double.hidden = !L.some((x) => x.title === titre.value.trim()));
   titre.oninput = voir;
@@ -311,6 +339,7 @@ function waConfirm(file, r, L) {
     el('label', { className: 'waf' }, el('span', {}, 'Nom de la discussion'), titre),
     double,
     el('label', { className: 'waf' }, el('span', {}, 'Votre nom dans cette discussion'), qui),
+    el('label', { className: 'waf' }, el('span', {}, 'Afficher dans'), dans),
     el(
       'button',
       {
@@ -342,9 +371,19 @@ function waConfirm(file, r, L) {
               },
               'readwrite',
             );
+            await waLier(f, dans.value);
             close();
-            waRefaire();
-            await waOpen(f);
+            waOubli();
+            if (f.room) {
+              await waJoindre(f, r.msgs);
+              delete waN.n;
+              drawRooms();
+              if (cur !== f.room) await open(f.room);
+              else drawMsgs(true);
+            } else {
+              waRefaire();
+              await waOpen(f);
+            }
           } catch (x) {
             waErr(x);
             waUI();
@@ -465,21 +504,12 @@ async function waDoubles(a, M, Z, masquer, fini) {
   }
   return true;
 }
-async function waOpen(a) {
-  const M = await waDb(['messages'], (s) => s.get(a.id)),
-    Z = Object.keys(a.noms).length ? await waDb(['fichiers'], (s) => s.get(a.id)) : null;
-  if (!M) throw Error('absente');
-  // Archives importées avant la version 46 : retrouve leurs photos sans réimporter
-  if (Z) for (const m of M) if (!m.f) [m.x, m.f] = waPiece(m.x, a.noms);
-  const V = $('abm'),
-    urls = {},
-    bd = el('div', { className: 'bd wab', tabIndex: -1 }),
-    PAS = 80;
-  let de = 0,
-    fin = 0,
-    res = false,
-    att;
-  const prendre = async (n) => (urls[n] ??= URL.createObjectURL(await waOut(Z, a.noms[n], n)));
+// Dessine les messages d'une archive, seule ou fondue dans une conversation
+function waVue(a, M, root, joint) {
+  const urls = {};
+  let Z;
+  const zip = async () => (Z ??= await waDb(['fichiers'], (s) => s.get(a.id)));
+  const prendre = async (n) => (urls[n] ??= URL.createObjectURL(await waOut(await zip(), a.noms[n], n)));
   const vue = new IntersectionObserver(
     (l) =>
       l.forEach((x) => {
@@ -489,7 +519,7 @@ async function waOpen(a) {
           .then((u) => (x.target.src = u))
           .catch(() => x.target.replaceWith(brut(x.target.dataset.f)));
       }),
-    { root: bd, rootMargin: '400px' },
+    { root: root(), rootMargin: '400px' },
   );
   const piece = (n) => {
     const t = waType(n).split('/')[0];
@@ -533,13 +563,13 @@ async function waOpen(a) {
     const m = M[i],
       p = M[avant(i)],
       out = [];
-    if (!p || jour(i) !== jour(i - 1)) out.push(el('p', { className: 'day' }, brut(waJour(m.t))));
+    if (!joint && (!p || jour(i) !== jour(i - 1))) out.push(el('p', { className: 'day' }, brut(waJour(m.t))));
     if (m.d) return out;
     if (m.k < 0) out.push(el('p', { className: 'day', 'data-i': i }, brut(m.x)));
     else {
       const b = el(
         'div',
-        { className: 'wam' + (m.k === a.moi ? ' me' : '') },
+        { className: (joint ? 'm end wam' : 'wam') + (m.k === a.moi ? ' me' : '') },
         m.k !== a.moi &&
           a.qui.length > 2 &&
           (!p || p.k !== m.k || out.length > 0) &&
@@ -548,13 +578,163 @@ async function waOpen(a) {
         ...(m.x && !(m.f && p?.f && !p.d && p.k === m.k && p.x === m.x && m.t - p.t < 9e4)
           ? waTexte(m.x)
           : []),
-        el('small', {}, brut(heure(m.t))),
+        joint
+          ? el('div', { className: 't' }, brut('WhatsApp · ' + heure(m.t)))
+          : el('small', {}, brut(heure(m.t))),
       );
       b.dataset.i = i;
       out.push(b);
     }
     return out;
   };
+  return { bulle, vue, urls };
+}
+async function waTri(a, M, masquer, fini) {
+  if (a.dbl || !Object.keys(a.noms).length) return;
+  try {
+    const Z = await waDb(['fichiers'], (s) => s.get(a.id));
+    // Noté avant de commencer : si l'iPhone manque de mémoire et relance l'app, on ne recommence pas en boucle
+    a.dbl = -1;
+    await waDb(['fiches'], (s) => s.put(a, a.id), 'readwrite');
+    a.dbl = (await waDoubles(a, M, Z, masquer, fini)) ? 1 : 0;
+    await waDb(
+      ['fiches', 'messages'],
+      (x, y) => {
+        x.put(a, a.id);
+        y.put(M, a.id);
+      },
+      'readwrite',
+    );
+  } catch (e) {
+    console.warn(e);
+  }
+}
+async function waCharge(a) {
+  const M = await waDb(['messages'], (s) => s.get(a.id));
+  if (!M) throw Error('absente');
+  // Archives importées avant la version 46 : retrouve leurs photos sans réimporter
+  if (Object.keys(a.noms).length) for (const m of M) if (!m.f) [m.x, m.f] = waPiece(m.x, a.noms);
+  return M;
+}
+// ---- Archive fondue dans une conversation, sur cet appareil seulement ----
+const waJ = {}; // conversation -> { a, M, n, vue, noeuds }
+const waSalles = () => rooms.filter((r) => !r.private && !r.gone && !(!r.is_group && bots.has(other(r))));
+// Même nom ; « Anna Rossi » convient à « Anna » si une seule conversation correspond
+function waSalle(titre, large) {
+  const t = waNorm(titre).trim(),
+    L = waSalles(),
+    e = L.filter((r) => waNorm(rn(r)).trim() === t);
+  if (e.length) return e.length === 1 ? e[0].id : null;
+  const p = large ? L.filter((r) => !r.is_group && waNorm(rn(r)).split(/\s/)[0] === t.split(/\s/)[0]) : [];
+  return p.length === 1 ? p[0].id : null;
+}
+async function waLier(a, room) {
+  const L = await waList();
+  // Une archive par conversation
+  for (const o of L)
+    if (room && o.room === room && o.id !== a.id)
+      await waDb(['fiches'], (s) => s.put({ ...o, room: null }, o.id), 'readwrite');
+  a.room = room || null;
+  await waDb(['fiches'], (s) => s.put(a, a.id), 'readwrite');
+}
+async function waJoindre(a, M) {
+  M ??= await waCharge(a);
+  const J = { a, M, n: 150, noeuds: new Map(), ...waVue(a, M, () => $('msgs'), true) };
+  waJ[a.room] = J;
+  return J;
+}
+const waOubli = () => {
+  for (const r in waJ) {
+    waJ[r].vue.disconnect();
+    Object.values(waJ[r].urls).forEach((u) => URL.revokeObjectURL(u));
+    delete waJ[r];
+  }
+};
+// Mélange les messages de la conversation (déjà dessinés) et ceux de l'archive, dans l'ordre des dates
+function waMele(L, J) {
+  const deb = more && L.length ? L[0].t : -Infinity,
+    M = J.M;
+  let i = M.length;
+  while (i > 0 && M[i - 1].t >= deb) i--;
+  const out = [];
+  let k = 0;
+  for (; i < M.length; i++) {
+    if (M[i].d) continue;
+    while (k < L.length && L[k].t < M[i].t) out.push(L[k++]);
+    out.push({ t: M[i].t, wa: i });
+  }
+  out.push(...L.slice(k));
+  J.total = out.length;
+  J.rang = (i) => out.findIndex((q) => q.wa === i);
+  J.reste = Math.max(0, out.length - J.n);
+  const v = out.slice(J.reste);
+  for (const q of v)
+    if (q.wa !== undefined) {
+      if (!J.noeuds.has(q.wa)) J.noeuds.set(q.wa, J.bulle(q.wa).at(-1));
+      q.e = J.noeuds.get(q.wa);
+    }
+  return v;
+}
+let waAv = false;
+async function waAvant() {
+  const J = waJ[cur];
+  if (!J || waAv) return;
+  waAv = true;
+  J.n += 100;
+  try {
+    if (J.reste > 0) drawMsgs();
+    else if (more) await older();
+  } finally {
+    setTimeout(() => (waAv = false), 80);
+  }
+}
+$('msgs').addEventListener(
+  'scroll',
+  () => {
+    const J = waJ[cur];
+    if (J && (J.reste > 0 || more) && $('msgs').scrollTop < 500 && !atEnd) waAvant();
+  },
+  { passive: true },
+);
+async function waAller(room, i) {
+  if (cur !== room) await open(room);
+  const J = waJ[room];
+  if (!J) return;
+  for (let k = 0; k < 15 && more && +new Date(msgs[0]?.created_at) > J.M[i].t; k++) await older();
+  J.n = 1e9;
+  drawMsgs();
+  const e = J.noeuds.get(i);
+  // Ne garde que le nécessaire autour du message trouvé
+  J.n = J.total - J.rang(i) + 60;
+  drawMsgs();
+  atEnd = false;
+  e?.scrollIntoView({ block: 'center' });
+  e?.classList.add('flash');
+}
+function waTrouve(w) {
+  const mots = w.map(waNorm).filter((x) => x.length > 1),
+    R = [];
+  if (!mots.length) return R;
+  for (const room in waJ) {
+    const { M } = waJ[room];
+    for (let i = M.length - 1, n = 0; i >= 0 && n < 30; i--)
+      if (!M[i].d && M[i].k >= 0 && M[i].x) {
+        const t = waNorm(M[i].x);
+        if (mots.every((q) => t.includes(q))) n = R.push({ room, i, t: M[i].t });
+      }
+  }
+  return R.sort((x, y) => y.t - x.t).slice(0, 30);
+}
+async function waOpen(a) {
+  const M = await waCharge(a);
+  const V = $('abm'),
+    bd = el('div', { className: 'bd wab', tabIndex: -1 }),
+    PAS = 80;
+  let de = 0,
+    fin = 0,
+    res = false,
+    att;
+  const { bulle, vue, urls } = waVue(a, M, () => bd);
   const suite = (x, y) => Array.from({ length: y - x }, (_, k) => bulle(x + k)).flat();
   const poser = (x, y) => {
     de = Math.max(0, x);
@@ -656,11 +836,53 @@ async function waOpen(a) {
         'button',
         {
           className: 'ic',
+          ariaLabel: 'Afficher dans une conversation',
+          onclick: () => {
+            const c = waChoix(a.room);
+            show(
+              el('h2', {}, 'Afficher dans une conversation'),
+              el(
+                'p',
+                { style: 'margin:0' },
+                'Les messages s’affichent dans la conversation, à leur date, sur cet appareil seulement.',
+              ),
+              c,
+              el(
+                'button',
+                {
+                  className: 'go',
+                  onclick: async () => {
+                    try {
+                      await waLier(a, c.value);
+                      close();
+                      unalbum();
+                      waRefaire();
+                      if (c.value) await open(c.value);
+                    } catch (e) {
+                      oops(e);
+                    }
+                  },
+                },
+                'Valider',
+              ),
+            );
+          },
+        },
+        ico('M4 5h16v11H9l-5 4zM8 9h8M8 12h5', 22),
+      ),
+      el(
+        'button',
+        {
+          className: 'ic',
           ariaLabel: 'Supprimer cette archive',
           onclick: () =>
             show(
               el('h2', {}, 'Supprimer cette archive ?'),
-              el('p', { style: 'margin:0' }, 'Elle disparaît de cet appareil. Rien ne change dans WhatsApp.'),
+              el(
+                'p',
+                { style: 'margin:0' },
+                'Ses messages disparaissent de cet appareil. Rien ne change dans WhatsApp.',
+              ),
               el(
                 'button',
                 {
@@ -691,41 +913,24 @@ async function waOpen(a) {
   V.hidden = false;
   bas();
   // Noté avant de commencer : si l'iPhone manque de mémoire et relance l'app, on ne recommence pas en boucle
-  if (Z && !a.dbl) {
-    a.dbl = -1;
-    await waDb(['fiches'], (s) => s.put(a, a.id), 'readwrite').catch(() => {});
-    waDoubles(
-      a,
-      M,
-      Z,
-      (i) => {
-        const x = bd.querySelector(`.wam[data-i="${i}"]`);
-        if (!x) return;
-        const fond = bd.scrollHeight - bd.scrollTop - bd.clientHeight < 5,
-          h = bd.scrollHeight,
-          haut = x.getBoundingClientRect().bottom < bd.getBoundingClientRect().top + 40;
-        x.remove();
-        // La légende était peut-être portée par la photo masquée
-        for (let j = i + 1; j < i + 6 && j < fin; j++) {
-          const y = !M[j].d && M[j].f && bd.querySelector(`.wam[data-i="${j}"]`);
-          if (y) y.replaceWith(bulle(j).at(-1));
-        }
-        if (fond) bd.scrollTop = bd.scrollHeight;
-        else if (haut) bd.scrollTop -= h - bd.scrollHeight;
-      },
-      () => !bd.isConnected || V.hidden,
-    )
-      .then((tout) => {
-        a.dbl = tout ? 1 : 0;
-        return waDb(
-          ['fiches', 'messages'],
-          (x, y) => {
-            x.put(a, a.id);
-            y.put(M, a.id);
-          },
-          'readwrite',
-        );
-      })
-      .catch((e) => console.warn(e));
-  }
+  waTri(
+    a,
+    M,
+    (i) => {
+      const x = bd.querySelector(`.wam[data-i="${i}"]`);
+      if (!x) return;
+      const fond = bd.scrollHeight - bd.scrollTop - bd.clientHeight < 5,
+        h = bd.scrollHeight,
+        haut = x.getBoundingClientRect().bottom < bd.getBoundingClientRect().top + 40;
+      x.remove();
+      // La légende était peut-être portée par la photo masquée
+      for (let j = i + 1; j < i + 6 && j < fin; j++) {
+        const y = !M[j].d && M[j].f && bd.querySelector(`.wam[data-i="${j}"]`);
+        if (y) y.replaceWith(bulle(j).at(-1));
+      }
+      if (fond) bd.scrollTop = bd.scrollHeight;
+      else if (haut) bd.scrollTop -= h - bd.scrollHeight;
+    },
+    () => !bd.isConnected || V.hidden,
+  );
 }

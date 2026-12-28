@@ -456,6 +456,8 @@ function drawFind() {
     },
     ph = H.filter((m) => m.image_path),
     ot = H.filter((m) => !m.image_path);
+  // Historiques WhatsApp : cherchés sur l'appareil, sans passer par le serveur
+  const wa = S.kind || a?.kind || !w.length ? [] : waTrouve(w);
   if (ph.length)
     P.push(
       el('p', { className: 'gh', style: 'margin:8px 0 6px' }, 'Photos'),
@@ -500,7 +502,35 @@ function drawFind() {
         );
       }),
     );
-  if (S.hits && !H.length && !S.rooms && !S.busy)
+  if (wa.length)
+    P.push(
+      el('p', { className: 'gh', style: 'margin:8px 0 2px' }, 'Historique WhatsApp'),
+      ...wa.map(({ room, i }) => {
+        const J = waJ[room],
+          m = J.M[i],
+          r = rooms.find((x) => x.id === room),
+          q = J.a.qui[m.k];
+        return el(
+          'button',
+          {
+            className: 'row',
+            onclick: () => {
+              findOff();
+              waAller(room, i);
+            },
+          },
+          av(q),
+          el(
+            'span',
+            { className: 'x' },
+            el('b', {}, brut(q + (r && rn(r) !== q ? ' · ' + rn(r) : ''))),
+            el('small', {}, ...hl(m.x, w)),
+          ),
+          el('span', { className: 'z' }, brut(new Date(m.t).toLocaleDateString(LOC))),
+        );
+      }),
+    );
+  if (S.hits && !H.length && !S.rooms && !S.busy && !wa.length)
     P.push(
       el(
         'p',
@@ -518,6 +548,10 @@ async function jump(room, id) {
   $('find').blur();
   if (cur !== room) await open(room);
   for (let i = 0; i < 15 && more && !msgs.some((m) => m.id === id); i++) await older();
+  if (waJ[room] && !document.querySelector(`[data-id="${id}"]`)) {
+    waJ[room].n = 1e9;
+    drawMsgs();
+  }
   const e = document.querySelector(`[data-id="${id}"]`);
   if (e) {
     atEnd = false;

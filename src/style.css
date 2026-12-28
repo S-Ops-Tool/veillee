@@ -3165,3 +3165,13 @@ body:has(#auth:not([hidden])) #tabs {
 .wam .x a {
   color: inherit;
 }
+.m.wam {
+  max-width: min(80%, 460px);
+}
+#msgs .m.wam {
+  background: var(--card);
+  opacity: 0.94;
+}
+#msgs .m.wam.me {
+  background: var(--mine);
+}

@@ -264,10 +264,10 @@ function drawMsgs(stick) {
   const b = $('msgs'),
     low = stick || (atEnd && shown > 0) || b.scrollHeight - b.scrollTop - b.clientHeight < 90,
     fromEnd = b.scrollHeight - b.scrollTop,
+    J = waJ[cur],
+    L = [],
     k = [];
   let day = '';
-  if (more) k.push(el('button', { className: 'alt', onclick: older }, 'Messages précédents'));
-  else k.push(espCard(r));
   for (const [i, m] of msgs.entries()) {
     const near = (x) =>
       x &&
@@ -277,12 +277,6 @@ function drawMsgs(stick) {
     const first = !near(msgs[i - 1]),
       end = !near(msgs[i + 1]),
       emo = m.body && /^(\p{Extended_Pictographic}|\u200d|\ufe0f|\p{Emoji_Modifier}){1,12}$/u.test(m.body);
-    const d = new Date(m.created_at).toLocaleDateString(LOC, {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-    });
-    if (d !== day) k.push(el('div', { className: 'day' }, (day = d)));
     const im = m.image_path && el('img', { alt: 'Photo' });
     if (im)
       api
@@ -301,8 +295,9 @@ function drawMsgs(stick) {
     const rx = {};
     (m.reactions || []).forEach((x) => (rx[x.emoji] = (rx[x.emoji] || 0) + 1));
     const has = Object.keys(rx).length > 0;
-    k.push(
-      el(
+    L.push({
+      t: +new Date(m.created_at),
+      e: el(
         'div',
         {
           className:
@@ -414,11 +409,42 @@ function drawMsgs(stick) {
               .join('  '),
           ),
       ),
-    );
+    });
+  }
+  // Historique WhatsApp importé : fondu à sa date, sur cet appareil seulement
+  const V = J ? waMele(L, J) : L,
+    an = new Date().getFullYear();
+  if (more || J?.reste)
+    k.push(el('button', { className: 'alt', onclick: J ? waAvant : older }, 'Messages précédents'));
+  else k.push(espCard(r));
+  for (const q of V) {
+    const D = new Date(q.t),
+      d = D.toLocaleDateString(LOC, {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: D.getFullYear() === an ? undefined : 'numeric',
+      });
+    if (d !== day) k.push(el('div', { className: 'day' }, (day = d)));
+    k.push(q.e);
   }
   shown = Math.max(shown, ...msgs.map((m) => m.id));
   b.replaceChildren(...k.filter(Boolean));
   b.scrollTop = low ? b.scrollHeight : b.scrollHeight - fromEnd;
+  if (J && !J.a.dbl && !J.tri) {
+    J.tri = true;
+    const id = cur;
+    waTri(
+      J.a,
+      J.M,
+      (i) => {
+        for (let j = i; j < i + 6; j++) J.noeuds.delete(j);
+        clearTimeout(J.att);
+        J.att = setTimeout(() => cur === id && drawMsgs(), 400);
+      },
+      () => waJ[id] !== J,
+    );
+  }
 }
 // Appui long : menu. Double appui : cœur.
 let held = false;
