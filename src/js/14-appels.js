@@ -1,6 +1,23 @@
 // ---------- Appels à deux (WebRTC) ----------
 let call = null;
 const ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }] };
+// Relais : indispensable quand un réseau mobile et un Wi-Fi ne peuvent pas se joindre directement.
+// L'accès dure 12 h ; on le renouvelle après 6 h. Sans relais, l'appel est tenté en direct.
+let relaisT = 0,
+  relaisP = null;
+const relais = () => {
+  if (!api?.relais || Date.now() - relaisT < 216e5) return Promise.resolve();
+  relaisP ??= api
+    .relais()
+    .then((r) => {
+      if (!r?.iceServers?.length) return;
+      ICE.iceServers = r.iceServers;
+      relaisT = Date.now();
+    })
+    .catch((e) => console.warn(e))
+    .finally(() => (relaisP = null));
+  return Promise.race([relaisP, new Promise((y) => setTimeout(y, 3000))]);
+};
 const TEL = 'M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z',
   X = 'M6 6l12 12M18 6L6 18';
 const mediaFor = (v) =>
@@ -89,6 +106,7 @@ function callUI() {
 async function dial(video) {
   if (call || !cur) return;
   const room = cur;
+  relais();
   if (rooms.find((x) => x.id === room)?.is_group) return gAsk(video);
   let local;
   try {
@@ -120,6 +138,7 @@ async function incoming() {
     if (!c || call) return;
     if (!rooms.some((r) => r.id === c.room_id)) await loadRooms();
     if (call || rooms.find((r) => r.id === c.room_id)?.muted) return;
+    relais();
     call = { id: c.id, room: c.room_id, video: c.video, caller: c.caller, last: 0, q: [] };
     close();
     callUI();
@@ -153,6 +172,8 @@ async function accept() {
     clearTimeout(c.to);
     callUI();
     st('Connexion…');
+    await relais();
+    if (call !== c) return;
     peer(c);
     await api.signal(c.id, { t: 'accept' });
   } catch (e) {
@@ -179,19 +200,39 @@ function peer(c) {
     if (call !== c) return;
     if (p.connectionState === 'connected') {
       clearTimeout(c.ct);
+      clearTimeout(c.rt);
+      c.re = 0;
       if (!c.t0) {
         c.t0 = Date.now();
         $('call').classList.add('live');
         c.tk = setInterval(() => st(dur(c)), 1000);
         st('0:00');
       }
-    } else if (p.connectionState === 'disconnected') st('Reconnexion…');
-    else if (p.connectionState === 'failed')
+    } else if (c.t0 && (p.connectionState === 'disconnected' || p.connectionState === 'failed')) {
+      // Passage du Wi-Fi à la 5G en plein appel : on cherche un nouveau chemin avant d'abandonner
+      st('Reconnexion…');
+      clearTimeout(c.rt);
+      c.rt = setTimeout(() => renouer(c), p.connectionState === 'failed' ? 0 : 2500);
+    } else if (p.connectionState === 'failed')
       hang('Connexion impossible entre ces deux réseaux. Essayez en Wi-Fi.');
   };
   c.ct = setTimeout(() => {
     if (call === c && !c.t0) hang('Connexion impossible entre ces deux réseaux. Essayez en Wi-Fi.');
   }, 25e3);
+}
+async function renouer(c) {
+  if (call !== c || !c.pc || c.pc.connectionState === 'connected') return;
+  c.re = (c.re || 0) + 1;
+  if (c.re > 5) return hang('L’appel a été coupé.');
+  clearTimeout(c.rt);
+  c.rt = setTimeout(() => renouer(c), 6000);
+  try {
+    if (!c.out) return await api.signal(c.id, { t: 're' });
+    await c.pc.setLocalDescription(await c.pc.createOffer({ iceRestart: true }));
+    await api.signal(c.id, { sdp: c.pc.localDescription.toJSON() });
+  } catch (e) {
+    console.warn(e);
+  }
 }
 const dur = (c) => {
   const s = Math.round((Date.now() - c.t0) / 1000);
@@ -238,9 +279,17 @@ async function sig(c, d) {
     clearTimeout(c.to);
     tone(false);
     st('Connexion…');
+    await relais();
+    if (call !== c) return;
     peer(c);
     await c.pc.setLocalDescription(await c.pc.createOffer());
     await api.signal(c.id, { sdp: c.pc.localDescription.toJSON() });
+  } else if (d.t === 're' && c.out && c.pc) {
+    if (Date.now() - (c.ra || 0) > 4000) {
+      c.ra = Date.now();
+      await c.pc.setLocalDescription(await c.pc.createOffer({ iceRestart: true }));
+      await api.signal(c.id, { sdp: c.pc.localDescription.toJSON() });
+    }
   } else if (d.sdp && c.pc) {
     await c.pc.setRemoteDescription(d.sdp);
     for (const i of c.q.splice(0)) await c.pc.addIceCandidate(i).catch(() => {});
@@ -269,7 +318,7 @@ function finish(msg) {
   call = null;
   tone(false);
   [c.poll, c.tk].forEach(clearInterval);
-  [c.to, c.ct].forEach(clearTimeout);
+  [c.to, c.ct, c.rt].forEach(clearTimeout);
   c.pc?.close();
   c.local?.getTracks().forEach((t) => t.stop());
   $('call').hidden = true;

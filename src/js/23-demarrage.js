@@ -124,6 +124,7 @@ async function start(uid) {
   }
   loadStat();
   incoming();
+  setTimeout(relais, 4000);
   if (IOS && !APP && !DEMO && !flag('guide') && !$('dlg').open && !mcpWait) {
     mark('guide');
     install();

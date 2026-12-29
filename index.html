@@ -10,7 +10,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "51"; // même valeur que version.txt
+const APPV = "52"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -8800,6 +8800,23 @@ function view(u, i) {
 // ---------- Appels à deux (WebRTC) ----------
 let call = null;
 const ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }] };
+// Relais : indispensable quand un réseau mobile et un Wi-Fi ne peuvent pas se joindre directement.
+// L'accès dure 12 h ; on le renouvelle après 6 h. Sans relais, l'appel est tenté en direct.
+let relaisT = 0,
+  relaisP = null;
+const relais = () => {
+  if (!api?.relais || Date.now() - relaisT < 216e5) return Promise.resolve();
+  relaisP ??= api
+    .relais()
+    .then((r) => {
+      if (!r?.iceServers?.length) return;
+      ICE.iceServers = r.iceServers;
+      relaisT = Date.now();
+    })
+    .catch((e) => console.warn(e))
+    .finally(() => (relaisP = null));
+  return Promise.race([relaisP, new Promise((y) => setTimeout(y, 3000))]);
+};
 const TEL = 'M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z',
   X = 'M6 6l12 12M18 6L6 18';
 const mediaFor = (v) =>
@@ -8888,6 +8905,7 @@ function callUI() {
 async function dial(video) {
   if (call || !cur) return;
   const room = cur;
+  relais();
   if (rooms.find((x) => x.id === room)?.is_group) return gAsk(video);
   let local;
   try {
@@ -8919,6 +8937,7 @@ async function incoming() {
     if (!c || call) return;
     if (!rooms.some((r) => r.id === c.room_id)) await loadRooms();
     if (call || rooms.find((r) => r.id === c.room_id)?.muted) return;
+    relais();
     call = { id: c.id, room: c.room_id, video: c.video, caller: c.caller, last: 0, q: [] };
     close();
     callUI();
@@ -8952,6 +8971,8 @@ async function accept() {
     clearTimeout(c.to);
     callUI();
     st('Connexion…');
+    await relais();
+    if (call !== c) return;
     peer(c);
     await api.signal(c.id, { t: 'accept' });
   } catch (e) {
@@ -8978,19 +8999,39 @@ function peer(c) {
     if (call !== c) return;
     if (p.connectionState === 'connected') {
       clearTimeout(c.ct);
+      clearTimeout(c.rt);
+      c.re = 0;
       if (!c.t0) {
         c.t0 = Date.now();
         $('call').classList.add('live');
         c.tk = setInterval(() => st(dur(c)), 1000);
         st('0:00');
       }
-    } else if (p.connectionState === 'disconnected') st('Reconnexion…');
-    else if (p.connectionState === 'failed')
+    } else if (c.t0 && (p.connectionState === 'disconnected' || p.connectionState === 'failed')) {
+      // Passage du Wi-Fi à la 5G en plein appel : on cherche un nouveau chemin avant d'abandonner
+      st('Reconnexion…');
+      clearTimeout(c.rt);
+      c.rt = setTimeout(() => renouer(c), p.connectionState === 'failed' ? 0 : 2500);
+    } else if (p.connectionState === 'failed')
       hang('Connexion impossible entre ces deux réseaux. Essayez en Wi-Fi.');
   };
   c.ct = setTimeout(() => {
     if (call === c && !c.t0) hang('Connexion impossible entre ces deux réseaux. Essayez en Wi-Fi.');
   }, 25e3);
+}
+async function renouer(c) {
+  if (call !== c || !c.pc || c.pc.connectionState === 'connected') return;
+  c.re = (c.re || 0) + 1;
+  if (c.re > 5) return hang('L’appel a été coupé.');
+  clearTimeout(c.rt);
+  c.rt = setTimeout(() => renouer(c), 6000);
+  try {
+    if (!c.out) return await api.signal(c.id, { t: 're' });
+    await c.pc.setLocalDescription(await c.pc.createOffer({ iceRestart: true }));
+    await api.signal(c.id, { sdp: c.pc.localDescription.toJSON() });
+  } catch (e) {
+    console.warn(e);
+  }
 }
 const dur = (c) => {
   const s = Math.round((Date.now() - c.t0) / 1000);
@@ -9037,9 +9078,17 @@ async function sig(c, d) {
     clearTimeout(c.to);
     tone(false);
     st('Connexion…');
+    await relais();
+    if (call !== c) return;
     peer(c);
     await c.pc.setLocalDescription(await c.pc.createOffer());
     await api.signal(c.id, { sdp: c.pc.localDescription.toJSON() });
+  } else if (d.t === 're' && c.out && c.pc) {
+    if (Date.now() - (c.ra || 0) > 4000) {
+      c.ra = Date.now();
+      await c.pc.setLocalDescription(await c.pc.createOffer({ iceRestart: true }));
+      await api.signal(c.id, { sdp: c.pc.localDescription.toJSON() });
+    }
   } else if (d.sdp && c.pc) {
     await c.pc.setRemoteDescription(d.sdp);
     for (const i of c.q.splice(0)) await c.pc.addIceCandidate(i).catch(() => {});
@@ -9068,7 +9117,7 @@ function finish(msg) {
   call = null;
   tone(false);
   [c.poll, c.tk].forEach(clearInterval);
-  [c.to, c.ct].forEach(clearTimeout);
+  [c.to, c.ct, c.rt].forEach(clearTimeout);
   c.pc?.close();
   c.local?.getTracks().forEach((t) => t.stop());
   $('call').hidden = true;
@@ -9118,6 +9167,7 @@ async function gDial(room, video, id) {
       video ? 'Autorisez la caméra et le micro pour appeler.' : 'Autorisez le micro pour appeler.',
     );
   }
+  await relais();
   if (call) return gStop(local);
   try {
     const sid = gSid(),
@@ -12714,6 +12764,7 @@ function real(sb) {
     },
     search: async (b) => ok(await sb.rpc('search_messages', b)),
     find: async (q) => ok(await sb.functions.invoke('find', { body: { q } })),
+    relais: async () => ok(await sb.functions.invoke('relais', { body: {} })),
     question: async (q) => ok(await sb.functions.invoke('question', { body: { q, lang: ul } })),
     savePush: async (e, p, a) => ok(await sb.rpc('save_push', { e, p, a })),
     setLangs: async (ui, knows) => ok(await sb.rpc('set_langs', { ui, knows })),
@@ -14447,6 +14498,7 @@ async function start(uid) {
   }
   loadStat();
   incoming();
+  setTimeout(relais, 4000);
   if (IOS && !APP && !DEMO && !flag('guide') && !$('dlg').open && !mcpWait) {
     mark('guide');
     install();

@@ -32,6 +32,7 @@ async function gDial(room, video, id) {
       video ? 'Autorisez la caméra et le micro pour appeler.' : 'Autorisez le micro pour appeler.',
     );
   }
+  await relais();
   if (call) return gStop(local);
   try {
     const sid = gSid(),
