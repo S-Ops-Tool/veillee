@@ -12,7 +12,7 @@ const togg = (t, v, f) =>
     }),
   );
 function pick(ids, label, done) {
-  const bx = ids.map((i) => el('input', { type: 'checkbox', value: i }));
+  const bx = ids.map((i) => el('input', { type: 'checkbox', value: i, checked: ids.length === 1 }));
   return [
     ...bx.map((b) =>
       el(
@@ -29,7 +29,8 @@ function pick(ids, label, done) {
         className: 'go',
         onclick: () => {
           const p = bx.filter((b) => b.checked).map((b) => b.value);
-          if (p.length) done(p);
+          if (!p.length) return toast('Cochez au moins une personne.');
+          done(p);
         },
       },
       label,
@@ -184,6 +185,19 @@ $('title').onclick = () => {
     eph,
     wl,
     el('div', { className: 'sec' }, Object.keys(r.reads).length + ' membres'),
+    rest.length > 0 &&
+      el(
+        'button',
+        {
+          className: 'alt',
+          onclick: () =>
+            show(
+              el('h2', {}, 'Ajouter au groupe'),
+              ...pick(rest, 'Ajouter', (p) => run(() => api.addm(r.id, p))()),
+            ),
+        },
+        'Ajouter des membres',
+      ),
     ...Object.keys(r.reads).map((i) =>
       i === me
         ? el('div', { className: 'ln' }, av(people[i] || '?', false, i), nm(i))
@@ -225,19 +239,6 @@ $('title').onclick = () => {
         'button',
         { className: 'alt', onclick: () => tool({ kind: 'summary', room: r.id }, 'Résumé') },
         'Résumer les derniers messages',
-      ),
-    rest.length > 0 &&
-      el(
-        'button',
-        {
-          className: 'alt',
-          onclick: () =>
-            show(
-              el('h2', {}, 'Ajouter au groupe'),
-              ...pick(rest, 'Ajouter', (p) => run(() => api.addm(r.id, p))()),
-            ),
-        },
-        'Ajouter des membres',
       ),
     el(
       'button',
