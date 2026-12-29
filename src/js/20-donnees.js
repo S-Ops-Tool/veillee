@@ -119,11 +119,21 @@ function head() {
         'span',
         {},
         rn(r),
-        (r.is_group || r.ttl || online || r.private || (isDuo(r) && api.mkPriv)) &&
+        (r.is_group || r.ttl || online || r.private || (isDuo(r) && api.mkPriv && mcp.open)) &&
           el(
             'small',
             {},
-            (isDuo(r) && api.mkPriv ? (online ? '✦ en ligne ' : '✦ assistée ') : online ? 'en ligne ' : '') +
+            (isDuo(r) && api.mkPriv && mcp.open
+              ? sansIA(r)
+                ? online
+                  ? 'en ligne · sans IA '
+                  : 'sans IA '
+                : online
+                  ? '✦ en ligne '
+                  : '✦ assistée '
+              : online
+                ? 'en ligne '
+                : '') +
               (r.private ? 'privée ' : '') +
               (r.ttl ? '⏱ éphémères ' : '') +
               (r.is_group ? (r.ttl ? '· ' : '') + Object.keys(r.reads).map(nm).join(', ') : ''),

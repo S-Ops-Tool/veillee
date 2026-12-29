@@ -238,6 +238,7 @@ function real(sb) {
     mkPriv: async (o) => ok(await sb.rpc('create_private', { o })),
     mcpState: async () => ok(await sb.rpc('mcp_state')),
     mcpCode: async (redirect_, challenge_) => ok(await sb.rpc('mcp_code', { redirect_, challenge_ })),
+    aiClose: async (v) => ok(await sb.rpc('ai_close', { v })),
     mcpStop: async () => ok(await sb.rpc('mcp_stop')),
     mcpRoom: async (r, v) => ok(await sb.rpc('mcp_room', { r, v })),
     mcpDone: async (r) => ok(await sb.rpc('mcp_draft_done', { r })),

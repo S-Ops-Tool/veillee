@@ -7,7 +7,7 @@ const ok = (n, v) => { if (!v) { console.log('ERR', n); process.exitCode = 1; } 
 for (const loc of ['fr-CH', 'it-CH']) {
   const c = await b.newContext({ ...devices['iPhone 13'], defaultBrowserType: undefined, deviceScaleFactor: 1, locale: loc }), p = await c.newPage(); p.on('pageerror', (e) => console.log('ERR', loc, e.message));
   await p.goto('http://localhost:8954/'); await p.waitForTimeout(1200);
-  const g = await p.evaluate(async () => { if ($('dlg').open) close(); localStorage.tip = 1; window.ETAT = { allowed: true, since: null, used: null, off: [], drafts: {} }; window.LOG = []; window.GO = [];
+  const g = await p.evaluate(async () => { if ($('dlg').open) close(); localStorage.tip = 1; window.ETAT = { open: true, allowed: true, since: null, used: null, off: [], drafts: {} }; window.LOG = []; window.GO = [];
     Object.assign(api, { mcpState: async () => structuredClone(ETAT), mcpCode: async (...a) => (LOG.push(['code', ...a]), 'c0de'), mcpStop: async () => void (ETAT.since = null), mcpRoom: async (r, v) => void (ETAT.off = v ? [] : [r]), mcpDone: async (r) => void (delete ETAT.drafts[r], LOG.push(['done', r])) });
     return rooms.find((r) => r.is_group).id; });
   const Q = 'response_type=code&client_id=claude&redirect_uri=https%3A%2F%2Fclaude.ai%2Fapi%2Fmcp%2Fauth_callback&state=a%2Bb%3D&code_challenge=' + 'x'.repeat(43) + '&code_challenge_method=S256&resource=https%3A%2F%2Fsmyxuhstcweeupmajjif.supabase.co%2Ffunctions%2Fv1%2Fconnecteur';

@@ -33,7 +33,7 @@ async function inviteAll() {
         ),
       '',
       T(
-        'Bon à savoir : mon assistant IA, Claude, peut lire nos conversations ordinaires. Le cadenas en haut d’une conversation à deux en ouvre une privée, qu’il ne lit pas.',
+        'C’est une première version : dites-moi ce qui coince. Aucune IA ne lit nos conversations d’elle-même.',
       ),
       '',
       T('Lien valable jusqu’au ' + end + '.'),

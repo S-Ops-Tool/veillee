@@ -10,7 +10,7 @@
 <script>
 // ===== À REMPLIR : Supabase > Project Settings > API =====
 const SUPABASE_URL = "https://smyxuhstcweeupmajjif.supabase.co";
-const APPV = "50"; // même valeur que version.txt
+const APPV = "51"; // même valeur que version.txt
 const TOOLS = true; // outils Claude : résumé, @Claude, traduction, écriture, dates, photos
 const VAPID = "BLT0KFH3yWnDnb3yLXHrXAbXKjj4iZz-GGlshDLoA6JyjDjxo2wdDIOZeoOkhO01epNlqQd3n-pr8tm4viTteUw"; // clé publique des notifications
 const SUPABASE_KEY = "sb_publishable_4y4syo6059QJtj7tEtKSNw_MPY0Wp7M";   // clé « publishable » (ou « anon »), JAMAIS la clé « secret »
@@ -5844,7 +5844,7 @@ function findOff() {
   drawRooms();
 }
 // Réponse rédigée : Claude lit les messages utiles, sauf ceux des conversations privées
-const canRep = () => !!(ai && api.question && mcp.allowed);
+const canRep = () => !!(ai && api.question && mcp.allowed && !mcp.closed);
 const repOk = () =>
   flag('lit') ||
   new Promise((done) => {
@@ -5854,7 +5854,7 @@ const repOk = () =>
       el(
         'p',
         { style: 'margin:0' },
-        'Pour répondre, il lit les messages utiles de vos conversations assistées ✦. Ils sont transmis à Anthropic. Vos conversations privées 🔒 restent fermées.',
+        'Pour répondre, il lit les messages utiles de vos conversations assistées ✦ et des groupes où il a été ajouté. Ils sont transmis à Anthropic. Vos conversations privées 🔒 restent fermées.',
       ),
       el(
         'button',
@@ -7157,7 +7157,7 @@ async function inviteAll() {
         ),
       '',
       T(
-        'Bon à savoir : mon assistant IA, Claude, peut lire nos conversations ordinaires. Le cadenas en haut d’une conversation à deux en ouvre une privée, qu’il ne lit pas.',
+        'C’est une première version : dites-moi ce qui coince. Aucune IA ne lit nos conversations d’elle-même.',
       ),
       '',
       T('Lien valable jusqu’au ' + end + '.'),
@@ -10203,6 +10203,9 @@ function settings() {
         '',
         set(ADD, 'Inviter un proche', invite),
         api.mkPriv && set(LOCK, 'Conversations privées', pvSettings),
+        api.aiClose &&
+          mcp.open &&
+          set(I.ai, 'Claude lit mes messages', lireUI, { v: mcp.closed ? 'Non' : 'Oui' }),
         window.indexedDB && set('M12 4v11M7 10l5 5 5-5M4 20h16', 'Discussions WhatsApp', waUI),
         mcp.allowed && set(PLUG, 'Connecteur Claude', mcpUI, { v: mcp.since ? 'Branché' : '' }),
         !aiSt.on && aiSt.can_ask && set(I.ai, 'Demander l’accès à Claude', askAiUI),
@@ -11995,11 +11998,21 @@ function head() {
         'span',
         {},
         rn(r),
-        (r.is_group || r.ttl || online || r.private || (isDuo(r) && api.mkPriv)) &&
+        (r.is_group || r.ttl || online || r.private || (isDuo(r) && api.mkPriv && mcp.open)) &&
           el(
             'small',
             {},
-            (isDuo(r) && api.mkPriv ? (online ? '✦ en ligne ' : '✦ assistée ') : online ? 'en ligne ' : '') +
+            (isDuo(r) && api.mkPriv && mcp.open
+              ? sansIA(r)
+                ? online
+                  ? 'en ligne · sans IA '
+                  : 'sans IA '
+                : online
+                  ? '✦ en ligne '
+                  : '✦ assistée '
+              : online
+                ? 'en ligne '
+                : '') +
               (r.private ? 'privée ' : '') +
               (r.ttl ? '⏱ éphémères ' : '') +
               (r.is_group ? (r.ttl ? '· ' : '') + Object.keys(r.reads).map(nm).join(', ') : ''),
@@ -12715,6 +12728,7 @@ function real(sb) {
     mkPriv: async (o) => ok(await sb.rpc('create_private', { o })),
     mcpState: async () => ok(await sb.rpc('mcp_state')),
     mcpCode: async (redirect_, challenge_) => ok(await sb.rpc('mcp_code', { redirect_, challenge_ })),
+    aiClose: async (v) => ok(await sb.rpc('ai_close', { v })),
     mcpStop: async () => ok(await sb.rpc('mcp_stop')),
     mcpRoom: async (r, v) => ok(await sb.rpc('mcp_room', { r, v })),
     mcpDone: async (r) => ok(await sb.rpc('mcp_draft_done', { r })),
@@ -13443,10 +13457,40 @@ async function loadMcp() {
     mcp = (await api.mcpState()) || mcp;
     if (tab === 'me') drawTab();
     drawRooms();
-    if (cur) mcpFill(cur);
+    if (cur) {
+      mcpFill(cur);
+      head();
+      drawMsgs();
+    }
   } catch (e) {
     console.error(e);
   }
+}
+// Une conversation à deux est fermée à Claude dès que l'une des deux personnes l'a demandé
+const sansIA = (r) => !!mcp.closed || (!r.is_group && (mcp.closed_by || []).includes(other(r)));
+function lireUI() {
+  show(
+    el('h2', {}, 'Claude et vos messages'),
+    togg('Claude lit mes messages', !mcp.closed, async (v, i) => {
+      try {
+        await api.aiClose(!v);
+        await loadMcp();
+        head();
+        toast(v ? 'Claude peut lire vos messages' : 'Claude ne lit plus vos messages');
+      } catch (e) {
+        i.checked = !v;
+        oops(e);
+      }
+    }),
+    pvP(
+      'Désactivé : aucun Claude ne lit vos conversations à deux ni vos messages dans les groupes, pas même celui d’un proche.',
+    ),
+    el(
+      'small',
+      {},
+      'Exceptions : ce que vous écrivez à Claude, et un message que quelqu’un lui demande de traduire ou d’examiner. Ce qu’il a déjà lu n’est pas effacé.',
+    ),
+  );
 }
 async function mcpConsent(a) {
   await loadMcp();
@@ -13513,7 +13557,10 @@ function mcpUI() {
       ),
     !mcp.since && el('div', { className: 'code', style: 'font-size:14px;word-break:break-all' }, brut(MCPU)),
     !mcp.since && copyB(MCPU),
-    pvP('Claude lit vos conversations assistées ✦. Les conversations privées 🔒 lui restent fermées.'),
+    pvP(
+      'Claude lit vos conversations assistées ✦ et les groupes où il a été ajouté. Les conversations privées 🔒 lui restent fermées.',
+    ),
+    mcp.closed && pvP('En ce moment, il ne lit rien : « Claude lit mes messages » est désactivé.'),
     mcp.since &&
       el(
         'button',
@@ -13576,7 +13623,7 @@ function pvAsk(r) {
     pvP(
       'Une conversation séparée, chiffrée de bout en bout. Aucune IA de l’app ne peut la lire, ni la personne qui gère l’app.',
     ),
-    pvP('Les messages déjà écrits restent ici, dans la conversation assistée.'),
+    pvP('Les messages déjà écrits restent ici, dans la conversation ordinaire.'),
     el('button', { className: 'go', onclick: () => pvStart(other(r)) }, '🔒 Passer en privé'),
     el('button', { className: 'alt', onclick: close }, 'Annuler'),
   );
@@ -13585,11 +13632,13 @@ const DEUX = () => [
   el(
     'div',
     { className: 'esp' },
-    el('b', {}, '✦ Assistée'),
+    el('b', {}, mcp.open ? '✦ Assistée' : 'Ordinaire'),
     el(
       'span',
       {},
-      'Vos conversations habituelles et les groupes. L’IA d’un participant peut les lire, messages passés compris, pour chercher, résumer, organiser ou préparer un brouillon. Ce qu’elle lit est transmis à Anthropic. Elle n’écrit jamais à votre place.',
+      mcp.open
+        ? 'Vos conversations habituelles. L’IA d’un participant peut les lire, messages passés compris, pour l’aider. Elle ne lit un groupe que si quelqu’un l’y ajoute, et seulement à partir de là. Ce qu’elle lit est transmis à Anthropic. Pour refuser : Réglages, « Claude lit mes messages ».'
+        : 'Vos conversations habituelles et les groupes. Aucune IA ne les lit d’elle-même. Claude voit seulement ce que quelqu’un lui demande de traduire, de résumer ou d’examiner.',
     ),
   ),
   el(
@@ -13607,7 +13656,11 @@ const DEUX = () => [
 function twoUI() {
   show(
     el('h2', {}, 'Deux espaces, une règle'),
-    pvP('Ce qui est confidentiel va dans une conversation privée. Pour le reste, l’IA peut vous aider.'),
+    pvP(
+      mcp.open
+        ? 'Ce qui est confidentiel va dans une conversation privée. Pour le reste, l’IA peut vous aider.'
+        : 'Ce qui est confidentiel va dans une conversation privée.',
+    ),
     ...DEUX(),
     el(
       'button',
@@ -13631,14 +13684,18 @@ function twoOnce() {
 // Rappel de la règle au début de chaque conversation
 const espCard = (r) =>
   // Une fois la règle comprise, l'étiquette sous le nom suffit
-  !api.mkPriv || flag('deux') || (!r.private && !r.is_group && !isDuo(r))
+  !api.mkPriv || flag('deux') || (!mcp.open && !r.private) || (!r.private && !r.is_group && !isDuo(r))
     ? null
     : el(
         'button',
         { className: 'espc', onclick: twoUI },
         r.private
           ? '🔒 Conversation privée. Chiffrée de bout en bout, aucune IA de l’app n’y a accès.'
-          : '✦ Conversation assistée. L’IA d’un participant peut la lire pour l’aider.',
+          : r.is_group && !r.reads[ai]
+            ? 'Claude n’est pas dans ce groupe : il ne le lit pas.'
+            : sansIA(r) && !r.is_group
+              ? 'Claude ne lit pas cette conversation.'
+              : '✦ Conversation assistée. L’IA d’un participant peut la lire pour l’aider.',
         r.private || r.is_group ? null : el('i', {}, 'Sujet confidentiel ? Touchez le cadenas en haut.'),
       );
 $('cp').onclick = () => {

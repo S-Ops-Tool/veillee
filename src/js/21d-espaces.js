@@ -13,7 +13,7 @@ function pvAsk(r) {
     pvP(
       'Une conversation séparée, chiffrée de bout en bout. Aucune IA de l’app ne peut la lire, ni la personne qui gère l’app.',
     ),
-    pvP('Les messages déjà écrits restent ici, dans la conversation assistée.'),
+    pvP('Les messages déjà écrits restent ici, dans la conversation ordinaire.'),
     el('button', { className: 'go', onclick: () => pvStart(other(r)) }, '🔒 Passer en privé'),
     el('button', { className: 'alt', onclick: close }, 'Annuler'),
   );
@@ -22,11 +22,13 @@ const DEUX = () => [
   el(
     'div',
     { className: 'esp' },
-    el('b', {}, '✦ Assistée'),
+    el('b', {}, mcp.open ? '✦ Assistée' : 'Ordinaire'),
     el(
       'span',
       {},
-      'Vos conversations habituelles et les groupes. L’IA d’un participant peut les lire, messages passés compris, pour chercher, résumer, organiser ou préparer un brouillon. Ce qu’elle lit est transmis à Anthropic. Elle n’écrit jamais à votre place.',
+      mcp.open
+        ? 'Vos conversations habituelles. L’IA d’un participant peut les lire, messages passés compris, pour l’aider. Elle ne lit un groupe que si quelqu’un l’y ajoute, et seulement à partir de là. Ce qu’elle lit est transmis à Anthropic. Pour refuser : Réglages, « Claude lit mes messages ».'
+        : 'Vos conversations habituelles et les groupes. Aucune IA ne les lit d’elle-même. Claude voit seulement ce que quelqu’un lui demande de traduire, de résumer ou d’examiner.',
     ),
   ),
   el(
@@ -44,7 +46,11 @@ const DEUX = () => [
 function twoUI() {
   show(
     el('h2', {}, 'Deux espaces, une règle'),
-    pvP('Ce qui est confidentiel va dans une conversation privée. Pour le reste, l’IA peut vous aider.'),
+    pvP(
+      mcp.open
+        ? 'Ce qui est confidentiel va dans une conversation privée. Pour le reste, l’IA peut vous aider.'
+        : 'Ce qui est confidentiel va dans une conversation privée.',
+    ),
     ...DEUX(),
     el(
       'button',
@@ -68,14 +74,18 @@ function twoOnce() {
 // Rappel de la règle au début de chaque conversation
 const espCard = (r) =>
   // Une fois la règle comprise, l'étiquette sous le nom suffit
-  !api.mkPriv || flag('deux') || (!r.private && !r.is_group && !isDuo(r))
+  !api.mkPriv || flag('deux') || (!mcp.open && !r.private) || (!r.private && !r.is_group && !isDuo(r))
     ? null
     : el(
         'button',
         { className: 'espc', onclick: twoUI },
         r.private
           ? '🔒 Conversation privée. Chiffrée de bout en bout, aucune IA de l’app n’y a accès.'
-          : '✦ Conversation assistée. L’IA d’un participant peut la lire pour l’aider.',
+          : r.is_group && !r.reads[ai]
+            ? 'Claude n’est pas dans ce groupe : il ne le lit pas.'
+            : sansIA(r) && !r.is_group
+              ? 'Claude ne lit pas cette conversation.'
+              : '✦ Conversation assistée. L’IA d’un participant peut la lire pour l’aider.',
         r.private || r.is_group ? null : el('i', {}, 'Sujet confidentiel ? Touchez le cadenas en haut.'),
       );
 $('cp').onclick = () => {

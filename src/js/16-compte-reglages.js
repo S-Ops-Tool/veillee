@@ -520,6 +520,9 @@ function settings() {
         '',
         set(ADD, 'Inviter un proche', invite),
         api.mkPriv && set(LOCK, 'Conversations privées', pvSettings),
+        api.aiClose &&
+          mcp.open &&
+          set(I.ai, 'Claude lit mes messages', lireUI, { v: mcp.closed ? 'Non' : 'Oui' }),
         window.indexedDB && set('M12 4v11M7 10l5 5 5-5M4 20h16', 'Discussions WhatsApp', waUI),
         mcp.allowed && set(PLUG, 'Connecteur Claude', mcpUI, { v: mcp.since ? 'Branché' : '' }),
         !aiSt.on && aiSt.can_ask && set(I.ai, 'Demander l’accès à Claude', askAiUI),

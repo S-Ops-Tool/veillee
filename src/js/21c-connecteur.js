@@ -35,10 +35,40 @@ async function loadMcp() {
     mcp = (await api.mcpState()) || mcp;
     if (tab === 'me') drawTab();
     drawRooms();
-    if (cur) mcpFill(cur);
+    if (cur) {
+      mcpFill(cur);
+      head();
+      drawMsgs();
+    }
   } catch (e) {
     console.error(e);
   }
+}
+// Une conversation à deux est fermée à Claude dès que l'une des deux personnes l'a demandé
+const sansIA = (r) => !!mcp.closed || (!r.is_group && (mcp.closed_by || []).includes(other(r)));
+function lireUI() {
+  show(
+    el('h2', {}, 'Claude et vos messages'),
+    togg('Claude lit mes messages', !mcp.closed, async (v, i) => {
+      try {
+        await api.aiClose(!v);
+        await loadMcp();
+        head();
+        toast(v ? 'Claude peut lire vos messages' : 'Claude ne lit plus vos messages');
+      } catch (e) {
+        i.checked = !v;
+        oops(e);
+      }
+    }),
+    pvP(
+      'Désactivé : aucun Claude ne lit vos conversations à deux ni vos messages dans les groupes, pas même celui d’un proche.',
+    ),
+    el(
+      'small',
+      {},
+      'Exceptions : ce que vous écrivez à Claude, et un message que quelqu’un lui demande de traduire ou d’examiner. Ce qu’il a déjà lu n’est pas effacé.',
+    ),
+  );
 }
 async function mcpConsent(a) {
   await loadMcp();
@@ -105,7 +135,10 @@ function mcpUI() {
       ),
     !mcp.since && el('div', { className: 'code', style: 'font-size:14px;word-break:break-all' }, brut(MCPU)),
     !mcp.since && copyB(MCPU),
-    pvP('Claude lit vos conversations assistées ✦. Les conversations privées 🔒 lui restent fermées.'),
+    pvP(
+      'Claude lit vos conversations assistées ✦ et les groupes où il a été ajouté. Les conversations privées 🔒 lui restent fermées.',
+    ),
+    mcp.closed && pvP('En ce moment, il ne lit rien : « Claude lit mes messages » est désactivé.'),
     mcp.since &&
       el(
         'button',

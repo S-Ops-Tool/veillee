@@ -39,7 +39,7 @@ function findOff() {
   drawRooms();
 }
 // Réponse rédigée : Claude lit les messages utiles, sauf ceux des conversations privées
-const canRep = () => !!(ai && api.question && mcp.allowed);
+const canRep = () => !!(ai && api.question && mcp.allowed && !mcp.closed);
 const repOk = () =>
   flag('lit') ||
   new Promise((done) => {
@@ -49,7 +49,7 @@ const repOk = () =>
       el(
         'p',
         { style: 'margin:0' },
-        'Pour répondre, il lit les messages utiles de vos conversations assistées ✦. Ils sont transmis à Anthropic. Vos conversations privées 🔒 restent fermées.',
+        'Pour répondre, il lit les messages utiles de vos conversations assistées ✦ et des groupes où il a été ajouté. Ils sont transmis à Anthropic. Vos conversations privées 🔒 restent fermées.',
       ),
       el(
         'button',
