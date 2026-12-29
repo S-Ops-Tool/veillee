@@ -22,14 +22,22 @@ async function inviteAll() {
   }
   const url = HERE + '#i=' + i.code,
     end = new Date(i.until).toLocaleDateString(LOC, { day: 'numeric', month: 'long' }),
-    text =
+    text = [
+      T('J’ai créé Communication, une messagerie pour la famille. Voulez-vous la tester avec moi ?'),
+      '',
+      '1. ' + T('Ouvrez ce lien :') + ' ' + url,
+      '2. ' + T('Créez votre compte : prénom, e-mail et un nouveau mot de passe à choisir.'),
+      '3. ' +
+        T(
+          'Ajoutez l’app à l’écran d’accueil, ouvrez-la et reconnectez-vous : les notifications en ont besoin.',
+        ),
+      '',
       T(
-        'Rejoignez-moi sur Communication, notre messagerie privée. Chacun crée son compte avec son e-mail (Gmail ou autre). Lien valable jusqu’au ' +
-          end +
-          ' :',
-      ) +
-      '\n' +
-      url;
+        'Bon à savoir : mon assistant IA, Claude, peut lire nos conversations ordinaires. Le cadenas en haut d’une conversation à deux en ouvre une privée, qu’il ne lit pas.',
+      ),
+      '',
+      T('Lien valable jusqu’au ' + end + '.'),
+    ].join('\n');
   show(
     el('h2', {}, 'Lien pour la famille'),
     el(
